@@ -108,7 +108,7 @@ export function FormTool() {
     setBusy(true);
     setProgress(0);
     setLabel("Filling");
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const out = await runFormFill(
@@ -121,7 +121,7 @@ export function FormTool() {
           },
         },
       );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const stem = item.name.replace(/\.pdf$/i, "");
@@ -139,7 +139,7 @@ export function FormTool() {
       clear("form");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError) return;
@@ -176,7 +176,7 @@ export function FormTool() {
             <>
               {info.hasXfa ? (
                 <div className="rounded-card-l border-2 border-amber bg-amber/10 p-4">
-                  <p className="font-display text-h4 font-extrabold text-cream">This form uses XFA</p>
+                  <p className="font-display text-h4 font-semibold text-cream">This form uses XFA</p>
                   <p className="mt-1 text-small text-muted">
                     XFA is an older Adobe form format. The fields may not be readable here. If the list below is empty,
                     ask the sender for an AcroForm or a flat PDF.
@@ -186,7 +186,7 @@ export function FormTool() {
 
               {info.fields.length === 0 ? (
                 <ToolCard>
-                  <p className="font-display text-h3 font-extrabold">No fillable fields</p>
+                  <p className="font-display text-h3 font-semibold">No fillable fields</p>
                   <p className="mt-1 text-body text-muted">
                     This PDF has no AcroForm fields. It may be a scan, a flat form, or an XFA-only form.
                   </p>
@@ -194,7 +194,7 @@ export function FormTool() {
               ) : (
                 <ToolCard>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-display text-h3 font-extrabold">
+                    <h2 className="font-display text-h3 font-semibold">
                       {info.fields.length} {info.fields.length === 1 ? "field" : "fields"}
                     </h2>
                     <span className="text-small text-muted">{fillable.length} editable</span>

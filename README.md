@@ -4,8 +4,6 @@ Free, private, offline-first PDF toolkit. No ads, no accounts, no watermarks, no
 server upload — every job runs in your browser, often in a Web Worker, with a
 Content-Security-Policy that forbids outbound network connections.
 
-Pip is the goblin who does the chewing.
-
 ## Stack
 
 - Next.js 15 (App Router) + React 19 + TypeScript + Tailwind v3

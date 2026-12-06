@@ -45,23 +45,23 @@
 /* Mirrors design-kit/tokens/tokens.css. Tailwind is the surfaces/spacing source;
    these vars exist for engine/UI pieces (canvas, focus ring, skeletons). */
 :root {
-  --ink: #17130f;
-  --surface: #241d16;
-  --line: #3a2f24;
-  --dim: #5a4b3b;
-  --cream: #fff1dc;
-  --cream-shade: #ead7bc;
-  --muted: #c9bba8;
-  --amber: #ff9f1c;
-  --orange: #ff6b2c;
-  --amber-deep: #d96a00;
+  --ink: #151515;
+  --surface: #1e1e1e;
+  --line: #2a2a2a;
+  --dim: #6f6f6f;
+  --cream: #efe9dc;
+  --cream-shade: #e3dac8;
+  --muted: #a6a6a6;
+  --amber: #dfa01a;
+  --orange: #e86a1e;
+  --amber-deep: #b97e0a;
   --peach: #ffc9a0;
   --sky: #b7ccff;
-  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-display: "DM Sans", sans-serif;
   --font-body: "DM Sans", sans-serif;
-  --r-card: 26px;
-  --r-card-l: 32px;
-  --r-thumb: 16px;
+  --r-card: 16px;
+  --r-card-l: 20px;
+  --r-thumb: 10px;
   --r-pill: 999px;
   --page-x: 20px;
 }
@@ -78,8 +78,8 @@
   }
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   :focus-visible {
     outline: 3px solid var(--amber);
@@ -120,7 +120,7 @@
   100% { background-position: 180% 0; }
 }
 .skeleton {
-  background: linear-gradient(100deg, var(--surface) 40%, #2e251c 50%, var(--surface) 60%);
+  background: linear-gradient(100deg, var(--surface) 40%, #262626 50%, var(--surface) 60%);
   background-size: 200% 100%;
   animation: pg-shimmer 1.4s linear infinite;
   border-radius: var(--r-thumb);

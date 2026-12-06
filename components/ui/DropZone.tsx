@@ -2,13 +2,14 @@
 
 /**
  * Drop zone used everywhere: drag and drop, paste, file picker.
- * Dashed border marches while a file hovers, the circle pulses, Pip opens his
- * mouth, then gulps on drop.
+ * Dashed border marches while a file hovers and the circle pulses.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { filesFromTransfer, makeFileItems, pickFiles, type FileItem, type FileKind, fileErrors } from "@/lib/files";
-import { usePipEvents } from "@/lib/store/pip";
+import { filesFromTransfer, makeFileItems, nextId, pickFiles, type FileItem, type FileKind, fileErrors } from "@/lib/files";
+import { useRouter } from "next/navigation";
+import { addFilesToTool } from "@/lib/toolRouting";
+import { IconClose } from "@/components/ui/Icons";
 import { sound } from "@/lib/sound";
 import { haptic } from "@/lib/haptics";
 import { toast } from "@/lib/store/toasts";
@@ -26,9 +27,9 @@ export function DropZone(props: {
 }) {
   const { accept, onFiles, children, className, variant = "inline", label, hint, disabled } = props;
   const [hot, setHot] = useState(false);
+  const [recoveries, setRecoveries] = useState<{ file: File; name: string }[]>([]);
+  const router = useRouter();
   const reduce = useReducedMotion();
-  const setPipMouth = usePipEvents((s) => s.setMouthOpen);
-  const gulp = usePipEvents((s) => s.gulp);
   const depth = useRef(0);
 
   const handleFiles = useCallback(
@@ -36,14 +37,17 @@ export function DropZone(props: {
       if (!files.length) return;
       const items = await makeFileItems(files, { accept, toolLabel: "this tool" });
       items.rejects.forEach((r) => toast.error(r.reason));
+      const recoverable = items.rejects.filter((r) => r.reason === fileErrors.unopenable && r.file);
+      if (recoverable.length) {
+        setRecoveries((prev) => [...prev, ...recoverable.map((r) => ({ file: r.file as File, name: r.name }))].slice(-3));
+      }
       if (items.items.length) {
-        sound.play("gulp");
+        sound.play("confirm");
         haptic("success");
-        gulp();
         await onFiles(items.items);
       }
     },
-    [accept, gulp, onFiles],
+    [accept, onFiles],
   );
 
   const openPicker = useCallback(async () => {
@@ -94,7 +98,6 @@ export function DropZone(props: {
         e.preventDefault();
         depth.current += 1;
         setHot(true);
-        setPipMouth(true);
       }}
       onDragOver={(e) => {
         e.preventDefault();
@@ -104,7 +107,7 @@ export function DropZone(props: {
         if (depth.current <= 0) {
           depth.current = 0;
           setHot(false);
-          setPipMouth(false);
+
         }
       }}
       onDrop={async (e) => {
@@ -112,7 +115,7 @@ export function DropZone(props: {
         e.preventDefault();
         depth.current = 0;
         setHot(false);
-        setPipMouth(false);
+
         void handleFiles(filesFromTransfer(e.dataTransfer));
       }}
     >
@@ -164,7 +167,56 @@ export function DropZone(props: {
           <div>{children}</div>
         )}
         <VisuallyHiddenPicker onOpen={openPicker} />
+        {accept.includes("pdf") && !disabled ? (
+          <button
+            type="button"
+            className="min-h-[44px] rounded-[10px] px-4 text-small font-semibold text-shell-mute underline-offset-4 hover:text-cream hover:underline"
+            onClick={async (e) => {
+              e.stopPropagation();
+              try {
+                const { generateSamplePdf } = await import("@/lib/sample");
+                const file = await generateSamplePdf();
+                await handleFiles([file]);
+              } catch {
+                toast.error("The sample file could not be created. Try again.");
+              }
+            }}
+          >
+            Try a sample file
+          </button>
+        ) : null}
       </div>
+      {recoveries.length ? (
+        <div className="relative z-10 mx-4 mb-4 mt-2 space-y-2">
+          {recoveries.map((rec, i) => (
+            <div key={`${rec.name}-${i}`} className="flex flex-wrap items-center gap-3 rounded-[10px] border border-line bg-surface px-3.5 py-2.5 text-left">
+              <p className="min-w-0 flex-1 text-[13px] text-text-2">
+                <span className="font-medium text-cream">{rec.name}</span> could not be opened.
+              </p>
+              <button
+                type="button"
+                className="h-10 rounded-[9px] bg-amber px-3.5 text-[13px] font-semibold text-ink"
+                onClick={() => {
+                  const item: FileItem = { id: nextId(), file: rec.file, name: rec.name, size: rec.file.size, kind: "pdf" };
+                  addFilesToTool("repair", [item]);
+                  setRecoveries((prev) => prev.filter((_, j) => j !== i));
+                  router.push("/repair-pdf");
+                }}
+              >
+                Try Repair
+              </button>
+              <button
+                type="button"
+                aria-label="Dismiss"
+                className="flex h-10 w-10 items-center justify-center rounded-[9px] text-shell-mute hover:bg-shell-hover hover:text-cream"
+                onClick={() => setRecoveries((prev) => prev.filter((_, j) => j !== i))}
+              >
+                <IconClose width={14} height={14} />
+              </button>
+            </div>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

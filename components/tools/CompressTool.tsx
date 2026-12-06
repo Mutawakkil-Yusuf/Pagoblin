@@ -2,18 +2,18 @@
 
 /**
  * Compress tool (screen 04): size targets 1 MB / 2 MB / 5 MB / smallest.
- * No fabricated estimates — Pip tries real recipes (Ghostscript rasterisation
+ * No fabricated estimates — The tool tries real recipes (Ghostscript rasterisation
  * at several DPIs, then the flatten fallback) and the done screen shows the
  * sizes it actually measured.
  */
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Pip } from "@/components/pip/Pip";
 import { DropZone } from "@/components/ui/DropZone";
 import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { useToolFiles } from "@/lib/store/docs";
+import { FileHead } from "@/components/tools/ToolParts";
 import { useDoneStore, defaultHeadline } from "@/lib/store/done";
 import { EngineError, CancelledError, readPageCount, runCompress } from "@/lib/engine/client";
 import { fileErrors, type FileItem } from "@/lib/files";
@@ -76,7 +76,7 @@ export function CompressTool(props: { initialTarget?: number | null }) {
     if (!item) return;
     setBusy(true);
     setProgress(0);
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const buffer = await item.file.arrayBuffer();
@@ -90,7 +90,7 @@ export function CompressTool(props: { initialTarget?: number | null }) {
           },
         },
       );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const smallerPercent = out.after < out.before ? Math.round((1 - out.after / out.before) * 100) : 0;
@@ -108,7 +108,7 @@ export function CompressTool(props: { initialTarget?: number | null }) {
       clear("compress");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       setBusy(false);
@@ -142,30 +142,9 @@ export function CompressTool(props: { initialTarget?: number | null }) {
       ) : (
         <>
           {/* File head, as screen 04 */}
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-between rounded-phone-chip bg-amber px-3.5 py-3 text-ink"
-          >
-            <span className="min-w-0 flex-1 truncate font-bold text-[15px]">{item.name}</span>
-            <span className="tnum mr-1 shrink-0 text-[12px]">
-              {pageCount != null ? pluralPages(pageCount) : "counting…"} · {formatBytes(item.size)}
-            </span>
-            <button
-              type="button"
-              aria-label="Remove file"
-              className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[22px] bg-ink/10 text-ink"
-              onClick={() => {
-                clear("compress");
-                sound.play("pop");
-              }}
-            >
-              <IconClose width={16} height={16} />
-            </button>
-          </motion.div>
+          <FileHead name={item.name} meta={`${pageCount != null ? pluralPages(pageCount) : "counting…"} · ${formatBytes(item.size)}`} onRemove={() => clear("compress")} />
 
-          <h2 className="font-display text-h2 font-extrabold">Squeeze it to</h2>
+          <h2 className="font-display text-h2 font-semibold">Squeeze it to</h2>
           <div className="flex flex-wrap gap-2">
             {TARGETS.map((t) => (
               <Chip
@@ -179,9 +158,9 @@ export function CompressTool(props: { initialTarget?: number | null }) {
 
           {busy ? (
             <div className="rounded-card-l bg-surface p-6 text-center" role="status" aria-live="polite">
-              <Pip mood="chewing" size={120} className="mx-auto" />
+              <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
               <p className="mt-3 text-body text-muted">
-                {progressLabel || "Chewing…"} {Math.round(progress * 100)}%
+                {progressLabel || "Working…"} {Math.round(progress * 100)}%
               </p>
             </div>
           ) : (
@@ -190,9 +169,9 @@ export function CompressTool(props: { initialTarget?: number | null }) {
               animate={{ opacity: 1, y: 0 }}
               className="rounded-card-l bg-surface p-5"
             >
-              <p className="font-display text-h3 font-extrabold">Target: {targetText}</p>
+              <p className="font-display text-h3 font-semibold">Target: {targetText}</p>
               <p className="mt-1.5 text-body text-muted">
-                Pip tries a few recipes and keeps the best that fits. You see real sizes
+                Several compression levels are tried and the best fit is kept. You see real sizes
                 before download — no guesses.
               </p>
               <p className="mt-3 flex items-center gap-2 text-small text-muted">

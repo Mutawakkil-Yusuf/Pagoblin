@@ -49,7 +49,7 @@ export function ThumbGrid(props: {
   if (error) {
     return (
       <p className="rounded-card-l bg-surface p-4 text-body text-muted">
-        Pip could not render previews for this file. You can still split it by range.
+        Previews could not be rendered for this file. You can still split it by range.
       </p>
     );
   }

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="mx-auto min-h-dvh max-w-[760px] px-page-x py-12">
-      <h1 className="font-display text-h1 font-extrabold">Privacy</h1>
+      <h1 className="font-display text-h1 font-semibold">Privacy</h1>
       <p className="mt-2 text-body text-muted">Last updated: today, and only for as long as you keep reading.</p>
 
       <p className="mt-4 text-body">

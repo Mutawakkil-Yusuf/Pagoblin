@@ -131,6 +131,48 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
     short: "Run many files and download a zip.",
     related: ["/compress-pdf", "/ocr-pdf", "/flows"],
   },
+  "/crop-pdf": {
+    href: "/crop-pdf",
+    name: "Crop a PDF",
+    short: "Trim margins on every page or a range.",
+    related: ["/organize-pdf", "/compress-pdf", "/convert-pdf"],
+  },
+  "/repair-pdf": {
+    href: "/repair-pdf",
+    name: "Repair a PDF",
+    short: "Rebuild a damaged file locally.",
+    related: ["/verify-pdf", "/protect-pdf", "/sanitize-pdf"],
+  },
+  "/outline-pdf": {
+    href: "/outline-pdf",
+    name: "PDF outline and sections",
+    short: "Read bookmarks and extract sections.",
+    related: ["/split-pdf", "/merge-pdf", "/pdf-to-text"],
+  },
+  "/diff-pdf": {
+    href: "/diff-pdf",
+    name: "Compare PDFs visually",
+    short: "See changed pages and regions side by side.",
+    related: ["/verify-pdf", "/merge-pdf", "/redact-pdf"],
+  },
+  "/annotate-pdf": {
+    href: "/annotate-pdf",
+    name: "Annotate a PDF",
+    short: "Highlight, underline, note and mark up pages.",
+    related: ["/sign-pdf", "/redact-pdf", "/form-pdf"],
+  },
+  "/finish-pdf": {
+    href: "/finish-pdf",
+    name: "Finish a PDF",
+    short: "Headers, footers, page numbers and stamps.",
+    related: ["/pdf-metadata", "/protect-pdf", "/print-pdf"],
+  },
+  "/print-pdf": {
+    href: "/print-pdf",
+    name: "Print layouts for PDFs",
+    short: "2-up handouts, 4-up sheets and booklets.",
+    related: ["/compress-pdf", "/organize-pdf", "/finish-pdf"],
+  },
   "/flows": {
     href: "/flows",
     name: "PDF flows",
@@ -153,7 +195,7 @@ export function relatedToolsFor(pathname: string): ToolSeoEntry[] {
     .filter((item): item is ToolSeoEntry => Boolean(item));
 }
 
-/** The 15 primary tools, without size/offline intent variants. */
+/** The primary tools, without size/offline intent variants. */
 export const PRIMARY_TOOL_PATHS = [
   "/merge-pdf",
   "/split-pdf",
@@ -170,4 +212,11 @@ export const PRIMARY_TOOL_PATHS = [
   "/form-pdf",
   "/ocr-pdf",
   "/batch-pdf",
+  "/crop-pdf",
+  "/repair-pdf",
+  "/outline-pdf",
+  "/diff-pdf",
+  "/annotate-pdf",
+  "/finish-pdf",
+  "/print-pdf",
 ] as const;

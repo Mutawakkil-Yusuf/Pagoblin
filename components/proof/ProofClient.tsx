@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/core";
-import { Pip } from "@/components/pip/Pip";
+import { PagoblinMark } from "@/components/ui/Logo";
 import { ToolCard, ToolNote } from "@/components/tools/ToolParts";
 import { REPO_URL } from "@/lib/links";
 import { toast } from "@/lib/store/toasts";
@@ -306,8 +306,8 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
   return (
     <div className="mt-10 md:mt-6">
       <div className="text-center">
-        <Pip mood="happy" size={112} className="mx-auto" />
-        <h1 className="mt-3 font-display text-h1 font-extrabold leading-none">Proof of privacy</h1>
+        <PagoblinMark size={72} className="mx-auto" />
+        <h1 className="mt-3 font-display text-h1 font-semibold leading-none">Proof of privacy</h1>
         <p className="mx-auto mt-3 max-w-[560px] text-body-l text-muted">
           Do not take our word for it. Watch this tab&rsquo;s network, read the policy, and compare the build you are
           using with the source on GitHub.
@@ -316,21 +316,21 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-card-l border border-line bg-surface p-4 text-center">
-          <div className={`tnum font-display text-[30px] font-extrabold ${thirdParty.length ? "text-orange" : "text-amber"}`}>
+          <div className={`tnum font-display text-[30px] font-semibold ${thirdParty.length ? "text-orange" : "text-amber"}`}>
             {thirdParty.length}
           </div>
           <div className="mt-0.5 text-[11px] font-bold uppercase tracking-wide text-muted">Third-party</div>
         </div>
         <div className="rounded-card-l border border-line bg-surface p-4 text-center">
-          <div className="tnum font-display text-[30px] font-extrabold text-cream">{sameOrigin.length}</div>
+          <div className="tnum font-display text-[30px] font-semibold text-cream">{sameOrigin.length}</div>
           <div className="mt-0.5 text-[11px] font-bold uppercase tracking-wide text-muted">This origin</div>
         </div>
         <div className="rounded-card-l border border-line bg-surface p-4 text-center">
-          <div className="tnum font-display text-[30px] font-extrabold text-cream">{local.length}</div>
+          <div className="tnum font-display text-[30px] font-semibold text-cream">{local.length}</div>
           <div className="mt-0.5 text-[11px] font-bold uppercase tracking-wide text-muted">Local blobs</div>
         </div>
         <div className="rounded-card-l border border-line bg-surface p-4 text-center">
-          <div className="tnum font-display text-[30px] font-extrabold text-cream">{writes.length}</div>
+          <div className="tnum font-display text-[30px] font-semibold text-cream">{writes.length}</div>
           <div className="mt-0.5 text-[11px] font-bold uppercase tracking-wide text-muted">Writes seen</div>
         </div>
       </div>
@@ -338,7 +338,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
       <ToolCard className="mt-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-h3 font-extrabold">Live network monitor</h2>
+            <h2 className="font-display text-h3 font-semibold">Live network monitor</h2>
             <p className="mt-1 text-small text-muted">
               Every fetch, XHR, beacon, WebSocket and EventSource this tab makes, plus the browser&rsquo;s resource
               timing entries from the initial load.
@@ -421,7 +421,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
       </ToolCard>
 
       <ToolCard className="mt-4">
-        <h2 className="font-display text-h3 font-extrabold">This build</h2>
+        <h2 className="font-display text-h3 font-semibold">This build</h2>
         <p className="mt-1 text-small text-muted">
           The source hash is SHA-256 over every tracked source file, sorted by path. Same commit and same source means
           the same hash.
@@ -468,7 +468,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
 
       <ToolCard className="mt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-h3 font-extrabold">Content-Security-Policy</h2>
+          <h2 className="font-display text-h3 font-semibold">Content-Security-Policy</h2>
           <span className={`rounded-pill px-2.5 py-1 text-[11px] font-bold ${analyticsHost ? "bg-orange text-ink" : "bg-amber text-ink"}`}>
             {analyticsHost ? "analytics allowed" : "no analytics host"}
           </span>
@@ -488,7 +488,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
       </ToolCard>
 
       <ToolCard className="mt-4">
-        <h2 className="font-display text-h3 font-extrabold">Read the source</h2>
+        <h2 className="font-display text-h3 font-semibold">Read the source</h2>
         <ul className="mt-3 grid gap-2 text-small">
           <li>
             <a className="font-bold text-amber underline" href={REPO_URL} target="_blank" rel="noreferrer">
@@ -530,7 +530,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
       </ToolCard>
 
       <ToolCard className="mt-4">
-        <h2 className="font-display text-h3 font-extrabold">Check it yourself</h2>
+        <h2 className="font-display text-h3 font-semibold">Check it yourself</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-small text-cream">
           <li>
             Clone the repository and check out{" "}

@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pip } from "@/components/pip/Pip";
+import { PagoblinMark } from "@/components/ui/Logo";
 import { Credit, IconGitHub, SourceLink } from "@/components/ui/Social";
 import { REPO_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "About — why Pagoblin exists",
-  description: "Pagoblin exists because everyday PDF jobs deserve tools that are free, private and fast. Pip explains.",
+  description: "Pagoblin exists because everyday PDF jobs deserve tools that are free, private and fast. Here is why it exists.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <main className="mx-auto min-h-dvh max-w-[760px] px-page-x py-12">
-      <Pip mood="happy" size={110} />
-      <h1 className="mt-4 font-display text-h1 font-extrabold">About</h1>
+      <PagoblinMark size={72} />
+      <h1 className="mt-4 font-display text-h1 font-semibold">About</h1>
       <p className="mt-3 text-body">
         Most PDF sites work the same way: upload the file, wait, hope, decline the upsell. The funny thing
         is that merging two PDFs never needed a server in the first place — your browser can do it.
@@ -25,7 +25,7 @@ export default function AboutPage() {
         is a Content-Security-Policy that stops the page from talking to any server at all.
       </p>
       <p className="mt-4 text-body">
-        Pip is the goblin who does the chewing. He is a mascot, not a cloud service.
+        That is the whole idea: a toolkit that lives in the browser, not a cloud service.
       </p>
       <p className="mt-4 text-body">
         The source is public, so you can read every line and check the privacy claim yourself.

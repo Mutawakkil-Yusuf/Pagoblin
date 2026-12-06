@@ -8,7 +8,7 @@
  * Errors are classified so tools can show calm, specific copy.
  */
 import * as Comlink from "comlink";
-import { protectArgs, unlockArgs } from "./impl/qpdf";
+import { protectArgs, repairArgs, unlockArgs } from "./impl/qpdf";
 import { toast } from "@/lib/store/toasts";
 import type {
   CompressInput,
@@ -56,6 +56,19 @@ import type {
   ThumbsInput,
   ThumbsOutput,
   UnlockInput,
+  AnnotateInput,
+  AnnotateOutput,
+  CropInput,
+  CropOutput,
+  FindTextInput,
+  FindTextOutput,
+  FinishInput,
+  FinishOutput,
+  ImposeInput,
+  ImposeOutput,
+  OutlineInput,
+  OutlineOutput,
+  RepairInput,
 } from "./types";
 
 export class CancelledError extends Error {
@@ -232,6 +245,12 @@ export const runFormInspect = makeJobRunner<FormInspectInput, FormInspectOutput>
 export const runFormFill = makeJobRunner<FormFillInput, FormFillOutput>(mkForms, "fill");
 export const runVerify = makeJobRunner<PdfVerifyInput, PdfVerifyOutput>(mkVerify, "verify");
 export const runCompare = makeJobRunner<PdfCompareInput, PdfCompareOutput>(mkVerify, "compare");
+export const runFinish = makeJobRunner<FinishInput, FinishOutput>(mkPdfTool, "finish");
+export const runCrop = makeJobRunner<CropInput, CropOutput>(mkPdfTool, "crop");
+export const runImpose = makeJobRunner<ImposeInput, ImposeOutput>(mkPdfTool, "impose");
+export const runAnnotate = makeJobRunner<AnnotateInput, AnnotateOutput>(mkPdfTool, "annotate");
+export const runOutline = makeJobRunner<OutlineInput, OutlineOutput>(mkThumbs, "outline");
+export const runFindText = makeJobRunner<FindTextInput, FindTextOutput>(mkThumbs, "find");
 
 /* ---------- qpdf (protect / unlock) ---------- */
 type QpdfReply = {
@@ -240,9 +259,10 @@ type QpdfReply = {
   error?: string;
   progress?: boolean;
   label?: string;
+  report?: string[];
 };
 
-type QpdfRequest = { mode: "protect" | "unlock"; input: PdfData; args: string[] };
+type QpdfRequest = { mode: "protect" | "unlock" | "repair"; input: PdfData; args: string[] };
 
 function bytesToBlob(bytes: Uint8Array): Blob {
   const copy = new Uint8Array(bytes.byteLength);
@@ -288,7 +308,7 @@ function runQpdf(request: QpdfRequest, opts: JobOptions = {}): Promise<SecurityO
         return;
       }
       const blob = bytesToBlob(data.bytes);
-      finish(() => resolve({ blob, encrypted: request.mode === "protect" }));
+      finish(() => resolve({ blob, encrypted: request.mode === "protect", report: data.report }));
     };
     worker.onerror = (e) => {
       finish(() => reject(new EngineError("failed", e.message || "The security tool failed to start.")));
@@ -315,6 +335,10 @@ export function runProtect(input: ProtectInput, opts?: JobOptions): Promise<Secu
 
 export function runUnlock(input: UnlockInput, opts?: JobOptions): Promise<SecurityOutput> {
   return runQpdf({ mode: "unlock", input: input.file, args: unlockArgs(input.password) }, opts);
+}
+
+export function runRepair(input: RepairInput, opts?: JobOptions): Promise<SecurityOutput> {
+  return runQpdf({ mode: "repair", input: input.file, args: repairArgs(input.password || undefined) }, opts);
 }
 
 /** Read a page count in a worker, without copying the file on the main thread. */

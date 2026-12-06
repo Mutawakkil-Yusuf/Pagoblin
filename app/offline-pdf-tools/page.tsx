@@ -61,7 +61,7 @@ export default function OfflinePdfToolsPage() {
 
       <div className="mt-10 max-w-[760px] md:mt-14">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Offline PDF toolkit</p>
-        <h1 className="mt-3 font-display text-[clamp(38px,6vw,64px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-cream">
+        <h1 className="mt-3 font-display text-[clamp(38px,6vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em] text-cream">
           PDF tools that work with the Wi-Fi off
         </h1>
         <p className="mt-5 text-body-l leading-7 text-muted">

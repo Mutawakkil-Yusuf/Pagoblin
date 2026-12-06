@@ -47,7 +47,7 @@ export function DiagHook() {
       className="fixed inset-x-2 bottom-28 z-100 rounded-card border-2 border-orange bg-ink p-3 text-left"
       onClick={() => setOpen((v) => !v)}
     >
-      <p className="text-[13px] font-bold text-orange">Pip bumping into something ({msgs.length}) — tap</p>
+      <p className="text-[13px] font-bold text-orange">Something went wrong ({msgs.length}) — tap</p>
       {(open ? msgs : msgs.slice(-1)).map((m, i) => (
         <p key={i} className="mt-1 break-all font-mono text-[11px] leading-4 text-cream">
           [{m.kind}] {m.text}

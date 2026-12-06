@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppPage } from "@/components/nav/AppPage";
-import { Pip } from "@/components/pip/Pip";
+import { PagoblinMark } from "@/components/ui/Logo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { StaticFaq } from "@/components/site/StaticFaq";
 import { faqPageSchema, webPageSchema } from "@/lib/seo/schema";
@@ -54,9 +54,9 @@ export default function ProPage() {
       />
 
       <div className="mt-10 text-center md:mt-6">
-        <Pip mood="wow" size={120} className="mx-auto" />
-        <h1 className="mt-4 font-display text-h1 font-extrabold leading-none">Pagoblin Pro</h1>
-        <p className="mt-2 text-body-l text-muted">Pay once. Keep Pip forever.</p>
+        <PagoblinMark size={84} className="mx-auto" />
+        <h1 className="mt-4 font-display text-h1 font-semibold leading-none">Pagoblin Pro</h1>
+        <p className="mt-2 text-body-l text-muted">Pay once. No subscription.</p>
       </div>
 
       <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -70,8 +70,8 @@ export default function ProPage() {
       <div className="mt-8 grid gap-3">
         <div className="rounded-card-l border border-line bg-surface p-5">
           <header className="flex items-baseline justify-between">
-            <h2 className="font-display text-h3 font-extrabold">Free</h2>
-            <span className="font-display text-h3 font-extrabold text-amber">£0</span>
+            <h2 className="font-display text-h3 font-semibold">Free</h2>
+            <span className="font-display text-h3 font-semibold text-amber">£0</span>
           </header>
           <ul className="mt-3 space-y-2 text-body text-muted">
             <li>Every browser tool, including batch processing and OCR</li>
@@ -87,8 +87,8 @@ export default function ProPage() {
 
         <div className="rounded-card-l border-2 border-amber bg-surface p-5">
           <header className="flex items-baseline justify-between">
-            <h2 className="font-display text-h3 font-extrabold">Pro</h2>
-            <span className="font-display text-h3 font-extrabold text-amber">Not for sale yet</span>
+            <h2 className="font-display text-h3 font-semibold">Pro</h2>
+            <span className="font-display text-h3 font-semibold text-amber">Not for sale yet</span>
           </header>
           <ul className="mt-3 space-y-2 text-body text-muted">
             {proFeatures.map((f) => (

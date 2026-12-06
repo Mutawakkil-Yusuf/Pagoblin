@@ -47,7 +47,7 @@ export function PwaBoot() {
       aria-live="polite"
       className="pointer-events-none fixed left-1/2 top-[max(12px,env(safe-area-inset-top))] z-[70] -translate-x-1/2 rounded-pill border border-line bg-surface px-4 py-2 text-small font-bold text-cream shadow-pop"
     >
-      Offline. Pip still works.
+      Offline. Everything still works.
     </div>
   );
 }

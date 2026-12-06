@@ -47,7 +47,7 @@ export default function DocsPage() {
 
       <div className="mt-10 md:mt-14">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Documentation</p>
-        <h1 className="mt-3 font-display text-[clamp(38px,6vw,56px)] font-extrabold leading-[1.03] tracking-[-0.03em] text-cream">
+        <h1 className="mt-3 font-display text-[clamp(38px,6vw,56px)] font-semibold leading-[1.03] tracking-[-0.03em] text-cream">
           Pagoblin docs
         </h1>
         <p className="mt-4 text-body-l leading-7 text-muted">
@@ -251,13 +251,21 @@ export default function DocsPage() {
       <section id="self-hosting" className="mt-12 scroll-mt-24">
         <h2 className="font-display text-h2 text-cream">Self-hosting and Teams</h2>
         <p className="mt-4 text-body leading-6 text-muted">
-          The source is public under AGPL-3.0, so you can run your own copy. A Docker image and a Teams
-          self-host licence are planned but not shipped yet. Do not expect a supported self-host package
-          today; the current deployment target is a static Next.js build.
+          The source is public under AGPL-3.0, so you can run your own copy. The quickest route is Docker:
+        </p>
+        <pre className="mt-3 overflow-x-auto rounded-[12px] border border-line bg-ink p-4 font-mono text-[12px] leading-6 text-text-2">
+{`git clone https://github.com/Mutawakkil-Yusuf/Pagoblin.git
+cd Pagoblin
+docker compose up --build`}
+        </pre>
+        <p className="mt-4 text-body leading-6 text-muted">
+          That builds the app and serves it on port 3000. Set NEXT_PUBLIC_SITE_URL to your public address before
+          building if canonical links and the sitemap should use it. A Teams self-host licence is still planned;
+          the Docker image itself carries no accounts or phone-home of any kind.
         </p>
         <p className="mt-4 text-body leading-6 text-muted">
-          If you need a self-hosted deployment for an organisation, open an issue and describe the
-          environment. That is how the requirement will be shaped.
+          If your organisation needs more (SSO, managed deployment), open an issue and describe the environment.
+          That is how the requirement will be shaped.
         </p>
       </section>
 

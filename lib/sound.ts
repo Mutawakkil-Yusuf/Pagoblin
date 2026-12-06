@@ -7,17 +7,16 @@
 
 export type Cue =
   | "pop"
-  | "gulp"
+  | "confirm"
   | "success"
   | "error"
   | "toggle-on"
   | "toggle-off"
-  | "giggle"
   | "stamp"
   | "reorder"
   | "woosh";
 
-export type LoopName = "chew";
+export type LoopName = "tick";
 
 const MASTER_MAX = 0.25;
 
@@ -149,10 +148,10 @@ function bistable(on: boolean) {
 const cueFn: Record<Cue, () => void> = {
   // Sine 600 -> 300 Hz, 60 ms, gain 0.2: button taps, chip select
   pop: () => tone({ type: "sine", from: 600, to: 300, dur: 0.06, gain: 0.2 }),
-  // Triangle 400 -> 150 Hz twice, 120 ms total, lowpass 800: file dropped or added
-  gulp: () => {
-    tone({ type: "triangle", from: 400, to: 150, dur: 0.06, gain: 0.2, lowpass: 800 });
-    tone({ type: "triangle", from: 400, to: 150, dur: 0.06, gain: 0.14, delay: 0.07, lowpass: 800 });
+  // Two soft sine notes, 660 then 880 Hz: file dropped or added
+  confirm: () => {
+    tone({ type: "sine", from: 660, dur: 0.07, gain: 0.12 });
+    tone({ type: "sine", from: 880, dur: 0.09, gain: 0.12, delay: 0.07 });
   },
   // Arpeggio C5 E5 G5 C6, 80 ms apart, sine + triangle, light reverb, ~600 ms
   success: () => {
@@ -170,12 +169,6 @@ const cueFn: Record<Cue, () => void> = {
   },
   "toggle-on": () => bistable(true),
   "toggle-off": () => bistable(false),
-  // Three quick sine notes 700, 900, 800 Hz, 40 ms each
-  giggle: () => {
-    tone({ type: "sine", from: 700, dur: 0.04, gain: 0.16 });
-    tone({ type: "sine", from: 900, dur: 0.04, gain: 0.16, delay: 0.05 });
-    tone({ type: "sine", from: 800, dur: 0.04, gain: 0.14, delay: 0.1 });
-  },
   // Sine at 140 Hz, 120 ms, plus a tiny noise tick: signature placed
   stamp: () => {
     tone({ type: "sine", from: 140, dur: 0.12, gain: 0.24 });
@@ -188,17 +181,12 @@ const cueFn: Record<Cue, () => void> = {
 
 type Loop = { timers: ReturnType<typeof setTimeout>[]; interval: ReturnType<typeof setInterval> | null };
 const loops: Record<LoopName, Loop> = {
-  chew: { timers: [], interval: null },
+  tick: { timers: [], interval: null },
 };
 
-function chewOnce() {
-  // Short filtered noise burst (bandpass 900 Hz, 40 ms), small random volume.
-  noiseBurst({ dur: 0.04, freq: 900, gain: 0.09 + Math.random() * 0.05 });
-}
-
-let crumbListener: (() => void) | null = null;
-export function setChewCrumbListener(fn: (() => void) | null) {
-  crumbListener = fn;
+function tickOnce() {
+  // Very soft progress tick: a short high sine blip, low gain.
+  tone({ type: "sine", from: 1500, dur: 0.025, gain: 0.035 });
 }
 
 function stopAllLoops() {
@@ -215,7 +203,7 @@ export const sound = {
       /* Sound is never the only feedback; stay silent on failure. */
     }
   },
-  /** Matches Pip's mouth: a chew tick every 220 ms with jittered timing. */
+  /** Soft progress tick every 400 ms while a job runs. */
   startLoop(loopName: LoopName) {
     const l = loops[loopName];
     if (muted || l.interval) return;
@@ -223,15 +211,8 @@ export const sound = {
     l.interval = setInterval(() => {
       if (muted) return;
       if (typeof document !== "undefined" && document.hidden) return;
-      chewOnce();
-      const jitter = setTimeout(() => {
-        if (!muted) {
-          chewOnce();
-          crumbListener?.();
-        }
-      }, 60 + Math.random() * 80);
-      l.timers.push(jitter);
-    }, 220);
+      tickOnce();
+    }, 400);
   },
   stopLoop(loopName: LoopName) {
     const l = loops[loopName];

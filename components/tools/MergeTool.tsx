@@ -38,9 +38,6 @@ import { sound } from "@/lib/sound";
 import { haptic } from "@/lib/haptics";
 import { springs } from "@/lib/motion";
 import { toast } from "@/lib/store/toasts";
-import { usePipEvents } from "@/lib/store/pip";
-
-const ROW_BG = ["bg-amber", "bg-cream", "bg-peach", "bg-sky", "bg-orange"];
 
 export function MergeTool() {
   const files = useToolFiles((s) => s.files.merge);
@@ -51,7 +48,6 @@ export function MergeTool() {
   const reorder = useToolFiles((s) => s.reorder);
   const clear = useToolFiles((s) => s.clear);
   const setResult = useDoneStore((s) => s.setResult);
-  const gulp = usePipEvents((s) => s.gulp);
   const router = useRouter();
 
   const [busy, setBusy] = useState(false);
@@ -65,7 +61,6 @@ export function MergeTool() {
 
   const ingest = (items: FileItem[]) => {
     add("merge", items);
-    gulp();
     for (const it of items) {
       void readPageCount(it.file)
         .then(({ pageCount, encrypted }) => {
@@ -108,7 +103,7 @@ export function MergeTool() {
 
   const run = async () => {
     setBusy(true);
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const buffers = [];
@@ -122,7 +117,7 @@ export function MergeTool() {
           },
         },
       );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       setResult({
@@ -137,7 +132,7 @@ export function MergeTool() {
       clear("merge");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       setBusy(false);
@@ -227,7 +222,6 @@ function SortableRow(props: {
   onMove: (dir: -1 | 1) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: props.item.id });
-  const rowBg = ROW_BG[props.index % ROW_BG.length];
   return (
     <motion.div
       ref={setNodeRef}
@@ -244,7 +238,7 @@ function SortableRow(props: {
       exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.16 } }}
       transition={{ type: "spring", ...springs.snappy }}
       style={{ transform: CSS.Translate.toString(transform), transition, zIndex: isDragging ? 5 : undefined }}
-      className={`flex min-h-[72px] items-center gap-3 rounded-phone-chip px-3.5 text-ink ${isDragging ? "bg-peach" : rowBg}`}
+      className={`flex min-h-[64px] items-center gap-3 rounded-[12px] border px-3.5 ${isDragging ? "border-gold bg-shell-hover text-cream" : "border-line bg-surface text-cream"}`}
     >
       <button
         type="button"
@@ -255,26 +249,26 @@ function SortableRow(props: {
       >
         <IconDrag />
       </button>
-      <span aria-hidden="true" className="tnum flex h-[30px] w-[30px] flex-none items-center justify-center rounded-full bg-ink font-display text-[14px] font-extrabold text-amber">
+      <span aria-hidden="true" className="tnum flex h-[30px] w-[30px] flex-none items-center justify-center rounded-full border border-line bg-shell-panel2 text-[13px] font-medium text-shell-mute">
         {props.index + 1}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-bold text-[15px]">{props.item.name}</span>
-        <span className="block text-[12px]">
+        <span className="block truncate text-[14px] font-medium">{props.item.name}</span>
+        <span className="block text-[12px] text-shell-mute">
           {props.pages != null ? `${props.pages} ${props.pages === 1 ? "page" : "pages"}` : "counting…"} · {formatBytes(props.item.size)}
         </span>
       </span>
       <span className="flex items-center gap-0.5">
-        <button type="button" aria-label={`Move ${props.item.name} up`} className="hidden h-[44px] w-[44px] text-ink/70 hover:text-ink md:block" onClick={() => props.onMove(-1)}>
+        <button type="button" aria-label={`Move ${props.item.name} up`} className="hidden h-[44px] w-[44px] text-dim-2 hover:text-cream md:block" onClick={() => props.onMove(-1)}>
           ↑
         </button>
-        <button type="button" aria-label={`Move ${props.item.name} down`} className="hidden h-[44px] w-[44px] text-ink/70 hover:text-ink md:block" onClick={() => props.onMove(1)}>
+        <button type="button" aria-label={`Move ${props.item.name} down`} className="hidden h-[44px] w-[44px] text-dim-2 hover:text-cream md:block" onClick={() => props.onMove(1)}>
           ↓
         </button>
         <button
           type="button"
           aria-label={`Remove ${props.item.name}`}
-          className="flex h-[44px] w-[44px] items-center justify-center rounded-[22px] bg-ink/10 text-ink"
+          className="flex h-[44px] w-[44px] items-center justify-center rounded-[9px] text-shell-mute hover:bg-shell-hover hover:text-cream"
           onClick={props.onRemove}
         >
           <IconClose width={16} height={16} />

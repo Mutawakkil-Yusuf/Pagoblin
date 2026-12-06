@@ -34,7 +34,7 @@ export default function CompareHubPage() {
 
       <div className="mt-10 max-w-[800px] md:mt-14">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Honest comparisons</p>
-        <h1 className="mt-3 font-display text-[clamp(38px,6vw,64px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-cream">
+        <h1 className="mt-3 font-display text-[clamp(38px,6vw,64px)] font-semibold leading-[1.02] tracking-[-0.03em] text-cream">
           The PDF sites you know, compared fairly
         </h1>
         <p className="mt-5 text-body-l leading-7 text-muted">

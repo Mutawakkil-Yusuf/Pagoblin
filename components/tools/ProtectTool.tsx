@@ -81,7 +81,7 @@ export function ProtectTool() {
         return;
       }
       add("protect", [{ ...first, pageCount: info.pageCount ?? undefined }]);
-      sound.play("gulp");
+      sound.play("confirm");
       haptic("success");
     } catch {
       toast.error(fileErrors.unopenable);
@@ -112,7 +112,7 @@ export function ProtectTool() {
     setBusy(true);
     setProgress(0);
     setLabel(mode === "protect" ? "Locking" : "Unlocking");
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const stem = item.name.replace(/\.pdf$/i, "");
@@ -144,7 +144,7 @@ export function ProtectTool() {
                 },
               },
             );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const locked = mode === "protect";
@@ -162,7 +162,7 @@ export function ProtectTool() {
       clear("protect");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError) return;
@@ -218,13 +218,13 @@ export function ProtectTool() {
           />
 
           <ToolCard>
-            <h2 className="font-display text-h3 font-extrabold">
+            <h2 className="font-display text-h3 font-semibold">
               {mode === "protect" ? "Choose a password" : "Enter the current password"}
             </h2>
             <p className="mt-1 text-body text-muted">
               {mode === "protect"
                 ? "Anyone opening the file will need this password. Keep it safe: there is no reset."
-                : "Pip removes the password from your copy. The original stays as it is."}
+                : "The password is removed from your copy. The original stays as it is."}
             </p>
 
             <div className="mt-4 flex flex-col gap-3">

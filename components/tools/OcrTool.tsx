@@ -60,7 +60,7 @@ export function OcrTool() {
         return;
       }
       add("ocr", [{ ...first, pageCount: info.pageCount }]);
-      sound.play("gulp");
+      sound.play("confirm");
       haptic("success");
     } catch {
       toast.error(fileErrors.unopenable);
@@ -79,7 +79,7 @@ export function OcrTool() {
     setBusy(true);
     setProgress(0);
     setLabel("Starting the OCR engine");
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const out = await ocrPdf({
@@ -94,13 +94,13 @@ export function OcrTool() {
         },
       });
       if (out.chars === 0) {
-        sound.stopLoop("chew");
+        sound.stopLoop("tick");
         sound.play("error");
         haptic("error");
         toast.error("No readable words found. Try a clearer scan, or pick the language the document is in.");
         return;
       }
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const stem = item.name.replace(/\.pdf$/i, "");
@@ -125,7 +125,7 @@ export function OcrTool() {
       clear("ocr");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError || controller.signal.aborted) return;
@@ -156,7 +156,7 @@ export function OcrTool() {
           />
 
           <ToolCard>
-            <h2 className="font-display text-h3 font-extrabold">Language in the document</h2>
+            <h2 className="font-display text-h3 font-semibold">Language in the document</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {OCR_LANGS.map((l) => (
                 <Chip key={l.key} label={l.label} selected={lang === l.key} onClick={() => setLang(l.key)} />
@@ -166,7 +166,7 @@ export function OcrTool() {
               Only the chosen language pack is loaded, then kept on this device for next time.
             </p>
 
-            <h2 className="mt-5 font-display text-h3 font-extrabold">Output</h2>
+            <h2 className="mt-5 font-display text-h3 font-semibold">Output</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               <Chip label="Searchable PDF" selected={mode === "pdf"} onClick={() => setMode("pdf")} />
               <Chip label="Plain text" selected={mode === "text"} onClick={() => setMode("text")} />
@@ -177,7 +177,7 @@ export function OcrTool() {
                 : "Just the words, in reading order, as a .txt file."}
             </p>
 
-            <h2 className="mt-5 font-display text-h3 font-extrabold">Pages</h2>
+            <h2 className="mt-5 font-display text-h3 font-semibold">Pages</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               <Chip label="All pages" selected={scope === "all"} onClick={() => setScope("all")} />
               <Chip label="Choose a range" selected={scope === "range"} onClick={() => setScope("range")} />

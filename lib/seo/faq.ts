@@ -12,7 +12,7 @@ export const mergeFAQ: FAQItem[] = [
   },
   {
     q: "Is there a file size limit?",
-    a: "There is no hard limit. Very large files work, but Pip needs memory, so on phones a few hundred megabytes may be slow. You get a gentle warning before that happens.",
+    a: "There is no hard limit. Very large files work, but large files need memory, so on phones a few hundred megabytes may be slow. You get a gentle warning before that happens.",
   },
   {
     q: "Can I merge scanned documents?",
@@ -48,11 +48,11 @@ export const splitFAQ: FAQItem[] = [
 export const compressFAQ: FAQItem[] = [
   {
     q: "What does squeezing to a target size do?",
-    a: "Type how small the PDF must be — 2 MB for a visa portal, say — and Pip tries different quality levels, measuring each one, until the file fits. Pip only ever reports sizes it really measured.",
+    a: "Type how small the PDF must be — 2 MB for a visa portal, say — and different quality levels are tried, measuring each result, until the file fits. Only sizes that were actually measured are ever shown.",
   },
   {
     q: "What if my file cannot reach the target?",
-    a: "Pip tells you straight: the file gets as small as its content allows, and you see the honest number. Dense scans sometimes just have too much image data.",
+    a: "The honest answer: the file gets as small as its content allows, and you see the honest number. Dense scans sometimes just have too much image data.",
   },
   {
     q: "Will my text stay sharp?",
@@ -61,7 +61,7 @@ export const compressFAQ: FAQItem[] = [
   PRIVACY_LINE,
   {
     q: "Why does upgrading take a few seconds?",
-    a: "Pip measures several compression levels to find the best one that fits your target. That is real work, done locally, and you can watch the progress.",
+    a: "Several compression levels are measured to find the best one that fits your target. That is real work, done locally, and you can watch the progress.",
   },
 ];
 
@@ -76,12 +76,12 @@ export const convertFAQ: FAQItem[] = [
   },
   {
     q: "Does the quality slider matter?",
-    a: "Yes. It sets how many pixels Pip renders and how heavily images are encoded. Left side is smaller files, right side is sharper images.",
+    a: "Yes. It sets how many pixels are rendered and how heavily images are encoded. Left side is smaller files, right side is sharper images.",
   },
   PRIVACY_LINE,
   {
     q: "Can I convert images into one PDF?",
-    a: "Yes. Drop several images, arrange them, choose Fit page or A4, and Pip builds one PDF.",
+    a: "Yes. Drop several images, arrange them, choose Fit page or A4, and one PDF is built from them.",
   },
 ];
 
@@ -92,11 +92,11 @@ export const signFAQ: FAQItem[] = [
   },
   {
     q: "Can I type my name in a signature font?",
-    a: "Yes. Type it and Pip draws it in a bold signature style. The text is drawn locally and embedded into the page.",
+    a: "Yes. Type it and the text is drawn in a bold signature style. The text is drawn locally and embedded into the page.",
   },
   {
     q: "Can I upload a photo of my signature?",
-    a: "Yes. A JPG or PNG works. Pip gently removes the white background so it looks right on the page.",
+    a: "Yes. A JPG or PNG works. The white background is removed automatically so it looks right on the page.",
   },
   {
     q: "How do I place it on the right page?",
@@ -372,6 +372,90 @@ export const compressOfflineFAQ: FAQItem[] = [
   {
     q: "Why is the result sometimes larger than expected?",
     a: "A PDF that is already mostly compressed images may not shrink much without visible damage. Pagoblin reports the measured size so you can decide whether the quality trade-off is worth it.",
+  },
+  PRIVACY_LINE,
+];
+
+export const finishFAQ: FAQItem[] = [
+  {
+    q: "What can Finish add to each page?",
+    a: "A header and footer line (left, centre or right aligned), a diagonal watermark word, and sequential Bates numbers. Tokens {page}, {pages}, {date} and {file} are filled in per page.",
+  },
+  {
+    q: "Is the text added on top of my pages?",
+    a: "Yes. Text is drawn over the existing page content, so keep headers in the margins or use a light watermark opacity. Nothing already on the page is removed.",
+  },
+  PRIVACY_LINE,
+];
+
+export const repairFAQ: FAQItem[] = [
+  {
+    q: "What does Repair do?",
+    a: "It rewrites the file structure with qpdf, rebuilding cross-reference data that damage often breaks. The output is a clean, newly written PDF.",
+  },
+  {
+    q: "Can it recover a file that will not open at all?",
+    a: "Sometimes. qpdf is forgiving about broken structure, but bytes that are simply missing cannot be invented. If repair fails, the honest answer is that the file needs its original exported again.",
+  },
+  PRIVACY_LINE,
+];
+
+export const annotateFAQ: FAQItem[] = [
+  {
+    q: "Are annotations added as PDF comments?",
+    a: "No. Annotations are drawn onto the page and flattened into the file, so they print exactly as shown and cannot be removed afterwards. Keep an unmarked copy if you need one.",
+  },
+  {
+    q: "Can I highlight every mention of a word?",
+    a: "Yes. Use Find and highlight: type a term and every occurrence on the chosen pages is highlighted at once. Handy for essays and long reports.",
+  },
+  PRIVACY_LINE,
+];
+
+export const diffFAQ: FAQItem[] = [
+  {
+    q: "What does visual compare show?",
+    a: "Both files rendered page by page. Pages with pixel differences are marked changed with the percentage of the page that differs, and diff images paint changed regions red.",
+  },
+  {
+    q: "Why might identical content still differ?",
+    a: "Re-exporting a PDF can change rendering slightly (compression, fonts, anti-aliasing). Small percentage differences on every page usually mean that, not real edits.",
+  },
+  PRIVACY_LINE,
+];
+
+export const cropFAQ: FAQItem[] = [
+  {
+    q: "Does cropping delete content?",
+    a: "Cropping shrinks the page box, so trimmed margins are hidden in normal viewers and printing. Keep your original if you might need the edges back.",
+  },
+  {
+    q: "Can I crop only some pages?",
+    a: "Yes. Choose All pages or type a range; margins in percent apply to each selected page.",
+  },
+  PRIVACY_LINE,
+];
+
+export const printFAQ: FAQItem[] = [
+  {
+    q: "What layouts are available?",
+    a: "2-up handouts (two pages stacked per sheet), 4-up sheets, and saddle-stitch booklets on landscape paper, in A4 or Letter.",
+  },
+  {
+    q: "How do booklets print?",
+    a: "Print double-sided, flip on short edge, then fold the stack in half. Pages are ordered so the fold reads correctly.",
+  },
+  PRIVACY_LINE,
+];
+
+export const outlineFAQ: FAQItem[] = [
+  {
+    q: "What if my PDF has no bookmarks?",
+    a: "Some PDFs never had an outline embedded. The tool says so plainly; the Split tool ranges mode is the fallback.",
+  },
+  {
+    q: "Can I extract one chapter?",
+    a: "Yes. Tick the sections you want; each runs from its bookmark to the next top-level bookmark and comes out as its own PDF.",
   },
   PRIVACY_LINE,
 ];

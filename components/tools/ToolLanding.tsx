@@ -5,7 +5,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AppPage } from "@/components/nav/AppPage";
-import { Pip } from "@/components/pip/Pip";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedTools } from "@/components/seo/RelatedTools";
@@ -14,7 +13,6 @@ import { toolSeoFor } from "@/lib/seo/tools";
 import { useToolFiles } from "@/lib/store/docs";
 import type { FileItem } from "@/lib/files";
 import { DropZone } from "@/components/ui/DropZone";
-import { usePipEvents } from "@/lib/store/pip";
 import { sound } from "@/lib/sound";
 
 export type FAQItem = { q: string; a: string };
@@ -66,12 +64,11 @@ export function ToolLanding(props: {
           </nav>
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h1 className="font-display text-h2 font-extrabold tracking-[-1px] text-cream md:text-[40px] md:leading-[44px]">
+              <h1 className="font-display text-h2 font-semibold tracking-[-1px] text-cream md:text-[40px] md:leading-[44px]">
                 {title}
               </h1>
               <p className="mt-2 max-w-[560px] text-body leading-6 text-muted">{intro}</p>
             </div>
-            <Pip mood="idle" size={56} className="hidden flex-none md:block" />
           </div>
           <div className="mt-7">{children}</div>
         </div>
@@ -99,7 +96,7 @@ export function OwnerNote() {
     <div className="mt-8 rounded-card-l bg-surface p-5 text-body leading-6 text-muted">
       <p>
         <strong className="text-cream">Your file never leaves your device.</strong> Pagoblin has no
-        upload step. Pip chews the PDF right here in your browser, and even works
+        upload step. Everything is processed right here in your browser, and even works
         offline once the page has loaded once.
       </p>
     </div>
@@ -113,15 +110,13 @@ export function ToolEmptyDrop(props: {
   hint?: string;
   onFiles: (items: FileItem[]) => void | Promise<void>;
 }) {
-  const pipGulp = usePipEvents((s) => s.gulp);
   return (
     <DropZone
       accept={props.accept === "pdf" ? ["pdf"] : props.accept === "image" ? ["image"] : ["pdf"]}
       label={props.label ?? "Add file"}
       hint={props.hint}
       onFiles={async (items) => {
-        sound.play("gulp");
-        pipGulp();
+        sound.play("confirm");
         await props.onFiles(items);
       }}
       className="mt-6"

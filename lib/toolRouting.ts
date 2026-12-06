@@ -27,7 +27,14 @@ export type ToolKey =
   | "redact"
   | "form"
   | "ocr"
-  | "batch";
+  | "batch"
+  | "finish"
+  | "repair"
+  | "annotate"
+  | "diff"
+  | "crop"
+  | "print"
+  | "outline";
 
 const ROUTE_TOOLS: { match: RegExp; tool: ToolKey; kinds: FileKind[] }[] = [
   { match: /^\/merge-pdf/, tool: "merge", kinds: ["pdf"] },
@@ -47,6 +54,13 @@ const ROUTE_TOOLS: { match: RegExp; tool: ToolKey; kinds: FileKind[] }[] = [
   { match: /^\/form-pdf/, tool: "form", kinds: ["pdf"] },
   { match: /^\/ocr-pdf/, tool: "ocr", kinds: ["pdf"] },
   { match: /^\/batch-pdf/, tool: "batch", kinds: ["pdf"] },
+  { match: /^\/finish-pdf/, tool: "finish", kinds: ["pdf"] },
+  { match: /^\/repair-pdf/, tool: "repair", kinds: ["pdf"] },
+  { match: /^\/annotate-pdf/, tool: "annotate", kinds: ["pdf"] },
+  { match: /^\/diff-pdf/, tool: "diff", kinds: ["pdf"] },
+  { match: /^\/crop-pdf/, tool: "crop", kinds: ["pdf"] },
+  { match: /^\/print-pdf/, tool: "print", kinds: ["pdf"] },
+  { match: /^\/outline-pdf/, tool: "outline", kinds: ["pdf"] },
   { match: /^\/flows/, tool: "flows", kinds: ["pdf"] },
   { match: /^\/app\/tools/, tool: "home", kinds: ["pdf"] },
   { match: /^\/app/, tool: "home", kinds: ["pdf"] },
@@ -75,6 +89,13 @@ export function ACTIVE_TOOL_KINDS(tool: ToolKey): FileKind[] {
     case "form":
     case "ocr":
     case "batch":
+    case "finish":
+    case "repair":
+    case "annotate":
+    case "diff":
+    case "crop":
+    case "print":
+    case "outline":
       return ["pdf"];
     case "convert":
       return ["pdf", "image", "text"];

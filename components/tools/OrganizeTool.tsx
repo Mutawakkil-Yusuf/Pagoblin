@@ -22,7 +22,6 @@ import { rectSortingStrategy, SortableContext, arrayMove, sortableKeyboardCoordi
 import { CSS } from "@dnd-kit/utilities";
 import { DropZone } from "@/components/ui/DropZone";
 import { Button } from "@/components/ui/core";
-import { Pip } from "@/components/pip/Pip";
 import { BusyCard, StickyAction, ToolCard, ToolNote } from "@/components/tools/ToolParts";
 import { IconDrag } from "@/components/ui/Icons";
 import { useToolFiles } from "@/lib/store/docs";
@@ -90,7 +89,7 @@ export function OrganizeTool() {
         })),
       ),
     ]);
-    sound.play("gulp");
+    sound.play("confirm");
     haptic("success");
   };
 
@@ -194,7 +193,7 @@ export function OrganizeTool() {
     controllerRef.current = controller;
     setBusy(true);
     setProgress(0);
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const sourceIndex = new Map(sources.map((s, i) => [s.id, i]));
@@ -211,7 +210,7 @@ export function OrganizeTool() {
           },
         },
       );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const stem = sources[0]?.name.replace(/\.pdf$/i, "") || "document";
@@ -228,7 +227,7 @@ export function OrganizeTool() {
       });
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError) return;

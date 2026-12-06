@@ -60,7 +60,7 @@ export function PdfTextTool() {
         return;
       }
       add("text", [{ ...first, pageCount: info.pageCount }]);
-      sound.play("gulp");
+      sound.play("confirm");
       haptic("success");
     } catch {
       toast.error(fileErrors.unopenable);
@@ -79,7 +79,7 @@ export function PdfTextTool() {
     setBusy(true);
     setProgress(0);
     setLabel("Reading");
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const out = await runPdfText(
@@ -92,24 +92,31 @@ export function PdfTextTool() {
           },
         },
       );
+      if (out.note === "no-tables") {
+        sound.stopLoop("tick");
+        sound.play("error");
+        haptic("error");
+        toast.error("No tables detected on these pages. Try Plain text, or check the pages contain a table.");
+        return;
+      }
       if (out.chars === 0) {
-        sound.stopLoop("chew");
+        sound.stopLoop("tick");
         sound.play("error");
         haptic("error");
         toast.error("No selectable text found. This looks like a scan; use the OCR tool to read it.");
         return;
       }
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const stem = item.name.replace(/\.pdf$/i, "");
-      const ext = format === "markdown" ? "md" : "txt";
+      const ext = format === "markdown" ? "md" : format === "csv" ? "csv" : format === "docx" ? "docx" : "txt";
       setResult({
         id: `text-${Date.now()}`,
         tool: format === "markdown" ? "pdf-to-markdown" : "pdf-to-text",
-        headline: format === "markdown" ? "Markdown out!" : "Text out!",
+        headline: format === "csv" ? "Tables out!" : format === "docx" ? "Word out!" : format === "markdown" ? "Markdown out!" : "Text out!",
         sentence: `${item.name}: ${out.pages} ${out.pages === 1 ? "page" : "pages"}, ${out.chars.toLocaleString()} characters, as ${
-          format === "markdown" ? "Markdown" : "plain text"
+          format === "markdown" ? "Markdown" : format === "csv" ? "CSV tables" : format === "docx" ? "a Word document" : "plain text"
         }.`,
         beforeAfter: { before: item.size, after: out.blob.size, pages: out.pages },
         outputs: [{ blob: out.blob, name: `${stem}.${ext}` }],
@@ -118,7 +125,7 @@ export function PdfTextTool() {
       clear("text");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError) return;
@@ -149,18 +156,24 @@ export function PdfTextTool() {
           />
 
           <ToolCard>
-            <h2 className="font-display text-h3 font-extrabold">Format</h2>
+            <h2 className="font-display text-h3 font-semibold">Format</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               <Chip label="Plain text" selected={format === "text"} onClick={() => setFormat("text")} />
               <Chip label="Markdown" selected={format === "markdown"} onClick={() => setFormat("markdown")} />
+              <Chip label="Tables (CSV)" selected={format === "csv"} onClick={() => setFormat("csv")} />
+              <Chip label="Word (.docx)" selected={format === "docx"} onClick={() => setFormat("docx")} />
             </div>
             <p className="mt-2 text-small text-muted">
               {format === "text"
                 ? "Line breaks follow the page. Good for notes, search and copy-paste."
-                : "Headings come from larger text; bullets stay bullets. Good for docs and wikis."}
+                : format === "markdown"
+                  ? "Headings come from larger text; bullets stay bullets. Good for docs and wikis."
+                  : format === "csv"
+                    ? "Ruled columns become CSV rows. Good for invoices and research data."
+                    : "A simple Word document: headings from larger text, paragraphs in reading order."}
             </p>
 
-            <h2 className="mt-5 font-display text-h3 font-extrabold">Pages</h2>
+            <h2 className="mt-5 font-display text-h3 font-semibold">Pages</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               <Chip label="All pages" selected={scope === "all"} onClick={() => setScope("all")} />
               <Chip label="Choose a range" selected={scope === "range"} onClick={() => setScope("range")} />
@@ -204,7 +217,7 @@ export function PdfTextTool() {
 
           <StickyAction>
             <Button disabled={!canRun} className="w-full" size="lg" onClick={() => void run()} aria-busy={busy}>
-              {busy ? `Reading… ${Math.round(progress * 100)}%` : `Extract ${format === "markdown" ? "Markdown" : "text"}`}
+              {busy ? `Reading… ${Math.round(progress * 100)}%` : `Extract ${format === "markdown" ? "Markdown" : format === "csv" ? "tables" : format === "docx" ? "Word" : "text"}`}
             </Button>
           </StickyAction>
         </>

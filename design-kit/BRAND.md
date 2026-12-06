@@ -1,20 +1,17 @@
 # Pagoblin brand guide
 
 ## One line
-Pagoblin is a free, private PDF toolkit. A tiny goblin called Pip lives in your pocket and does the chewing. Files never leave the device.
+Pagoblin is a free, private PDF toolkit. Files never leave the device.
 
 ## Personality
 Warm, playful, quietly confident. Cute, never childish. Premium by being clean, not by being serious.
 
-## Pip (mascot)
-- A chubby page creature: amber body, folded dog-ear corner (top right), floppy goblin ears with peach insides, a small sprout on the head, big glossy eyes, rosy cheeks, tiny smile with one fang.
-- Files: `assets/pip-happy.svg` (default), `assets/pip-wow.svg` (compressing, surprised).
-- Use Pip on: welcome, home greeting, success, empty states, loading, the website hero and footer band.
-- Rules: Pip sits on dark or on cream, never on amber of the same shade. Tilt 4 to 8 degrees max. Never stretch, recolor, add outlines, add clothes or change the face. Do not use Pip on every screen. Tool screens stay calm.
-- Moods still to draw: sleepy (empty states) and cheer (arms up). Same shapes, only eyes, mouth and arms change.
+## Mascot (retired)
+- Pip, the goblin mascot, was removed from the product on 2026-12-06 for a mature tool feel. Do not use a character in product UI, copy, sounds or marketing. The brand mark is the page-P logo (`components/ui/Logo.tsx`, `PagoblinMark`).
+- `assets/pip-happy.svg` and `assets/pip-wow.svg` remain in the kit as historical reference only.
 
 ## Logo
-`assets/logo-lockup.svg` (Pip plus wordmark, cream on dark), `assets/app-icon.svg`, `assets/favicon.svg`. Wordmark is Bricolage Grotesque 800, tight tracking. Convert text to outlines before shipping.
+`assets/logo-lockup.svg` (page-P mark plus wordmark, cream on dark), `assets/app-icon.svg`, `assets/favicon.svg`. Wordmark is Bricolage Grotesque 800, tight tracking. Convert text to outlines before shipping.
 
 ## Colour
 Dark first. Warm black ground, amber and orange as energy, cream for cards.

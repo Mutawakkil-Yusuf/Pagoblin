@@ -8,14 +8,14 @@
  * A locked "Soon" chip explains Word/PowerPoint: they would need a server,
  * so they wait for Pro — the copy says exactly that.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Pip } from "@/components/pip/Pip";
 import { DropZone } from "@/components/ui/DropZone";
 import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { useToolFiles } from "@/lib/store/docs";
+import { FileHead } from "@/components/tools/ToolParts";
 import { useDoneStore } from "@/lib/store/done";
 import {
   EngineError,
@@ -25,7 +25,7 @@ import {
   runImageToPdf,
   runTextToPdf,
 } from "@/lib/engine/client";
-import { fileErrors, type FileItem } from "@/lib/files";
+import { fileErrors, makeFileItems, type FileItem } from "@/lib/files";
 import { formatBytes, pluralPages } from "@/lib/format";
 import { sound } from "@/lib/sound";
 import { haptic } from "@/lib/haptics";
@@ -62,6 +62,7 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [progressLabel, setProgressLabel] = useState("");
+  const cameraRef = useRef<HTMLInputElement | null>(null);
 
   // First PDF file, for the PDF→image tab.
   const pdfItem = files.find((f) => f.kind === "pdf");
@@ -108,7 +109,7 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
   const run = async () => {
     setBusy(true);
     setProgress(0);
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       if (tab === "pdf-to-image" && pdfItem) {
@@ -123,7 +124,7 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
             },
           },
         );
-        sound.stopLoop("chew");
+        sound.stopLoop("tick");
         sound.play("success");
         haptic("success");
         setResult({
@@ -145,7 +146,7 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
           { images, pageSize: "fit", margin: 6 },
           { onProgress: (p, label) => { setProgress(p); if (label) setProgressLabel(label); } },
         );
-        sound.stopLoop("chew");
+        sound.stopLoop("tick");
         sound.play("success");
         haptic("success");
         setResult({
@@ -163,7 +164,7 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
           { text: body, title: textItem?.name?.replace(/\.txt$/i, "") },
           { onProgress: (p, label) => { setProgress(p); if (label) setProgressLabel(label); } },
         );
-        sound.stopLoop("chew");
+        sound.stopLoop("tick");
         sound.play("success");
         haptic("success");
         setResult({
@@ -180,7 +181,7 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
       router.push("/done");
       setBusy(false);
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       setBusy(false);
@@ -225,38 +226,17 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
 
       {busy ? (
         <div className="rounded-card-l bg-surface p-6 text-center" role="status" aria-live="polite">
-          <Pip mood="chewing" size={120} className="mx-auto" />
+          <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
           <p className="mt-3 text-body text-muted">
-            {progressLabel || "Chewing…"} {Math.round(progress * 100)}%
+            {progressLabel || "Working…"} {Math.round(progress * 100)}%
           </p>
         </div>
       ) : tab === "pdf-to-image" ? (
         <>
           {pdfItem ? (
             <>
-              <motion.div
-                key={pdfItem.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-center justify-between rounded-phone-chip bg-amber px-3.5 py-3 text-ink"
-              >
-                <span className="min-w-0 flex-1 truncate font-bold text-[15px]">{pdfItem.name}</span>
-                <span className="tnum mr-1 shrink-0 text-[12px]">
-                  {pdfPages != null ? pluralPages(pdfPages) : "counting…"} · {formatBytes(pdfItem.size)}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Remove file"
-                  className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[22px] bg-ink/10 text-ink"
-                  onClick={() => {
-                    remove("convert", pdfItem.id);
-                    sound.play("pop");
-                  }}
-                >
-                  <IconClose width={16} height={16} />
-                </button>
-              </motion.div>
-              <h2 className="font-display text-h2 font-extrabold">Save as</h2>
+              <FileHead name={pdfItem.name} meta={`${pdfPages != null ? pluralPages(pdfPages) : "counting…"} · ${formatBytes(pdfItem.size)}`} onRemove={() => remove("convert", pdfItem.id)} />
+              <h2 className="font-display text-h2 font-semibold">Save as</h2>
               <div className="flex flex-wrap gap-2">
                 {FORMATS.map((f) => (
                   <Chip key={f.key} label={f.label} selected={format === f.key} onClick={() => setFormat(f.key)} />
@@ -286,14 +266,14 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
                   key={im.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center justify-between rounded-phone-chip bg-surface px-3.5 py-2.5"
+                  className="flex items-center justify-between rounded-[12px] border border-line bg-surface px-3.5 py-2.5"
                 >
-                  <span className="min-w-0 flex-1 truncate font-bold text-[14px]">{im.name}</span>
+                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{im.name}</span>
                   <span className="tnum mr-1 shrink-0 text-[12px] text-muted">{formatBytes(im.size)}</span>
                   <button
                     type="button"
                     aria-label={`Remove ${im.name}`}
-                    className="ml-2 flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[22px] bg-line/60"
+                    className="ml-2 flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[9px] text-shell-mute hover:bg-shell-hover hover:text-cream"
                     onClick={() => {
                       remove("convert", im.id);
                       sound.play("pop");
@@ -308,7 +288,38 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
               </p>
             </div>
           ) : (
-            <DropZone accept={["image"]} label="Add image" hint="Drop a JPG, PNG or WebP. Nothing is uploaded." onFiles={ingest} />
+            <div>
+              <DropZone accept={["image"]} label="Add image" hint="Drop a JPG, PNG or WebP. Nothing is uploaded." onFiles={ingest} />
+              <button
+                type="button"
+                className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] border border-line px-4 text-[14px] font-semibold text-text-2 hover:bg-shell-hover"
+                onClick={() => cameraRef.current?.click()}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <circle cx="12" cy="13.5" r="3.5" />
+                  <path d="M8 7l1.5-2.5h5L16 7" />
+                </svg>
+                Scan with camera
+              </button>
+              <input
+                ref={cameraRef}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                multiple
+                className="hidden"
+                aria-label="Scan pages with the camera"
+                onChange={async (e) => {
+                  const files = Array.from(e.target.files ?? []);
+                  e.target.value = "";
+                  if (!files.length) return;
+                  const given = await makeFileItems(files, { accept: ["image"], toolLabel: "this tool" });
+                  given.rejects.forEach((r) => toast.error(r.reason));
+                  if (given.items.length) ingest(given.items);
+                }}
+              />
+            </div>
           )}
         </>
       ) : (

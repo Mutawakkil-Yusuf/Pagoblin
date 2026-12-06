@@ -87,7 +87,7 @@ export function BatchTool() {
     }
     if (fresh.length) {
       add("batch", fresh);
-      sound.play("gulp");
+      sound.play("confirm");
       haptic("success");
     }
   };
@@ -102,7 +102,7 @@ export function BatchTool() {
     setProgress(0);
     setCurrent(0);
     setFailed([]);
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     const outputs: DoneBlob[] = [];
     const errors: { name: string; message: string }[] = [];
@@ -168,7 +168,7 @@ export function BatchTool() {
       }
     }
 
-    sound.stopLoop("chew");
+    sound.stopLoop("tick");
     const stopped = (stopRef.current || controller.signal.aborted) && processed < files.length;
     if (!outputs.length) {
       if (stopped) {
@@ -229,7 +229,7 @@ export function BatchTool() {
         <>
           <ToolCard className="!p-4">
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="font-display text-h3 font-extrabold">
+              <h2 className="font-display text-h3 font-semibold">
                 {files.length} {files.length === 1 ? "file" : "files"} queued
               </h2>
               <span className="tnum text-small text-muted">
@@ -284,7 +284,7 @@ export function BatchTool() {
           </ToolCard>
 
           <ToolCard>
-            <h2 className="font-display text-h3 font-extrabold">One job for every file</h2>
+            <h2 className="font-display text-h3 font-semibold">One job for every file</h2>
             <div className="mt-2 flex flex-col gap-2">
               {OPS.map((o) => (
                 <button
@@ -397,7 +397,7 @@ export function BatchTool() {
         </>
       ) : (
         <ToolCard>
-          <h2 className="font-display text-h3 font-extrabold">One queue, one zip</h2>
+          <h2 className="font-display text-h3 font-semibold">One queue, one zip</h2>
           <p className="mt-1 text-body text-muted">
             Compress, export images or extract text from many PDFs without repeating the same steps. Everything stays on
             this device.

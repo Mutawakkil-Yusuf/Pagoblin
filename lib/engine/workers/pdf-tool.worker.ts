@@ -1,6 +1,19 @@
-/** pdf-tool worker: rotate pages and place signatures (small pdf-lib jobs). */
+/** pdf-tool worker: rotate, sign, finish, crop, impose and annotate (small pdf-lib jobs). */
 import { PDFDocument, degrees } from "pdf-lib";
-import type { RotateInput, RotateOutput, SignPlaceInput, SignPlaceOutput } from "../types";
+import type {
+  AnnotateInput,
+  CropInput,
+  FinishInput,
+  ImposeInput,
+  RotateInput,
+  RotateOutput,
+  SignPlaceInput,
+  SignPlaceOutput,
+} from "../types";
+import { finishMain } from "../impl/finish";
+import { cropMain } from "../impl/crop";
+import { imposeMain } from "../impl/impose";
+import { annotateMain } from "../impl/annotate";
 import { assertNotCancelled, exposeJobs, readPdfData, resetCancel, u8Part } from "../worker-shared";
 
 async function rotate(input: RotateInput, onProgress: (p: number, label?: string) => void): Promise<RotateOutput> {
@@ -48,4 +61,8 @@ async function signPlace(input: SignPlaceInput, onProgress: (p: number, label?: 
 exposeJobs({
   rotate: (input, p) => rotate(input as RotateInput, p),
   sign: (input, p) => signPlace(input as SignPlaceInput, p),
+  finish: (input, p) => finishMain(input as FinishInput, p),
+  crop: (input, p) => cropMain(input as CropInput, p),
+  impose: (input, p) => imposeMain(input as ImposeInput, p),
+  annotate: (input, p) => annotateMain(input as AnnotateInput, p),
 });

@@ -51,4 +51,4 @@ export const shakeKeyframes = {
   transition: { duration: 0.36, ease: "linear" as const },
 };
 
-export const confettiColors = ["#FF9F1C", "#FF6B2C", "#FFC9A0", "#B7CCFF", "#FFF1DC"] as const;
+export const confettiColors = ["#DFA01A", "#E86A1E", "#FFC9A0", "#B7CCFF", "#EFE9DC"] as const;

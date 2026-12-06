@@ -225,9 +225,9 @@ export type PdfCompareOutput = {
 };
 
 /* ---------- PDF text / markdown ---------- */
-export type PdfTextFormat = "text" | "markdown";
+export type PdfTextFormat = "text" | "markdown" | "csv" | "docx";
 export type PdfTextInput = { file: PdfData; pages: number[] | "all"; format: PdfTextFormat };
-export type PdfTextOutput = { blob: Blob; pages: number; chars: number };
+export type PdfTextOutput = { blob: Blob; pages: number; chars: number; note?: string };
 
 /* ---------- true redaction (remove content, then flatten) ---------- */
 export type RedactBox = {
@@ -275,7 +275,60 @@ export type ProtectInput = {
   permissions: ProtectPermissions;
 };
 export type UnlockInput = { file: PdfData; password: string };
-export type SecurityOutput = { blob: Blob; encrypted?: boolean };
+export type RepairInput = { file: PdfData; password?: string };
+export type SecurityOutput = { blob: Blob; encrypted?: boolean; report?: string[] };
+
+/* ---------- finish: headers, footers, watermark, Bates ---------- */
+export type FinishAlign = "left" | "center" | "right";
+export type FinishInput = {
+  file: PdfData;
+  fileName?: string;
+  header?: { text: string; align: FinishAlign };
+  footer?: { text: string; align: FinishAlign };
+  watermark?: { text: string; opacity: number; size: number };
+  bates?: { enabled: boolean; prefix: string; start: number; position: "bottom-left" | "bottom-center" | "bottom-right" };
+};
+export type FinishOutput = { blob: Blob; pages: number };
+
+/* ---------- crop ---------- */
+export type CropInput = {
+  file: PdfData;
+  margins: { top: number; right: number; bottom: number; left: number };
+  pages: number[] | "all";
+};
+export type CropOutput = { blob: Blob; pages: number; cropped: number };
+
+/* ---------- print imposition ---------- */
+export type ImposeInput = {
+  file: PdfData;
+  mode: "2up" | "4up" | "booklet";
+  paper: "a4" | "letter";
+};
+export type ImposeOutput = { blob: Blob; pages: number; sheets: number };
+
+/* ---------- annotations (flattened) ---------- */
+export type AnnotationItem = {
+  page: number;
+  type: "highlight" | "underline" | "text" | "note" | "draw";
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  text?: string;
+  color?: string;
+  points?: { x: number; y: number }[];
+};
+export type AnnotateInput = { file: PdfData; annotations: AnnotationItem[] };
+export type AnnotateOutput = { blob: Blob; pages: number; applied: number };
+
+/* ---------- outline / find text ---------- */
+export type OutlineEntry = { title: string; page: number; depth: number };
+export type OutlineInput = { file: PdfData };
+export type OutlineOutput = { entries: OutlineEntry[]; pageCount: number };
+
+export type FindTextInput = { file: PdfData; pages: number[] | "all"; term: string };
+export type FindTextMatch = { page: number; x: number; y: number; w: number; h: number };
+export type FindTextOutput = { matches: FindTextMatch[] };
 
 /* ---------- thumbnail job ---------- */
 export type ThumbsInput = { file: PdfData; pages: number[]; width: number };

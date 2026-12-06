@@ -70,7 +70,7 @@ describe("splitMain (the real worker core)", () => {
 
 describe("textToPdfMain (the real worker core)", () => {
   it("types bytes that are a real, single-page PDF", async () => {
-    const out = await textToPdfMain({ text: "Dear Pip,\nPlease keep this on the device.\n" });
+    const out = await textToPdfMain({ text: "Dear team,\nPlease keep this on the device.\n" });
     expect(out.pages).toBe(1);
     const head = await out.blob.slice(0, 5).text();
     expect(head).toBe("%PDF-");

@@ -10,19 +10,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Pip } from "@/components/pip/Pip";
 import { DropZone } from "@/components/ui/DropZone";
 import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { ThumbGrid } from "@/components/tools/ThumbGrid";
 import { useToolFiles } from "@/lib/store/docs";
+import { FileHead } from "@/components/tools/ToolParts";
 import { useDoneStore } from "@/lib/store/done";
 import {
   EngineError,
   CancelledError,
   readPageCount,
   runSplit,
+  runOutline,
 } from "@/lib/engine/client";
+import type { OutlineEntry } from "@/lib/engine/types";
+import { sectionsFromOutline, rangesForSections } from "@/lib/engine/impl/outline-ranges";
 import type { SplitInput } from "@/lib/engine/types";
 import { fileErrors, type FileItem } from "@/lib/files";
 import { formatBytes, pluralPages } from "@/lib/format";
@@ -31,12 +34,14 @@ import { sound } from "@/lib/sound";
 import { haptic } from "@/lib/haptics";
 import { toast } from "@/lib/store/toasts";
 
-type Mode = "pick" | "every" | "ranges";
+type Mode = "pick" | "every" | "ranges" | "bookmarks" | "chunks";
 
 const MODES: { key: Mode; label: string }[] = [
-  { key: "pick", label: "Pick pages" },
+  { key: "pick", label: "Pick" },
   { key: "every", label: "Every page" },
   { key: "ranges", label: "Ranges" },
+  { key: "bookmarks", label: "Bookmarks" },
+  { key: "chunks", label: "Chunks" },
 ];
 
 export function SplitTool() {
@@ -52,6 +57,11 @@ export function SplitTool() {
   const [mode, setMode] = useState<Mode>("pick");
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [ranges, setRanges] = useState("");
+  const [chunkSize, setChunkSize] = useState("10");
+  const [outlineEntries, setOutlineEntries] = useState<OutlineEntry[]>([]);
+  const [outlineLoadedFor, setOutlineLoadedFor] = useState<string | null>(null);
+  const [loadingOutline, setLoadingOutline] = useState(false);
+  const [pickedSections, setPickedSections] = useState<Set<number>>(new Set());
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [progressLabel, setProgressLabel] = useState("");
@@ -84,6 +94,27 @@ export function SplitTool() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item?.id]);
 
+  useEffect(() => {
+    if (!item || mode !== "bookmarks" || outlineLoadedFor === item.id) return;
+    let alive = true;
+    setLoadingOutline(true);
+    void (async () => {
+      try {
+        const out = await runOutline({ file: item.file });
+        if (!alive) return;
+        setOutlineEntries(out.entries);
+        setOutlineLoadedFor(item.id);
+      } catch {
+        if (alive) setOutlineEntries([]);
+      } finally {
+        if (alive) setLoadingOutline(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [item, mode, outlineLoadedFor]);
+
   const togglePage = (page: number) => {
     sound.play("pop");
     haptic("tap");
@@ -105,15 +136,49 @@ export function SplitTool() {
     return out;
   }, [parsed]);
 
+  const chunkRanges = useMemo(() => {
+    const n = parseInt(chunkSize, 10) || 0;
+    if (!pageCount || n < 1) return [];
+    const out: { start: number; end: number }[] = [];
+    for (let s = 1; s <= pageCount; s += n) out.push({ start: s, end: Math.min(pageCount, s + n - 1) });
+    return out;
+  }, [chunkSize, pageCount]);
+
+  const sections = useMemo(
+    () => (pageCount ? sectionsFromOutline(outlineEntries, pageCount) : []),
+    [outlineEntries, pageCount],
+  );
+  const bookmarkRanges = useMemo(() => rangesForSections(sections, pickedSections), [sections, pickedSections]);
+  const effectiveRanges = mode === "chunks" ? chunkRanges : mode === "bookmarks" ? bookmarkRanges : chosenRanges;
+
+  useEffect(() => {
+    if (item && outlineLoadedFor === item.id && sections.length) {
+      setPickedSections(new Set(sections.map((_, i) => i)));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [outlineLoadedFor, item?.id, sections.length]);
+
   const ready =
     !busy &&
     pageCount != null &&
     (mode === "every" ||
       (mode === "pick" && picked.size > 0) ||
-      (mode === "ranges" && parsed?.ok && chosenRanges.length > 0));
+      (mode === "ranges" && parsed?.ok && chosenRanges.length > 0) ||
+      (mode === "chunks" && chunkRanges.length > 0) ||
+      (mode === "bookmarks" && bookmarkRanges.length > 0));
 
   const status =
-    mode === "pick"
+    mode === "chunks"
+      ? chunkRanges.length
+        ? `${chunkRanges.length} chunks of up to ${chunkSize} pages.`
+        : "Enter pages per chunk."
+      : mode === "bookmarks"
+        ? loadingOutline
+          ? "Reading bookmarks…"
+          : sections.length
+            ? `${pickedSections.size} of ${sections.length} sections selected`
+            : "No bookmarks in this PDF."
+        : mode === "pick"
       ? pageCount == null
         ? "Counting the pages…"
         : picked.size === 0
@@ -135,7 +200,7 @@ export function SplitTool() {
     if (!item || pageCount == null) return;
     setBusy(true);
     setProgress(0);
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const buffer = await item.file.arrayBuffer();
@@ -145,7 +210,7 @@ export function SplitTool() {
           ? { mode: "pick", file: buffer, pages: [...picked].sort((a, b) => a - b), pageCount }
           : mode === "every"
             ? ({ mode: "every", file: buffer, pageCount } satisfies SplitInput)
-            : { mode: "ranges", file: buffer, ranges: chosenRanges };
+            : { mode: "ranges", file: buffer, ranges: effectiveRanges };
 
       const out = await runSplit(input, {
         onProgress: (p, label) => {
@@ -153,7 +218,7 @@ export function SplitTool() {
           if (label) setProgressLabel(label);
         },
       });
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
 
@@ -162,7 +227,11 @@ export function SplitTool() {
           ? `${pluralPages(picked.size)} into one PDF (${formatBytes(out.blobs[0].blob.size)}).`
           : mode === "every"
             ? `${pluralPages(pageCount)}, one PDF each — a zip comes out.`
-            : `${out.count} ${out.count === 1 ? "range" : "ranges"}, one PDF each — a zip comes out.`;
+            : mode === "bookmarks"
+              ? `${out.count} ${out.count === 1 ? "section" : "sections"}, one PDF each — a zip comes out.`
+              : mode === "chunks"
+                ? `${out.count} ${out.count === 1 ? "chunk" : "chunks"}, one PDF each — a zip comes out.`
+                : `${out.count} ${out.count === 1 ? "range" : "ranges"}, one PDF each — a zip comes out.`;
       setResult({
         id: `split-${Date.now()}`,
         tool: "split",
@@ -176,7 +245,7 @@ export function SplitTool() {
       clear("split");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       setBusy(false);
@@ -200,28 +269,7 @@ export function SplitTool() {
       ) : (
         <>
           {/* File head, as screen 05/06 */}
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-between rounded-phone-chip bg-amber px-3.5 py-3 text-ink"
-          >
-            <span className="min-w-0 flex-1 truncate font-bold text-[15px]">{item.name}</span>
-            <span className="tnum mr-1 shrink-0 text-[12px]">
-              {pageCount != null ? pluralPages(pageCount) : "counting…"} · {formatBytes(item.size)}
-            </span>
-            <button
-              type="button"
-              aria-label="Remove file"
-              className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[22px] bg-ink/10 text-ink"
-              onClick={() => {
-                clear("split");
-                sound.play("pop");
-              }}
-            >
-              <IconClose width={16} height={16} />
-            </button>
-          </motion.div>
+          <FileHead name={item.name} meta={`${pageCount != null ? pluralPages(pageCount) : "counting…"} · ${formatBytes(item.size)}`} onRemove={() => clear("split")} />
 
           {/* Mode switch, flex-1 as designed */}
           <div className="flex gap-2" role="tablist" aria-label="Split mode">
@@ -232,9 +280,9 @@ export function SplitTool() {
 
           {busy ? (
             <div className="rounded-card-l bg-surface p-5 text-center" role="status" aria-live="polite">
-              <Pip mood="chewing" size={120} className="mx-auto" />
+              <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
               <p className="mt-3 text-body text-muted">
-                {progressLabel || "Chewing…"} {Math.round(progress * 100)}%
+                {progressLabel || "Working…"} {Math.round(progress * 100)}%
               </p>
             </div>
           ) : (
@@ -258,6 +306,61 @@ export function SplitTool() {
                       ranges && parsed?.ok === false ? "border-orange" : "border-line focus:border-amber"
                     }`}
                   />
+                </div>
+              )}
+              {mode === "chunks" && (
+                <div>
+                  <label htmlFor="split-chunk" className="mb-1.5 block text-[12px] font-semibold text-text-2">
+                    Pages per file
+                  </label>
+                  <input
+                    id="split-chunk"
+                    value={chunkSize}
+                    onChange={(e) => setChunkSize(e.target.value.replace(/[^\d]/g, ""))}
+                    placeholder="10"
+                    inputMode="numeric"
+                    className="min-h-[48px] w-full rounded-[10px] border border-line bg-surface px-4 py-3 text-[15px] text-cream outline-none focus:border-amber"
+                  />
+                </div>
+              )}
+              {mode === "bookmarks" && (
+                <div className="rounded-card-l border border-line bg-surface p-4">
+                  {loadingOutline ? (
+                    <p className="text-body text-muted" role="status">Reading bookmarks…</p>
+                  ) : sections.length === 0 ? (
+                    <p className="text-body leading-6 text-muted">
+                      This PDF has no embedded bookmarks. Use Ranges mode to cut by page numbers instead.
+                    </p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {sections.map((s, i) => (
+                        <li key={i}>
+                          <label className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[10px] border border-line bg-ink px-3.5 py-2.5 hover:border-[#363636]">
+                            <input
+                              type="checkbox"
+                              checked={pickedSections.has(i)}
+                              onChange={() =>
+                                setPickedSections((prev) => {
+                                  const next = new Set(prev);
+                                  if (next.has(i)) next.delete(i);
+                                  else next.add(i);
+                                  return next;
+                                })
+                              }
+                              className="h-5 w-5 flex-none accent-amber"
+                              aria-label={`Extract ${s.title}`}
+                            />
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-[14px] font-medium text-cream">{s.title}</span>
+                              <span className="block text-[12px] text-shell-mute">
+                                Pages {s.start}–{s.end}
+                              </span>
+                            </span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               )}
               <p className="tnum min-h-[20px] text-[13px] text-muted" aria-live="polite">

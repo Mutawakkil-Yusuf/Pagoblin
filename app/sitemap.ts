@@ -28,6 +28,13 @@ const ROUTES: Route[] = [
   { path: "/ocr-pdf", priority: 0.8, changeFrequency: "monthly" },
   { path: "/batch-pdf", priority: 0.8, changeFrequency: "monthly" },
   { path: "/pdf-to-text", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/crop-pdf", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/repair-pdf", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/outline-pdf", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/diff-pdf", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/annotate-pdf", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/finish-pdf", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/print-pdf", priority: 0.7, changeFrequency: "monthly" },
 
   // Format and intent pages
   { path: "/compress-pdf-to-2mb", priority: 0.9, changeFrequency: "monthly" },

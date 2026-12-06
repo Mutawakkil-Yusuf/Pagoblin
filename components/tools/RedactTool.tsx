@@ -114,7 +114,7 @@ export function RedactTool() {
       setSelected(null);
       setDrawing(false);
       add("redact", [{ ...first, pageCount: info.pageCount }]);
-      sound.play("gulp");
+      sound.play("confirm");
       haptic("success");
     } catch {
       toast.error(fileErrors.unopenable);
@@ -194,7 +194,7 @@ export function RedactTool() {
     setBusy(true);
     setProgress(0);
     setLabel("Redacting");
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const out = await runRedact(
@@ -207,7 +207,7 @@ export function RedactTool() {
           },
         },
       );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const stem = item.name.replace(/\.pdf$/i, "");
@@ -226,7 +226,7 @@ export function RedactTool() {
       clear("redact");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError) return;

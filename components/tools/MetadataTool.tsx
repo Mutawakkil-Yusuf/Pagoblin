@@ -137,7 +137,7 @@ export function MetadataTool() {
     setBusy(true);
     setProgress(0);
     setLabel(action === "sanitize" ? "Cleaning" : "Saving");
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const stem = item.name.replace(/\.pdf$/i, "");
@@ -152,7 +152,7 @@ export function MetadataTool() {
             },
           },
         );
-        sound.stopLoop("chew");
+        sound.stopLoop("tick");
         sound.play("success");
         haptic("success");
         setResult({
@@ -175,7 +175,7 @@ export function MetadataTool() {
             },
           },
         );
-        sound.stopLoop("chew");
+        sound.stopLoop("tick");
         sound.play("success");
         haptic("success");
         const totalRemoved = Object.values(out.removed).reduce<number>(
@@ -197,7 +197,7 @@ export function MetadataTool() {
       clear("metadata");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError) return;
@@ -234,7 +234,7 @@ export function MetadataTool() {
             <>
               <div className="grid gap-4 lg:grid-cols-2">
                 <ToolCard>
-                  <h2 className="font-display text-h3 font-extrabold">Before</h2>
+                  <h2 className="font-display text-h3 font-semibold">Before</h2>
                   <p className="mt-1 text-small text-muted">What this file says right now.</p>
                   <dl className="mt-3 flex flex-col gap-2">
                     {FIELD_LABELS.map((f) => (
@@ -257,7 +257,7 @@ export function MetadataTool() {
                 </ToolCard>
 
                 <ToolCard>
-                  <h2 className="font-display text-h3 font-extrabold">After</h2>
+                  <h2 className="font-display text-h3 font-semibold">After</h2>
                   <p className="mt-1 text-small text-muted">Edit a field to change what the copy says.</p>
                   <div className="mt-3 flex flex-col gap-3">
                     {FIELD_LABELS.map((f) => (
@@ -277,7 +277,7 @@ export function MetadataTool() {
 
               <ToolCard>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-h3 font-extrabold">What is inside</h2>
+                  <h2 className="font-display text-h3 font-semibold">What is inside</h2>
                   <span className="text-small text-muted">{formatBytes(info.size)}</span>
                 </div>
                 <p className="mt-1 text-small text-muted">

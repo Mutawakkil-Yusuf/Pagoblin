@@ -7,6 +7,7 @@
 import { create } from "zustand";
 import type { FileItem } from "@/lib/files";
 import type { ToolKey } from "@/lib/toolRouting";
+import { recordFilesToHistory, TOOL_HREF_BY_KEY } from "@/lib/history";
 
 type ToolFiles = {
   files: Record<ToolKey, FileItem[]>;
@@ -40,15 +41,24 @@ export const useToolFiles = create<ToolFiles>()((set) => ({
     form: [],
     ocr: [],
     batch: [],
+    finish: [],
+    repair: [],
+    annotate: [],
+    diff: [],
+    crop: [],
+    print: [],
+    outline: [],
   },
   pageCount: {},
-  add: (tool, items) =>
+  add: (tool, items) => {
     set((s) => {
       const existing = s.files[tool] ?? [];
       // Dedupe by name+size: re-adding the same file replaces it in place.
       const fresh = items.filter((i) => !existing.some((e) => e.name === i.name && e.size === i.size));
       return { files: { ...s.files, [tool]: [...existing, ...fresh] } };
-    }),
+    });
+    void recordFilesToHistory(items, TOOL_HREF_BY_KEY[tool] ?? "/app/tools");
+  },
   remove: (tool, id) =>
     set((s) => ({ files: { ...s.files, [tool]: (s.files[tool] ?? []).filter((f) => f.id !== id) } })),
   reorder: (tool, ids) =>

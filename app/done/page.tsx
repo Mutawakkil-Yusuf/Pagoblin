@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * Done screen (10): Pip celebrating, confetti in brand colours, real before and
+ * Done screen (10): confetti in brand colours, real before and
  * after numbers, privacy line, Download, Share, Start another. Driven by state.
  */
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AppPage } from "@/components/nav/AppPage";
-import { Pip } from "@/components/pip/Pip";
+import { PagoblinMark } from "@/components/ui/Logo";
 import { useDoneStore, defaultHeadline } from "@/lib/store/done";
 import { deliverResult, shareOrDownload, type OutputBlob } from "@/lib/deliver";
 import { formatBytes } from "@/lib/format";
@@ -56,13 +56,11 @@ export default function DoneScreen() {
       <div className="relative mt-6 overflow-hidden">
         <Confetti reduce={reduce} />
         <div className="relative flex justify-center">
-          <div className="-rotate-4">
-            <Pip mood="celebrate" size={200} />
-          </div>
+          <PagoblinMark size={110} />
         </div>
       </div>
 
-      <h1 className="mt-2 text-center font-display text-[40px] font-extrabold tracking-[-1px] text-cream">
+      <h1 className="mt-2 text-center font-display text-[40px] font-semibold tracking-[-1px] text-cream">
         {result.headline || defaultHeadline(result.tool)}
       </h1>
       <p className="mx-auto mt-3 max-w-[340px] text-center text-body-l leading-6 text-muted">{result.sentence}</p>
@@ -85,7 +83,7 @@ export default function DoneScreen() {
               saved {Math.max(0, Math.round(((ba.before! - ba.after!) / ba.before!) * 100))}%
             </span>
           </div>
-          <div className="tnum mt-1 font-display text-[28px] font-extrabold tracking-[-0.5px]">
+          <div className="tnum mt-1 font-display text-[28px] font-semibold tracking-[-0.5px]">
             <CountUp to={ba.before!} /> → <CountUp to={ba.after!} />
           </div>
           <div className="mt-3 h-[10px] overflow-hidden rounded-pill bg-cream-shade">
@@ -177,7 +175,7 @@ function CountUp({ to }: { to: number }) {
 }
 
 /**
- * Confetti burst in brand colours from behind Pip: ~90 particles, 1.6 s,
+ * Confetti burst in brand colours: ~90 particles, 1.6 s,
  * gravity + slight spin. Off in reduced motion.
  */
 function Confetti({ reduce }: { reduce: boolean }) {

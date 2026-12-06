@@ -79,7 +79,7 @@ export default async function ComparePage({
 
       <div className="mt-6 max-w-[820px]">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Honest comparison</p>
-        <h1 className="mt-3 font-display text-[clamp(36px,6vw,60px)] font-extrabold leading-[1.03] tracking-[-0.03em] text-cream">
+        <h1 className="mt-3 font-display text-[clamp(36px,6vw,60px)] font-semibold leading-[1.03] tracking-[-0.03em] text-cream">
           Pagoblin vs {competitor.name}
         </h1>
         <p className="mt-5 text-body-l leading-7 text-muted">{competitor.summary}</p>

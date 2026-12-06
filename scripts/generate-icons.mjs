@@ -14,7 +14,7 @@ await sharp(icon512).resize(512, 512).png().toFile(`${outDir}/icon-512.png`);
 // Maskable: full-bleed ink background, logo content scaled into the 80% safe zone.
 const inner = await sharp(icon512).resize(410, 410).png().toBuffer();
 await sharp({
-  create: { width: 512, height: 512, channels: 4, background: { r: 23, g: 19, b: 15, alpha: 1 } },
+  create: { width: 512, height: 512, channels: 4, background: { r: 36, g: 36, b: 36, alpha: 1 } },
 })
   .composite([{ input: inner, gravity: "centre", blend: "over" }])
   .png()
@@ -24,7 +24,7 @@ await sharp({
 await sharp(icon512).resize(64, 64).png().toFile(`${outDir}/favicon-64.png`);
 
 // apple-touch icon (flat, no transparency)
-await sharp(icon512).resize(180, 180).flatten({ background: "#17130F" }).png().toFile(`${outDir}/apple-touch-icon.png`);
+await sharp(icon512).resize(180, 180).flatten({ background: "#242424" }).png().toFile(`${outDir}/apple-touch-icon.png`);
 
 writeFileSync(`${outDir}/README.txt`, "Generated from design-kit/assets/app-icon.svg by scripts/generate-icons.mjs\n");
 console.log("[icons] ok");

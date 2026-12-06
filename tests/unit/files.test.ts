@@ -38,7 +38,8 @@ describe("makeFileItems ingestion", () => {
       toolLabel: "Merge",
     });
     expect(out.items).toEqual([]);
-    expect(out.rejects).toEqual([{ name: "fake.pdf", reason: fileErrors.unopenable }]);
+    expect(out.rejects).toEqual([expect.objectContaining({ name: "fake.pdf", reason: fileErrors.unopenable })]);
+    expect(out.rejects[0].file?.name).toBe("fake.pdf");
   });
 
   it("rejects a real image dropped on a PDF tool with the PDF copy", async () => {

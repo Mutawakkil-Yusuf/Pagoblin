@@ -14,7 +14,7 @@ export type FileItem = {
   pageCount?: number;
 };
 
-export type Reject = { name: string; reason: string };
+export type Reject = { name: string; reason: string; file?: File };
 
 export type AddFilesResult = {
   items: FileItem[];
@@ -106,7 +106,7 @@ async function looksLikePdf(file: File): Promise<boolean> {
 export function bigFileWarning(file: File): string | null {
   const limit = isPhoneViewport() ? 50 * 1024 * 1024 : 100 * 1024 * 1024;
   if (file.size > limit) {
-    return "That is a big one. Pip may be slow.";
+    return "That is a big one. It may be slow on this device.";
   }
   return null;
 }
@@ -130,10 +130,10 @@ export async function checkItemsForPasswordOrCorruption(
 
 export const fileErrors = {
   empty: "That file is empty. Try another one.",
-  notPdf: "Pip only chews PDFs. Drop a PDF to start.",
+  notPdf: "Only PDF files are supported here. Drop a PDF to start.",
   imageExpected: "Drop an image to start. JPG, PNG or WebP.",
   pdfExpected: "Drop a PDF to start.",
-  unopenable: "Pip could not open that file. Try a smaller one.",
+  unopenable: "That file could not be opened. Try a smaller one.",
   password: "That PDF has a password. Unlock it first, then drop it here.",
   tooBig: "That file is too big for this device. Try a smaller one.",
   reload: "Pagoblin updated in the background. Reload the page to keep going.",
@@ -157,7 +157,7 @@ export async function makeFileItems(
     const label = file.name || "file";
 
     if (file.size === 0) {
-      rejects.push({ name: label, reason: fileErrors.empty });
+      rejects.push({ name: label, reason: fileErrors.empty, file });
       continue;
     }
     // Some Android/cloud providers hand over a blank MIME type and a name
@@ -169,15 +169,15 @@ export async function makeFileItems(
     }
     const want = opts.accept.includes(kind);
     if (!want) {
-      if (opts.accept.includes("pdf")) rejects.push({ name: label, reason: fileErrors.notPdf });
-      else if (opts.accept.includes("image")) rejects.push({ name: label, reason: fileErrors.imageExpected });
-      else rejects.push({ name: label, reason: fileErrors.pdfExpected });
+      if (opts.accept.includes("pdf")) rejects.push({ name: label, reason: fileErrors.notPdf, file });
+      else if (opts.accept.includes("image")) rejects.push({ name: label, reason: fileErrors.imageExpected, file });
+      else rejects.push({ name: label, reason: fileErrors.pdfExpected, file });
       continue;
     }
     if (kind === "pdf") {
       const ok = await looksLikePdf(file);
       if (!ok) {
-        rejects.push({ name: label, reason: fileErrors.unopenable });
+        rejects.push({ name: label, reason: fileErrors.unopenable, file });
         continue;
       }
     }
@@ -209,7 +209,32 @@ export function filesFromTransfer(dt: DataTransfer | null): File[] {
 }
 
 /** Open the file picker. Caller decides accept and multiple. */
-export function pickFiles(opts: { accept?: string; multiple: boolean }): Promise<File[]> {
+export async function pickFiles(opts: { accept?: string; multiple: boolean }): Promise<File[]> {
+  // Chromium File System Access picker where available (direct paths, no
+  // copy); falls back to the classic input elsewhere. Abort = empty choice.
+  const picker = (typeof window !== "undefined"
+    ? (window as unknown as { showOpenFilePicker?: (o: unknown) => Promise<{ getFile(): Promise<File> }[]> }).showOpenFilePicker
+    : undefined);
+  if (picker && window.isSecureContext) {
+    try {
+      const parts = (opts.accept ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+      const byMime: Record<string, string[]> = {};
+      for (const part of parts) {
+        if (part.startsWith(".")) {
+          const key = part === ".pdf" ? "application/pdf" : "application/octet-stream";
+          (byMime[key] ??= []).push(part);
+        } else {
+          (byMime[part] ??= []).push(part === "image/*" ? ".jpg" : ".pdf");
+          if (part === "image/*") byMime[part] = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif"];
+        }
+      }
+      const handles = await picker({ multiple: opts.multiple, types: [{ description: "Files", accept: byMime }] });
+      return Promise.all(handles.map((h) => h.getFile()));
+    } catch (e) {
+      if ((e as Error)?.name === "AbortError") return [];
+      /* fall through to the classic picker */
+    }
+  }
   return new Promise((resolve) => {
     const input = document.createElement("input");
     input.type = "file";

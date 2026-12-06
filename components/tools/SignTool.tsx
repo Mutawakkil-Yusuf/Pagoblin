@@ -8,11 +8,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Pip } from "@/components/pip/Pip";
 import { DropZone } from "@/components/ui/DropZone";
 import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { useToolFiles } from "@/lib/store/docs";
+import { FileHead } from "@/components/tools/ToolParts";
 import { useDoneStore } from "@/lib/store/done";
 import { EngineError, CancelledError, readPageCount, runSignPlace, runThumbs } from "@/lib/engine/client";
 import { fileErrors, type FileItem } from "@/lib/files";
@@ -25,7 +25,7 @@ type Source = "draw" | "type" | "upload";
 type Scope = "this" | "all" | "last";
 
 const INKS: { key: string; label: string; value: string }[] = [
-  { key: "black", label: "Black", value: "#17130F" },
+  { key: "black", label: "Black", value: "#151515" },
   { key: "blue", label: "Blue", value: "#1D2FA6" },
 ];
 
@@ -305,7 +305,7 @@ export function SignTool() {
     if (!item || !sigUrl || total == null) return;
     setBusy(true);
     setProgress(0);
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const bytes = dataUrlToArrayBuffer(sigUrl);
@@ -325,7 +325,7 @@ export function SignTool() {
         },
         { onProgress: (p) => setProgress(p) },
       );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const stem = item.name.replace(/\.pdf$/i, "");
@@ -341,7 +341,7 @@ export function SignTool() {
       clear("sign");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       setBusy(false);
@@ -361,32 +361,11 @@ export function SignTool() {
       ) : (
         <>
           {/* File head */}
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-between rounded-phone-chip bg-amber px-3.5 py-3 text-ink"
-          >
-            <span className="min-w-0 flex-1 truncate font-bold text-[15px]">{item.name}</span>
-            <span className="tnum mr-1 shrink-0 text-[12px]">
-              {total != null ? pluralPages(total) : "counting…"} · {formatBytes(item.size)}
-            </span>
-            <button
-              type="button"
-              aria-label="Remove file"
-              className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[22px] bg-ink/10 text-ink"
-              onClick={() => {
-                clear("sign");
-                sound.play("pop");
-              }}
-            >
-              <IconClose width={16} height={16} />
-            </button>
-          </motion.div>
+          <FileHead name={item.name} meta={`${total != null ? pluralPages(total) : "counting…"} · ${formatBytes(item.size)}`} onRemove={() => clear("sign")} />
 
           {busy ? (
             <div className="rounded-card-l bg-surface p-6 text-center" role="status" aria-live="polite">
-              <Pip mood="chewing" size={120} className="mx-auto" />
+              <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
               <p className="mt-3 text-body text-muted">Placing… {Math.round(progress * 100)}%</p>
             </div>
           ) : (
@@ -458,7 +437,7 @@ export function SignTool() {
               {source === "type" && (
                 <div className="rounded-card-l bg-surface p-3">
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-[13px] text-muted">Type it, Pip inked pretty</span>
+                    <span className="text-[13px] text-muted">Type it, in a handwriting style</span>
                     <div className="flex items-center gap-2">
                       {INKS.map((i) => (
                         <button

@@ -65,7 +65,7 @@ export default function StatusPage() {
 
       <div className="mt-10 md:mt-14">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Status</p>
-        <h1 className="mt-3 font-display text-[clamp(38px,6vw,56px)] font-extrabold leading-[1.03] tracking-[-0.03em] text-cream">
+        <h1 className="mt-3 font-display text-[clamp(38px,6vw,56px)] font-semibold leading-[1.03] tracking-[-0.03em] text-cream">
           All systems operational
         </h1>
         <p className="mt-4 text-body-l leading-7 text-muted">

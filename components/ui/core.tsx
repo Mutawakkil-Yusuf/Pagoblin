@@ -17,8 +17,8 @@ export type BtnProps = HTMLMotionProps<"button"> & {
 };
 
 const variants = {
-  primary: "bg-orange text-ink",
-  surface: "bg-surface text-cream border-2 border-line",
+  primary: "bg-amber text-ink",
+  surface: "bg-surface text-cream border border-line hover:bg-shell-hover",
   amber: "bg-amber text-ink",
   cream: "bg-cream text-ink",
   ghost: "bg-transparent text-amber",
@@ -41,8 +41,8 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button(
       }}
       whileTap={disabled ? undefined : pressable.whileTap}
       transition={pressable.transition}
-      className={`inline-flex items-center justify-center gap-2 rounded-pill font-bold ${
-        size === "lg" ? "h-[58px] px-6 text-[17px] font-extrabold" : "h-[44px] px-5 text-body"
+      className={`inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold ${
+        size === "lg" ? "h-[52px] px-6 text-[15px]" : "h-[44px] px-5 text-body"
       } ${variants[variant]} ${className}`}
       {...rest}
     >
@@ -70,8 +70,8 @@ export function Chip(props: {
         onClick?.();
       }}
       whileTap={{ scale: 0.96 }}
-      className={`min-h-[50px] rounded-[25px] px-4 font-bold text-[14px] ${
-        selected ? "bg-orange text-ink" : "border-2 border-line bg-surface text-cream"
+      className={`min-h-[44px] rounded-[10px] px-4 text-[14px] font-semibold ${
+        selected ? "bg-amber text-ink" : "border border-line bg-surface text-text-2 hover:bg-shell-hover"
       } ${className}`}
     >
       {label}
@@ -99,7 +99,7 @@ export function Toggle({
         haptic("tap");
         onToggle(!on);
       }}
-      className={`relative h-[44px] w-[72px] shrink-0 rounded-pill border-2 border-line ${on ? "bg-orange" : "bg-surface"}`}
+      className={`relative h-[44px] w-[72px] shrink-0 rounded-pill border border-line ${on ? "bg-amber" : "bg-surface"}`}
     >
       <motion.span
         className={`absolute left-[4px] top-[4px] h-[32px] w-[32px] rounded-full ${on ? "bg-ink" : "bg-dim"}`}

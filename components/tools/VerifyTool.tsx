@@ -159,7 +159,7 @@ export function VerifyTool() {
       return;
     }
     add("verify", incoming.slice(0, room));
-    sound.play("gulp");
+    sound.play("confirm");
     haptic("success");
   };
 
@@ -241,6 +241,48 @@ export function VerifyTool() {
 
   const signed = summary?.signatures.filter((signature) => signature.signed) ?? [];
   const emptySignatures = summary?.signatures.filter((signature) => !signature.signed) ?? [];
+
+  const readiness = summary
+    ? [
+        {
+          label: "Fonts embedded",
+          state: summary.fonts.length === 0 ? "na" : summary.fonts.every((f) => f.embedded) ? "pass" : "warn",
+          detail:
+            summary.fonts.length === 0
+              ? "No fonts referenced (image-only?)"
+              : summary.fonts.every((f) => f.embedded)
+                ? `${summary.fonts.length} embedded`
+                : `${summary.fonts.filter((f) => !f.embedded).length} not embedded`,
+        },
+        {
+          label: "No scripts or launch actions",
+          state: summary.risks.javascript + summary.risks.openAction + summary.risks.launch === 0 ? "pass" : "warn",
+          detail:
+            summary.risks.javascript + summary.risks.openAction + summary.risks.launch === 0
+              ? "None found"
+              : `${summary.risks.javascript + summary.risks.openAction + summary.risks.launch} signal(s) found`,
+        },
+        {
+          label: "No embedded files",
+          state: summary.risks.embeddedFiles === 0 ? "pass" : "warn",
+          detail: summary.risks.embeddedFiles === 0 ? "None found" : `${summary.risks.embeddedFiles} attachment signal(s)`,
+        },
+        {
+          label: "Document metadata",
+          state: summary.metadata.title ? "pass" : "warn",
+          detail: summary.metadata.title || "No title set",
+        },
+        {
+          label: "Signature coverage",
+          state: signed.length
+            ? signed.every((s) => s.coversWholeFile && !s.modifiedAfterSigning)
+              ? "pass"
+              : "warn"
+            : "na",
+          detail: signed.length ? `${signed.length} signed` : "Not signed",
+        },
+      ]
+    : [];
   const changedPages = compare?.pages.filter((page) => page.status !== "same") ?? [];
   const samePages = compare?.pages.filter((page) => page.status === "same").length ?? 0;
 
@@ -270,7 +312,7 @@ export function VerifyTool() {
             <BusyCard progress={progress} label={label || "Checking…"} onCancel={() => controllerRef.current?.abort()} />
           ) : error ? (
             <ToolCard>
-              <h2 className="font-display text-h3 font-extrabold">That file did not check out</h2>
+              <h2 className="font-display text-h3 font-semibold">That file did not check out</h2>
               <p className="mt-1 text-small text-muted">{error}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button size="md" onClick={() => setRetry((n) => n + 1)}>
@@ -286,7 +328,7 @@ export function VerifyTool() {
               <ToolCard>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-h3 font-extrabold">Hashes</h2>
+                    <h2 className="font-display text-h3 font-semibold">Hashes</h2>
                     <p className="mt-1 text-small text-muted">
                       Computed on this device. Compare them with a copy from the sender.
                     </p>
@@ -325,7 +367,7 @@ export function VerifyTool() {
 
               <ToolCard>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-h3 font-extrabold">Signature check</h2>
+                  <h2 className="font-display text-h3 font-semibold">Signature check</h2>
                   <span
                     className={`rounded-pill px-2.5 py-1 text-[11px] font-bold ${
                       signed.length ? "bg-orange text-ink" : "bg-line/60 text-muted"
@@ -372,7 +414,7 @@ export function VerifyTool() {
               </ToolCard>
 
               <ToolCard>
-                <h2 className="font-display text-h3 font-extrabold">Document facts</h2>
+                <h2 className="font-display text-h3 font-semibold">Document facts</h2>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
                   <div className="rounded-phone-chip bg-ink/50 px-3 py-2">
                     <dt className="text-[10px] font-bold uppercase tracking-wide text-muted">Title</dt>
@@ -406,10 +448,29 @@ export function VerifyTool() {
                 </p>
               </ToolCard>
 
+              <ToolCard>
+                <h2 className="font-display text-h3 font-semibold">Readiness check</h2>
+                <ul className="mt-3 space-y-2">
+                  {readiness.map((r) => (
+                    <li key={r.label} className="flex items-center gap-2.5 text-[13px]">
+                      <span
+                        aria-hidden="true"
+                        className={`h-2.5 w-2.5 flex-none rounded-full ${r.state === "pass" ? "bg-amber" : r.state === "warn" ? "bg-peach" : "bg-dim"}`}
+                      />
+                      <span className="font-medium text-cream">{r.label}</span>
+                      <span className="min-w-0 truncate text-shell-mute">— {r.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-[12px] leading-5 text-muted">
+                  Structural checks only — this is not a PDF/A certification. Use Sanitize for a clean copy you can check again.
+                </p>
+              </ToolCard>
+
               {compare ? (
                 <ToolCard>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-display text-h3 font-extrabold">Compare</h2>
+                    <h2 className="font-display text-h3 font-semibold">Compare</h2>
                     <span
                       className={`rounded-pill px-2.5 py-1 text-[11px] font-bold ${
                         compare.identical ? "bg-amber text-ink" : "bg-orange text-ink"

@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useSettings } from "@/lib/store/settings";
 import { sound } from "@/lib/sound";
-import { Pip } from "@/components/pip/Pip";
+import { PagoblinMark } from "@/components/ui/Logo";
 import { isIos, promptInstall, usePwa } from "@/lib/pwa";
 
 export function InstallCard() {
@@ -52,12 +52,12 @@ export function InstallCard() {
         >
           <div className="flex items-start gap-4">
             <div className="h-14 w-14 flex-none overflow-hidden rounded-phone-chip bg-ink">
-              <Pip mood="happy" size={56} />
+              <PagoblinMark size={56} />
             </div>
             <div className="flex-1">
-              <div className="font-display text-h4 text-cream">Keep Pip in your pocket</div>
+              <div className="font-display text-h4 text-cream">Keep Pagoblin close</div>
               <p className="mt-1 text-small text-muted">
-                Install Pagoblin as an app. Pip works offline, and PDFs open straight from your files.
+                Install Pagoblin as an app. Everything works offline, and PDFs open straight from your files.
               </p>
             </div>
           </div>

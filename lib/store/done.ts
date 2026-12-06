@@ -22,7 +22,13 @@ export type DoneToolKey =
   | "redact"
   | "form"
   | "ocr"
-  | "batch";
+  | "batch"
+  | "finish"
+  | "repair"
+  | "annotate"
+  | "crop"
+  | "print"
+  | "outline";
 
 export type DoneBlob = { blob: Blob; name: string; kind?: string; size?: number };
 
@@ -97,6 +103,18 @@ export const defaultHeadline = (tool: DoneToolKey, meta?: { reached?: boolean })
       return "Read!";
     case "batch":
       return "Batch done!";
+    case "finish":
+      return "Finished!";
+    case "repair":
+      return "Repaired!";
+    case "annotate":
+      return "Annotated!";
+    case "crop":
+      return "Cropped!";
+    case "print":
+      return "Print ready!";
+    case "outline":
+      return "Extracted!";
     default:
       return "Done!";
   }

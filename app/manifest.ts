@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Pagoblin — private PDF tools",
     short_name: "Pagoblin",
-    description: "Merge, split, compress, convert and sign PDFs right on your device. Pip does the chewing.",
+    description: "Merge, split, compress, convert and sign PDFs right on your device. Everything runs on your device.",
     id: "/app",
     start_url: "/app",
     scope: "/",
@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "en",
     dir: "ltr",
     orientation: "any",
-    background_color: "#17130F",
-    theme_color: "#17130F",
+    background_color: "#151515",
+    theme_color: "#151515",
     categories: ["productivity", "utilities"],
     shortcuts: [
       { name: "Merge PDFs", short_name: "Merge", url: "/merge-pdf", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },

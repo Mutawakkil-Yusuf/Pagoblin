@@ -7,7 +7,6 @@
  */
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Pip } from "@/components/pip/Pip";
 import { makeFileItems, type FileItem } from "@/lib/files";
 import { useToolFiles } from "@/lib/store/docs";
 import { sound } from "@/lib/sound";
@@ -47,7 +46,7 @@ export default function ShareIngest() {
 
       if (items.length) {
         add("share", items);
-        sound.play("gulp");
+        sound.play("confirm");
         haptic("success");
         router.replace(items.length > 1 ? `/merge-pdf?shared=${items.length}` : `/compress-pdf?shared=1`);
       } else {
@@ -58,9 +57,9 @@ export default function ShareIngest() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4">
-      <Pip mood="chewing" size={140} />
+      <div className="mx-auto h-12 w-12 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
       <p className="text-body text-muted" role="status">
-        Pip is picking up the shared files…
+        Picking up the shared files…
       </p>
     </div>
   );

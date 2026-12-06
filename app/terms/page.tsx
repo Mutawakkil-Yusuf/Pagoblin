@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="mx-auto min-h-dvh max-w-[760px] px-page-x py-12">
-      <h1 className="font-display text-h1 font-extrabold">Terms</h1>
+      <h1 className="font-display text-h1 font-semibold">Terms</h1>
       <p className="mt-2 text-body text-muted">Short, plain, fair.</p>
 
       <h2 className="mt-8 font-display text-h2">What Pagoblin is</h2>
@@ -20,7 +20,7 @@ export default function TermsPage() {
 
       <h2 className="mt-8 font-display text-h2">No warranty</h2>
       <p className="mt-3 text-body">
-        Pagoblin is provided as-is. Pip is a careful goblin, but software eats documents sometimes: keep
+        Pagoblin is provided as-is. Software can mishandle documents sometimes, so keep
         your original somewhere safe. Nothing here is legal advice, and a drawn or typed signature is not
         automatically a legally binding one.
       </p>

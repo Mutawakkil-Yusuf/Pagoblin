@@ -114,7 +114,7 @@ export function SanitizeTool() {
     setBusy(true);
     setProgress(0);
     setLabel("Cleaning");
-    sound.startLoop("chew");
+    sound.startLoop("tick");
     haptic("tap");
     try {
       const out = await runSanitize(
@@ -127,7 +127,7 @@ export function SanitizeTool() {
           },
         },
       );
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("success");
       haptic("success");
       const totalRemoved = signalCount(out.removed);
@@ -149,7 +149,7 @@ export function SanitizeTool() {
       clear("sanitize");
       router.push("/done");
     } catch (e) {
-      sound.stopLoop("chew");
+      sound.stopLoop("tick");
       sound.play("error");
       haptic("error");
       if (e instanceof CancelledError) return;
@@ -189,7 +189,7 @@ export function SanitizeTool() {
             <>
               <ToolCard>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-h3 font-extrabold">Sanitizer report</h2>
+                  <h2 className="font-display text-h3 font-semibold">Sanitizer report</h2>
                   <span
                     className={`rounded-pill px-2.5 py-1 text-[11px] font-bold ${
                       totalSignals ? "bg-orange text-ink" : "bg-amber text-ink"
@@ -229,7 +229,7 @@ export function SanitizeTool() {
 
               <div className="grid gap-4 lg:grid-cols-2">
                 <ToolCard>
-                  <h2 className="font-display text-h3 font-extrabold">Metadata</h2>
+                  <h2 className="font-display text-h3 font-semibold">Metadata</h2>
                   <p className="mt-1 text-small text-muted">What the file says about its author and history.</p>
                   <dl className="mt-3 flex flex-col gap-2">
                     {META_ROWS.map((row) => (
@@ -252,7 +252,7 @@ export function SanitizeTool() {
                 </ToolCard>
 
                 <ToolCard>
-                  <h2 className="font-display text-h3 font-extrabold">Fonts</h2>
+                  <h2 className="font-display text-h3 font-semibold">Fonts</h2>
                   <p className="mt-1 text-small text-muted">
                     Fonts referenced by page resources. Embedded fonts travel with the file; referenced fonts rely on
                     the reader having them.
@@ -288,7 +288,7 @@ export function SanitizeTool() {
 
               {info.embeddedFiles.length ? (
                 <ToolCard>
-                  <h2 className="font-display text-h3 font-extrabold">Embedded files</h2>
+                  <h2 className="font-display text-h3 font-semibold">Embedded files</h2>
                   <p className="mt-1 text-small text-muted">Attachments are not part of the visible pages.</p>
                   <ul className="mt-3 flex flex-col gap-2">
                     {info.embeddedFiles.map((name) => (
@@ -302,7 +302,7 @@ export function SanitizeTool() {
 
               {info.signatures.some((signature) => signature.signed) ? (
                 <div className="rounded-card-l border border-orange/60 bg-orange/10 p-5">
-                  <h2 className="font-display text-h3 font-extrabold text-cream">Signatures</h2>
+                  <h2 className="font-display text-h3 font-semibold text-cream">Signatures</h2>
                   <p className="mt-1 text-small text-muted">
                     Cleaning rebuilds the document, so a digital signature will not survive the clean copy.
                   </p>

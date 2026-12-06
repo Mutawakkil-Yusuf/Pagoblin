@@ -3,10 +3,16 @@
 /** Shared tool furniture so every Phase 1 tool speaks the same visual language. */
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { Pip } from "@/components/pip/Pip";
 import { Button } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { sound } from "@/lib/sound";
+import { haptic } from "@/lib/haptics";
+import { useToolFiles } from "@/lib/store/docs";
+import { readPageCount } from "@/lib/engine/client";
+import { fileErrors, nextId, type FileItem } from "@/lib/files";
+import { toast } from "@/lib/store/toasts";
+import { addFilesToTool, type ToolKey } from "@/lib/toolRouting";
+import { useRouter } from "next/navigation";
 
 export function FileHead(props: {
   name: string;
@@ -14,25 +20,27 @@ export function FileHead(props: {
   onRemove?: () => void;
   tone?: "amber" | "surface";
 }) {
-  const { name, meta, onRemove, tone = "amber" } = props;
+  const { name, meta, onRemove } = props;
   return (
     <motion.div
       layout
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`flex items-center justify-between gap-3 rounded-phone-chip px-3.5 py-3 ${
-        tone === "amber" ? "bg-amber text-ink" : "bg-surface text-cream"
-      }`}
+      className="flex items-center justify-between gap-3 rounded-[12px] border border-line bg-surface px-3.5 py-3 text-cream"
     >
-      <span className="min-w-0 flex-1 truncate font-bold text-[15px]">{name}</span>
-      {meta ? <span className="tnum shrink-0 text-[12px]">{meta}</span> : null}
+      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[9px] border border-line bg-shell-panel2 text-shell-mute" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 3h7l4 4v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" />
+          <path d="M14 3v4h4" />
+        </svg>
+      </span>
+      <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{name}</span>
+      {meta ? <span className="tnum shrink-0 text-[12px] text-shell-mute">{meta}</span> : null}
       {onRemove ? (
         <button
           type="button"
           aria-label={`Remove ${name}`}
-          className={`flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[22px] ${
-            tone === "amber" ? "bg-ink/10 text-ink" : "bg-line/60 text-cream"
-          }`}
+          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[9px] text-shell-mute hover:bg-shell-hover hover:text-cream"
           onClick={() => {
             onRemove();
             sound.play("pop");
@@ -45,6 +53,50 @@ export function FileHead(props: {
   );
 }
 
+export function BusySpinner({ className = "mx-auto" }: { className?: string }) {
+  return <div className={`h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin ${className}`} aria-hidden="true" />;
+}
+
+/** Single-PDF tool plumbing: add with page-count probe and calm errors. */
+export function useSinglePdf(tool: ToolKey) {
+  const router = useRouter();
+  const files = useToolFiles((s) => s.files[tool]);
+  const add = useToolFiles((s) => s.add);
+  const clear = useToolFiles((s) => s.clear);
+  const item: FileItem | undefined = files[0];
+
+  const addFile = async (incoming: FileItem[]) => {
+    clear(tool);
+    const first = incoming[0];
+    if (!first) return;
+    try {
+      const info = await readPageCount(first.file);
+      if (info.encrypted) {
+        const carried: FileItem = { id: nextId(), file: first.file, name: first.name, size: first.size, kind: first.kind };
+        toast.action(fileErrors.password, {
+          label: "Unlock now",
+          onClick: () => {
+            addFilesToTool("protect", [carried]);
+            router.push("/protect-pdf");
+          },
+        }, 12000);
+        return;
+      }
+      if (!info.pageCount) {
+        toast.error(fileErrors.unopenable);
+        return;
+      }
+      add(tool, [{ ...first, pageCount: info.pageCount }]);
+      sound.play("confirm");
+      haptic("success");
+    } catch {
+      toast.error(fileErrors.unopenable);
+    }
+  };
+
+  return { item, pageCount: item?.pageCount ?? 0, addFile, clearTool: () => clear(tool) };
+}
+
 export function BusyCard(props: {
   progress: number;
   label?: string;
@@ -54,8 +106,8 @@ export function BusyCard(props: {
   const pct = Math.max(0, Math.min(100, Math.round(props.progress * 100)));
   return (
     <div className="rounded-card-l bg-surface p-5 text-center" role="status" aria-live="polite">
-      <Pip mood="chewing" size={112} className="mx-auto" />
-      <p className="mt-2 min-h-[22px] text-body text-muted">{props.label || "Chewing…"}</p>
+      <BusySpinner />
+      <p className="mt-2 min-h-[22px] text-body text-muted">{props.label || "Working…"}</p>
       <div className="mx-auto mt-3 h-[10px] max-w-[320px] overflow-hidden rounded-pill bg-ink">
         <motion.div
           className="h-full rounded-pill bg-amber"
