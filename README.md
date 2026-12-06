@@ -79,7 +79,7 @@ notes and workarounds are not part of the public repository.
 
 ## Distribution and licensing
 
-- The public site defaults to `https://pagoblin.vercel.app` until a custom domain
+- The public site defaults to `https://bifolium.vercel.app` until a custom domain
   exists. Set `NEXT_PUBLIC_SITE_URL` to override canonical URLs, sitemap and
   robots.
 - `/compare` and the three competitor pages compare the service model (where files

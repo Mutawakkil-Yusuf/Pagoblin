@@ -22,7 +22,7 @@ const background = `
   <text x="420" y="280" font-family="DejaVu Sans" font-size="38" fill="#EFE9DC">Gather your pages.</text>
   <text x="420" y="330" font-family="DejaVu Sans" font-size="38" fill="#EFE9DC">Keep them yours.</text>
   <text x="420" y="410" font-family="DejaVu Sans" font-weight="bold" font-size="25" fill="#DFA01A">No uploads  ·  No accounts  ·  Works offline</text>
-  <text x="420" y="505" font-family="DejaVu Sans" font-size="24" fill="#A6A6A6">pagoblin.vercel.app</text>
+  <text x="420" y="505" font-family="DejaVu Sans" font-size="24" fill="#A6A6A6">bifolium.vercel.app</text>
   <text x="420" y="545" font-family="DejaVu Sans" font-size="20" fill="#A6A6A6">Free core  ·  AGPL-3.0  ·  Open source</text>
 </svg>`;
 

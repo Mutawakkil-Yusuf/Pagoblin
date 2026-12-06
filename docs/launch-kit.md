@@ -65,7 +65,7 @@ behaviour and the redaction flow. If a tool fails on a real document, an issue w
 the browser, device and error text is the most useful thing you can send.
 
 Repo: https://github.com/Mutawakkil-Yusuf/Pagoblin
-App: https://pagoblin.vercel.app
+App: https://bifolium.vercel.app
 
 ## Product Hunt
 

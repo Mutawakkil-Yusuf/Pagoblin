@@ -3,7 +3,7 @@
  * does not own a custom domain yet; production currently runs on Vercel.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://pagoblin.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://bifolium.vercel.app"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "Bifolium";
