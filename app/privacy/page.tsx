@@ -3,7 +3,7 @@ import { GITHUB_ISSUES_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy — files never leave your device",
-  description: "Pagoblin processes every file locally in your browser. No uploads, no accounts, no cookies, no tracking in this build.",
+  description: "Bifolium processes every file locally in your browser. No uploads, no accounts, no cookies, no tracking in this build.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <h2 className="mt-8 font-display text-h2">The short version</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-body">
         <li>Your files never leave your device. Every tool runs in your browser, inside Web Workers, with no upload code whatsoever.</li>
-        <li>The OCR engine, its language packs and the encryption engine are served by Pagoblin itself and run on your device.</li>
+        <li>The OCR engine, its language packs and the encryption engine are served by Bifolium itself and run on your device.</li>
         <li>We have no accounts, no sign-up, no email capture.</li>
         <li>This build ships no analytics by default and sets no cookies.</li>
         <li>Saved flows live in your browser&rsquo;s IndexedDB, on your device only.</li>
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
 
       <h2 className="mt-8 font-display text-h2">How this could change</h2>
       <p className="mt-3 text-body">
-        If Pagoblin Pro ever adds server-side extras (such as Office conversion), those features will be
+        If Bifolium Pro ever adds server-side extras (such as Office conversion), those features will be
         optional and clearly labelled — the on-device tools will never send bytes anywhere. Whatever
         changes, this page changes with it before the feature does.
       </p>

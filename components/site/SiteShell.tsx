@@ -9,7 +9,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { CommandPalette } from "@/components/site/CommandPalette";
 import { InstallButton } from "@/components/pwa/InstallButton";
 import { HeaderActions } from "@/components/nav/Chrome";
@@ -154,10 +154,10 @@ export function SiteShell(props: {
   return (
     <div className="min-h-dvh bg-shell-bg text-cream">
       {/* Sidebar */}
-      <aside aria-label="Pagoblin sections" className={`fixed inset-y-0 left-0 z-40 hidden flex-col overflow-y-auto border-r border-line bg-shell-side px-3 pb-3 pt-3.5 transition-[width] duration-300 ease-out md:flex ${collapsed ? "md:w-[84px]" : "md:w-[264px]"}`}>
+      <aside aria-label="Bifolium sections" className={`fixed inset-y-0 left-0 z-40 hidden flex-col overflow-y-auto border-r border-line bg-shell-side px-3 pb-3 pt-3.5 transition-[width] duration-300 ease-out md:flex ${collapsed ? "md:w-[84px]" : "md:w-[264px]"}`}>
         <div className={`mb-4 flex h-11 items-center gap-2.5 px-2 ${collapsed ? "justify-center px-0" : ""}`}>
-          <PagoblinMark size={34} className="flex-none" />
-          {!collapsed ? <span className="flex-1 text-[15px] font-semibold tracking-[-0.01em]">Pagoblin</span> : null}
+          <BifoliumMark size={34} className="flex-none" />
+          {!collapsed ? <span className="flex-1 text-[15px] font-semibold tracking-[-0.01em]">Bifolium</span> : null}
           <button
             type="button"
             onClick={toggleCollapsed}
@@ -269,7 +269,7 @@ export function SiteShell(props: {
               <IconGitHub size={15} />
               {!collapsed ? <span>{translate(language, "source")}</span> : null}
             </a>
-            <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Pagoblin on X" className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[9px] border border-line text-shell-mute hover:bg-shell-hover hover:text-cream">
+            <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Bifolium on X" className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[9px] border border-line text-shell-mute hover:bg-shell-hover hover:text-cream">
               <IconX size={13} />
             </a>
           </div>
@@ -280,8 +280,8 @@ export function SiteShell(props: {
       <div className={`min-w-0 transition-[padding] duration-300 ease-out ${collapsed ? "md:pl-[84px]" : "md:pl-[264px]"}`}>
         {landingMobile ? (
           <div className="sticky top-0 z-40 flex h-14 items-center gap-2.5 border-b border-line bg-shell-bg px-4 md:hidden">
-            <PagoblinMark size={32} />
-            <span className="flex-1 text-[15px] font-semibold">Pagoblin</span>
+            <BifoliumMark size={32} />
+            <span className="flex-1 text-[15px] font-semibold">Bifolium</span>
             <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Search tools" className="flex h-10 w-10 items-center justify-center rounded-[9px] border border-line text-shell-mute">
               <IconSearch />
             </button>
@@ -304,7 +304,7 @@ export function SiteShell(props: {
               </>
             ) : (
               <>
-                <PagoblinMark size={36} />
+                <BifoliumMark size={36} />
                 <span className="flex-1" />
               </>
             )}
@@ -352,7 +352,7 @@ export function SiteShell(props: {
           >
             {soundOn ? <IconSoundOn width={17} height={17} /> : <IconSoundOff width={17} height={17} />}
           </button>
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Pagoblin source code on GitHub" className="flex h-[38px] w-[38px] items-center justify-center rounded-[9px] text-shell-mute hover:bg-shell-hover hover:text-cream">
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Bifolium source code on GitHub" className="flex h-[38px] w-[38px] items-center justify-center rounded-[9px] text-shell-mute hover:bg-shell-hover hover:text-cream">
             <IconGitHub size={17} />
           </a>
           <InstallButton label={translate(language, "install")} className="inline-flex h-[38px] items-center rounded-[9px] border border-line px-3.5 text-[13px] font-medium text-text-2 hover:bg-shell-hover" />

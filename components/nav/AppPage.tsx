@@ -31,7 +31,7 @@ export function AppPage(props: {
     // Only pages that opt in with a title override the document title. Pages
     // without one keep the title Next generated from their metadata instead of
     // being reset to the bare app name.
-    if (title) document.title = `${title} · Pagoblin`;
+    if (title) document.title = `${title} · Bifolium`;
   }, [title]);
   return (
     <>

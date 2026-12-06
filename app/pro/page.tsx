@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppPage } from "@/components/nav/AppPage";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { StaticFaq } from "@/components/site/StaticFaq";
 import { faqPageSchema, webPageSchema } from "@/lib/seo/schema";
 import { proFeatures } from "@/lib/entitlements";
 
 export const metadata: Metadata = {
-  title: "Pagoblin Pro — a planned one-time licence, not a subscription",
+  title: "Bifolium Pro — a planned one-time licence, not a subscription",
   description:
     "The free browser tools stay free. Pro is a planned one-time licence for future extras such as a native desktop app and Teams self-hosting. Nothing is for sale yet.",
   alternates: { canonical: "/pro" },
@@ -29,11 +29,11 @@ const FAQ = [
   },
   {
     q: "Do I need an account for Pro?",
-    a: "No. The intended model is an offline licence key. The app should keep working without a login, and the on-device tools should never depend on a Pagoblin server.",
+    a: "No. The intended model is an offline licence key. The app should keep working without a login, and the on-device tools should never depend on a Bifolium server.",
   },
   {
     q: "What about Teams self-hosting?",
-    a: "An annual Teams self-host licence is planned for organisations that need to run Pagoblin inside their own network. A Docker image and a supported deployment are not shipped yet. Do not buy or plan around it until it exists.",
+    a: "An annual Teams self-host licence is planned for organisations that need to run Bifolium inside their own network. A Docker image and a supported deployment are not shipped yet. Do not buy or plan around it until it exists.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function ProPage() {
       <JsonLd
         data={[
           webPageSchema({
-            name: "Pagoblin Pro",
+            name: "Bifolium Pro",
             description:
               "The free browser tools stay free. Pro is a planned one-time licence for future extras.",
             path: "/pro",
@@ -54,8 +54,8 @@ export default function ProPage() {
       />
 
       <div className="mt-10 text-center md:mt-6">
-        <PagoblinMark size={84} className="mx-auto" />
-        <h1 className="mt-4 font-display text-h1 font-semibold leading-none">Pagoblin Pro</h1>
+        <BifoliumMark size={84} className="mx-auto" />
+        <h1 className="mt-4 font-display text-h1 font-semibold leading-none">Bifolium Pro</h1>
         <p className="mt-2 text-body-l text-muted">Pay once. No subscription.</p>
       </div>
 
@@ -141,14 +141,14 @@ export default function ProPage() {
               <span className="font-bold text-amber">Annual, not priced</span>
             </div>
             <p className="mt-1 text-small text-muted">
-              Planned for organisations that need Pagoblin inside their own network. Docker and a
+              Planned for organisations that need Bifolium inside their own network. Docker and a
               supported deployment are not shipped yet.
             </p>
           </div>
         </div>
         <p className="mt-4 text-small text-muted">
           No ads, no uploads and no account wall in any tier. The file-processing tools never depend on a
-          Pagoblin server.
+          Bifolium server.
         </p>
       </section>
 

@@ -12,7 +12,7 @@ export function CompareTable({
     <div className="mt-6 overflow-x-auto rounded-card-l border border-line bg-surface">
       <table className="w-full min-w-[760px] border-collapse text-left text-body">
         <caption className="sr-only">
-          Pagoblin compared with {competitor.name}. Last checked November 2026; check the
+          Bifolium compared with {competitor.name}. Last checked November 2026; check the
           provider&rsquo;s current terms.
         </caption>
         <thead>
@@ -21,7 +21,7 @@ export function CompareTable({
               Feature
             </th>
             <th scope="col" className="bg-amber/10 px-4 py-4 font-bold text-amber">
-              Pagoblin
+              Bifolium
             </th>
             <th scope="col" className="px-4 py-4 font-bold text-cream">
               {competitor.name}

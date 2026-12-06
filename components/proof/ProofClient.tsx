@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/core";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { ToolCard, ToolNote } from "@/components/tools/ToolParts";
 import { REPO_URL } from "@/lib/links";
 import { toast } from "@/lib/store/toasts";
@@ -273,7 +273,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
 
   const downloadReceipt = () => {
     const receipt = {
-      app: "Pagoblin",
+      app: "Bifolium",
       generatedAt: new Date().toISOString(),
       page: window.location.href,
       origin: window.location.origin,
@@ -306,7 +306,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
   return (
     <div className="mt-10 md:mt-6">
       <div className="text-center">
-        <PagoblinMark size={72} className="mx-auto" />
+        <BifoliumMark size={72} className="mx-auto" />
         <h1 className="mt-3 font-display text-h1 font-semibold leading-none">Proof of privacy</h1>
         <p className="mx-auto mt-3 max-w-[560px] text-body-l text-muted">
           Do not take our word for it. Watch this tab&rsquo;s network, read the policy, and compare the build you are
@@ -518,7 +518,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
             <a className="font-bold text-amber underline" href={sourceLink("app/sw.ts")} target="_blank" rel="noreferrer">
               app/sw.ts
             </a>
-            <span className="text-muted"> — the service worker only caches Pagoblin&rsquo;s own files.</span>
+            <span className="text-muted"> — the service worker only caches Bifolium&rsquo;s own files.</span>
           </li>
           <li>
             <a className="font-bold text-amber underline" href={sourceLink("lib/engine/worker-shared.ts")} target="_blank" rel="noreferrer">

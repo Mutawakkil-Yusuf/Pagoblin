@@ -99,7 +99,7 @@ describe("Phase 3 distribution surface", () => {
     });
 
     const app = webApplicationSchema({
-      name: "Merge PDFs — Pagoblin",
+      name: "Merge PDFs — Bifolium",
       description: "Combine files.",
       path: "/merge-pdf",
     });
@@ -109,7 +109,7 @@ describe("Phase 3 distribution surface", () => {
 
     const page = webPageSchema({
       name: "Docs",
-      description: "How to use Pagoblin.",
+      description: "How to use Bifolium.",
       path: "/docs",
       type: "TechArticle",
     });
@@ -118,7 +118,7 @@ describe("Phase 3 distribution surface", () => {
 
   it("generates canonical and social metadata for content pages", () => {
     const meta = pageMetadata({
-      title: "Compare Pagoblin",
+      title: "Compare Bifolium",
       description: "An honest comparison.",
       path: "/compare",
     });

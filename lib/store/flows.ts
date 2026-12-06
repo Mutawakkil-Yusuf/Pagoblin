@@ -2,7 +2,7 @@
 
 /**
  * Saved flows: IndexedDB "pagoblin-flows", store "flows" — device-only, like
- * every other artefact in Pagoblin. Flow steps reuse the engine step configs.
+ * every other artefact in Bifolium. Flow steps reuse the engine step configs.
  */
 import { openDB, type IDBPDatabase } from "idb";
 import type { FlowStepConfig } from "@/lib/engine/types";

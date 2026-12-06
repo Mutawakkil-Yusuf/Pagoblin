@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AppPage } from "@/components/nav/AppPage";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { useDoneStore, defaultHeadline } from "@/lib/store/done";
 import { deliverResult, shareOrDownload, type OutputBlob } from "@/lib/deliver";
 import { formatBytes } from "@/lib/format";
@@ -56,7 +56,7 @@ export default function DoneScreen() {
       <div className="relative mt-6 overflow-hidden">
         <Confetti reduce={reduce} />
         <div className="relative flex justify-center">
-          <PagoblinMark size={110} />
+          <BifoliumMark size={110} />
         </div>
       </div>
 

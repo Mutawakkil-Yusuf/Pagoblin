@@ -138,7 +138,7 @@ export default function SettingsPage() {
 
       <div className="mt-4 rounded-card-l border border-line bg-surface p-5">
         <Row
-          label="Install Pagoblin"
+          label="Install Bifolium"
           hint={
             installed
               ? "Installed. Open it from your home screen or apps."

@@ -58,7 +58,7 @@ export function Credit({ className = "" }: { className?: string }) {
         <a href={X_URL} {...ext} className={chip} aria-label={`X: ${X_HANDLE}`}>
           <IconX size={16} /> {X_HANDLE}
         </a>
-        <a href={REPO_URL} {...ext} className={chip} aria-label="Pagoblin source code on GitHub">
+        <a href={REPO_URL} {...ext} className={chip} aria-label="Bifolium source code on GitHub">
           <IconGitHub size={18} /> Source
         </a>
       </div>

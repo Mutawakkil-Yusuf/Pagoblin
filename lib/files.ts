@@ -136,7 +136,7 @@ export const fileErrors = {
   unopenable: "That file could not be opened. Try a smaller one.",
   password: "That PDF has a password. Unlock it first, then drop it here.",
   tooBig: "That file is too big for this device. Try a smaller one.",
-  reload: "Pagoblin updated in the background. Reload the page to keep going.",
+  reload: "Bifolium updated in the background. Reload the page to keep going.",
   generic: "Something went wrong. Try again.",
 } as const;
 

@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: "Support — docs, GitHub Issues and status",
   description:
-    "Get help with Pagoblin. Read the docs and FAQ, open a GitHub issue, check the status page, and learn what to include in a useful bug report.",
+    "Get help with Bifolium. Read the docs and FAQ, open a GitHub issue, check the status page, and learn what to include in a useful bug report.",
   path: "/support",
 });
 
@@ -42,9 +42,9 @@ export default function SupportPage() {
             { name: "Support", path: "/support" },
           ]),
           webPageSchema({
-            name: "Pagoblin support",
+            name: "Bifolium support",
             description:
-              "Docs, GitHub Issues and status for Pagoblin. No account required.",
+              "Docs, GitHub Issues and status for Bifolium. No account required.",
             path: "/support",
             type: "ContactPage",
           }),
@@ -57,7 +57,7 @@ export default function SupportPage() {
           Get help without an account
         </h1>
         <p className="mt-4 text-body-l leading-7 text-muted">
-          Pagoblin has no support portal, no ticket system and no login. Pick the path that fits. Most
+          Bifolium has no support portal, no ticket system and no login. Pick the path that fits. Most
           answers are already in the docs or the FAQ.
         </p>
       </div>

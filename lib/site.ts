@@ -6,10 +6,10 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://pagoblin.vercel.app"
 ).replace(/\/+$/, "");
 
-export const SITE_NAME = "Pagoblin";
+export const SITE_NAME = "Bifolium";
 
 export const SITE_DESCRIPTION =
-  "Free, private PDF tools that run on your device. Merge, split, compress, convert, sign, redact, OCR and more — no uploads, no accounts, no ads.";
+  "Bifolium — gather your pages and keep them yours. Free, private PDF tools that run on your device: merge, split, compress, convert, sign, redact, OCR and more, with no uploads, no accounts and no ads.";
 
 /**
  * Optional support address. Deliberately empty by default: there is no

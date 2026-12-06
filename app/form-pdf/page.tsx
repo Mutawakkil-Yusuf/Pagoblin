@@ -16,7 +16,7 @@ export default function FormPdfPage() {
       title="Fill a PDF form"
       intro="Type into text fields, tick boxes and choose options. Flatten the answers into the page when you are ready to send it."
       faq={formFAQ}
-      about="AcroForm fields are part of the PDF itself, so filling them needs no server. Pagoblin reads the field names and types, shows the right control for each one, and can flatten the result so the answers travel as page content."
+      about="AcroForm fields are part of the PDF itself, so filling them needs no server. Bifolium reads the field names and types, shows the right control for each one, and can flatten the result so the answers travel as page content."
     >
       <FormTool />
     </ToolLanding>

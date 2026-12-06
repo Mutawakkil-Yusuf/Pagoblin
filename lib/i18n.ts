@@ -27,7 +27,8 @@ export type ChromeKey =
   | "dragDrop"
   | "releaseToAdd"
   | "dropHint"
-  | "freePrivate";
+  | "freePrivate"
+  | "tagline";
 
 const STRINGS: Record<UiLanguage, Record<ChromeKey, string>> = {
   en: {
@@ -53,6 +54,7 @@ const STRINGS: Record<UiLanguage, Record<ChromeKey, string>> = {
     releaseToAdd: "Release to add your PDF",
     dropHint: "or browse to choose one. We will open the right tool for it.",
     freePrivate: "Free to use. Your files never leave this device.",
+    tagline: "Gather your pages. Keep them yours.",
   },
   es: {
     menu: "Menú",
@@ -77,6 +79,7 @@ const STRINGS: Record<UiLanguage, Record<ChromeKey, string>> = {
     releaseToAdd: "Suelta para añadir tu PDF",
     dropHint: "o busca uno para elegir. Abriremos la herramienta adecuada.",
     freePrivate: "Gratis. Tus archivos nunca salen de este dispositivo.",
+    tagline: "Reúne tus páginas. Guárdalas para ti.",
   },
   fr: {
     menu: "Menu",
@@ -101,6 +104,7 @@ const STRINGS: Record<UiLanguage, Record<ChromeKey, string>> = {
     releaseToAdd: "Relâchez pour ajouter votre PDF",
     dropHint: "ou parcourez pour en choisir un. Nous ouvrirons le bon outil.",
     freePrivate: "Gratuit et privé. Vos fichiers ne quittent jamais cet appareil.",
+    tagline: "Rassemblez vos pages. Gardez-les pour vous.",
   },
   de: {
     menu: "Menü",
@@ -125,6 +129,7 @@ const STRINGS: Record<UiLanguage, Record<ChromeKey, string>> = {
     releaseToAdd: "Loslassen, um deine PDF hinzuzufügen",
     dropHint: "oder durchsuche, um eine zu wählen. Wir öffnen das passende Tool.",
     freePrivate: "Kostenlos und privat. Deine Dateien verlassen dieses Gerät nie.",
+    tagline: "Sammle deine Seiten. Behalte sie bei dir.",
   },
 };
 

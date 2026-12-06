@@ -10,7 +10,7 @@ import { GITHUB_ISSUES_URL } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Status — no backend, no file server",
   description:
-    "Pagoblin's status page. The PDF tools run on your device, so there is no file-processing backend to go down. Hosting, downloads and offline install are reported here.",
+    "Bifolium's status page. The PDF tools run on your device, so there is no file-processing backend to go down. Hosting, downloads and offline install are reported here.",
   path: "/status",
 });
 
@@ -23,7 +23,7 @@ const CHECKS = [
   {
     name: "On-device PDF tools",
     state: "Operational",
-    detail: "Runs in your browser. No Pagoblin server is involved in the file path.",
+    detail: "Runs in your browser. No Bifolium server is involved in the file path.",
   },
   {
     name: "Offline install",
@@ -54,9 +54,9 @@ export default function StatusPage() {
             { name: "Status", path: "/status" },
           ]),
           webPageSchema({
-            name: "Pagoblin status",
+            name: "Bifolium status",
             description:
-              "Pagoblin has no file-processing backend. This page reports hosting, downloads and offline install.",
+              "Bifolium has no file-processing backend. This page reports hosting, downloads and offline install.",
             path: "/status",
             type: "WebPage",
           }),
@@ -69,7 +69,7 @@ export default function StatusPage() {
           All systems operational
         </h1>
         <p className="mt-4 text-body-l leading-7 text-muted">
-          There is no Pagoblin file-processing backend. The tools run in your browser, so there is no API,
+          There is no Bifolium file-processing backend. The tools run in your browser, so there is no API,
           database or file store to fail. This page reports the parts that can actually break: hosting,
           downloads and the offline install.
         </p>
@@ -113,7 +113,7 @@ export default function StatusPage() {
         </h2>
         <p className="mt-4 text-body leading-6 text-muted">
           This is a static page, not a live uptime dashboard. It does not probe a server every minute,
-          because a live status API would require exactly the backend Pagoblin is designed not to have.
+          because a live status API would require exactly the backend Bifolium is designed not to have.
           If the page loads, the static site is reachable. If a tool fails after that, the problem is in
           the browser, the device or the file.
         </p>

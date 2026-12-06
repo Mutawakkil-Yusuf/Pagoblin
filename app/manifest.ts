@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Pagoblin — private PDF tools",
-    short_name: "Pagoblin",
+    name: "Bifolium — private PDF tools",
+    short_name: "Bifolium",
     description: "Merge, split, compress, convert and sign PDFs right on your device. Everything runs on your device.",
     id: "/app",
     start_url: "/app",

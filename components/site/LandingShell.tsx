@@ -86,9 +86,11 @@ export function LandingShell({ children }: { children: ReactNode }) {
   return (
     <SiteShell crumb="Home" openApp landingMobile>
       <div className="mx-auto w-full max-w-[1120px] px-4 pt-4 md:px-5 md:pt-4">
-        <section aria-label="Pagoblin introduction" className="grid overflow-hidden rounded-[16px] border border-line bg-shell-panel lg:min-h-[500px] lg:grid-cols-[1.04fr_0.96fr]">
+        <section aria-label="Bifolium introduction" className="grid overflow-hidden rounded-[16px] border border-line bg-shell-panel lg:min-h-[500px] lg:grid-cols-[1.04fr_0.96fr]">
           <div className="flex flex-col justify-center px-6 py-10 md:px-10 lg:py-12 lg:pl-[52px] lg:pr-9">
-            <p className="mb-4 text-[13px] text-shell-mute">{translate(language, "freePrivate")}</p>
+            <p className="mb-4 text-[13px] text-shell-mute">
+              <b className="font-semibold text-text-2">{translate(language, "tagline")}</b> {translate(language, "freePrivate")}
+            </p>
             <h1 className="max-w-[470px] font-body text-[clamp(30px,3.2vw,40px)] font-semibold leading-[1.18] tracking-[-0.025em]">
               Every essential PDF tool, without the <span className="text-gold">upload</span>.
             </h1>

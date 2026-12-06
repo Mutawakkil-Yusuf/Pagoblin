@@ -41,7 +41,7 @@ export const splitFAQ: FAQItem[] = [
   PRIVACY_LINE,
   {
     q: "Is Split free?",
-    a: "Yes, with no limits. Every everyday tool in Pagoblin is free.",
+    a: "Yes, with no limits. Every everyday tool in Bifolium is free.",
   },
 ];
 
@@ -105,7 +105,7 @@ export const signFAQ: FAQItem[] = [
   PRIVACY_LINE,
   {
     q: "Is this legally binding?",
-    a: "Electronic signature rules differ by country and situation. Pagoblin adds your signature to the page; only your paperwork decides what it means.",
+    a: "Electronic signature rules differ by country and situation. Bifolium adds your signature to the page; only your paperwork decides what it means.",
   },
 ];
 
@@ -116,7 +116,7 @@ export const organizeFAQ: FAQItem[] = [
   },
   {
     q: "Does reordering change the original file?",
-    a: "No. Pagoblin builds a new PDF from the pages you see. The file on your device is untouched.",
+    a: "No. Bifolium builds a new PDF from the pages you see. The file on your device is untouched.",
   },
   {
     q: "Can I mix pages from two PDFs?",
@@ -132,11 +132,11 @@ export const organizeFAQ: FAQItem[] = [
 export const protectFAQ: FAQItem[] = [
   {
     q: "How strong is the password protection?",
-    a: "Pagoblin uses qpdf with AES-256 encryption. The password is needed to open the file. Keep it safe: there is no recovery or reset.",
+    a: "Bifolium uses qpdf with AES-256 encryption. The password is needed to open the file. Keep it safe: there is no recovery or reset.",
   },
   {
-    q: "Can Pagoblin remove a password I forgot?",
-    a: "No. Unlock only works when you know the current password. Pagoblin cannot crack or guess passwords.",
+    q: "Can Bifolium remove a password I forgot?",
+    a: "No. Unlock only works when you know the current password. Bifolium cannot crack or guess passwords.",
   },
   {
     q: "Do the permission checkboxes stop copying?",
@@ -196,11 +196,11 @@ export const verifyFAQ: FAQItem[] = [
   },
   {
     q: "Does it validate the certificate?",
-    a: "No. Pagoblin checks the signature structure, not the certificate chain or the PKCS#7 message digest. A green result means the signature still covers the file; it is not a legal identity check. Use a dedicated validator when identity matters.",
+    a: "No. Bifolium checks the signature structure, not the certificate chain or the PKCS#7 message digest. A green result means the signature still covers the file; it is not a legal identity check. Use a dedicated validator when identity matters.",
   },
   {
     q: "How does the comparison work?",
-    a: "If the two files are byte-for-byte identical, that is reported first. Otherwise Pagoblin compares page counts, document metadata and the extracted text on each page. It does not compare rendered pixels, so a colour or layout change with the same text may show as unchanged.",
+    a: "If the two files are byte-for-byte identical, that is reported first. Otherwise Bifolium compares page counts, document metadata and the extracted text on each page. It does not compare rendered pixels, so a colour or layout change with the same text may show as unchanged.",
   },
   {
     q: "Are my files uploaded?",
@@ -216,7 +216,7 @@ export const textFAQ: FAQItem[] = [
   },
   {
     q: "Why do I get an empty result?",
-    a: "The PDF may be a scan, with no text layer. Pagoblin says so instead of handing you an empty file; the OCR tool can read the page images.",
+    a: "The PDF may be a scan, with no text layer. Bifolium says so instead of handing you an empty file; the OCR tool can read the page images.",
   },
   {
     q: "Can I choose pages?",
@@ -232,7 +232,7 @@ export const textFAQ: FAQItem[] = [
 export const redactFAQ: FAQItem[] = [
   {
     q: "Is this real redaction?",
-    a: "Yes. Pagoblin renders each page, paints your marked areas onto the pixels, and rebuilds a fresh PDF from those images. The text under the boxes is not copied into the output.",
+    a: "Yes. Bifolium renders each page, paints your marked areas onto the pixels, and rebuilds a fresh PDF from those images. The text under the boxes is not copied into the output.",
   },
   {
     q: "Why can I not select text afterwards?",
@@ -280,7 +280,7 @@ export const batchFAQ: FAQItem[] = [
   },
   {
     q: "What happens if one file fails?",
-    a: "Pagoblin reports that file and carries on with the rest. Nothing fails silently, and the finished files are still delivered.",
+    a: "Bifolium reports that file and carries on with the rest. Nothing fails silently, and the finished files are still delivered.",
   },
   PRIVACY_LINE,
   {
@@ -292,7 +292,7 @@ export const batchFAQ: FAQItem[] = [
 export const ocrFAQ: FAQItem[] = [
   {
     q: "How does OCR work here?",
-    a: "Pagoblin renders each page, reads it with tesseract.js in a local worker, then places the recognised words as invisible text over the page image. The result is searchable and selectable.",
+    a: "Bifolium renders each page, reads it with tesseract.js in a local worker, then places the recognised words as invisible text over the page image. The result is searchable and selectable.",
   },
   {
     q: "Which languages are available?",
@@ -304,7 +304,7 @@ export const ocrFAQ: FAQItem[] = [
   },
   {
     q: "Is my scan uploaded to an OCR service?",
-    a: "No. The engine is served by Pagoblin itself and runs on your device. The PDF never leaves it.",
+    a: "No. The engine is served by Bifolium itself and runs on your device. The PDF never leaves it.",
   },
   {
     q: "What makes a good scan?",
@@ -339,7 +339,7 @@ export const redactOfflineFAQ: FAQItem[] = [
   },
   {
     q: "Does covering text with a black box remove it?",
-    a: "No. A rectangle drawn over live text leaves the words in the file. Pagoblin rasterises the page, paints the marked areas into the pixels, and writes a new PDF from those images, so the covered content is gone.",
+    a: "No. A rectangle drawn over live text leaves the words in the file. Bifolium rasterises the page, paints the marked areas into the pixels, and writes a new PDF from those images, so the covered content is gone.",
   },
   {
     q: "Is the output still searchable?",
@@ -351,7 +351,7 @@ export const redactOfflineFAQ: FAQItem[] = [
   },
   {
     q: "Is offline redaction legally sufficient?",
-    a: "That depends on your jurisdiction and the document. Pagoblin removes the pixels and rebuilds the file; it does not provide legal advice or a certified redaction audit trail.",
+    a: "That depends on your jurisdiction and the document. Bifolium removes the pixels and rebuilds the file; it does not provide legal advice or a certified redaction audit trail.",
   },
   PRIVACY_LINE,
 ];
@@ -367,11 +367,11 @@ export const compressOfflineFAQ: FAQItem[] = [
   },
   {
     q: "Can I choose the target size?",
-    a: "Yes. Enter a target in MB or KB and Pagoblin measures the result. If the first pass cannot reach it, the tool tries a stronger setting instead of guessing.",
+    a: "Yes. Enter a target in MB or KB and Bifolium measures the result. If the first pass cannot reach it, the tool tries a stronger setting instead of guessing.",
   },
   {
     q: "Why is the result sometimes larger than expected?",
-    a: "A PDF that is already mostly compressed images may not shrink much without visible damage. Pagoblin reports the measured size so you can decide whether the quality trade-off is worth it.",
+    a: "A PDF that is already mostly compressed images may not shrink much without visible damage. Bifolium reports the measured size so you can decide whether the quality trade-off is worth it.",
   },
   PRIVACY_LINE,
 ];

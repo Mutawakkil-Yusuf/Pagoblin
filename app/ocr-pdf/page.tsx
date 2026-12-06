@@ -14,9 +14,9 @@ export default function OcrPdfPage() {
   return (
     <ToolLanding
       title="OCR a scanned PDF"
-      intro="Read the words in a scan and put them back as an invisible, searchable layer. The OCR engine and language pack are served by Pagoblin and run on this device."
+      intro="Read the words in a scan and put them back as an invisible, searchable layer. The OCR engine and language pack are served by Bifolium and run on this device."
       faq={ocrFAQ}
-      about="OCR turns pictures of text into characters. Pagoblin renders each page, reads it with tesseract.js in a local worker, and rebuilds a searchable PDF with the page image underneath and the recognised words placed over it. No scan is sent to an OCR API."
+      about="OCR turns pictures of text into characters. Bifolium renders each page, reads it with tesseract.js in a local worker, and rebuilds a searchable PDF with the page image underneath and the recognised words placed over it. No scan is sent to an OCR API."
     >
       <OcrTool />
     </ToolLanding>

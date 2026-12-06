@@ -14,7 +14,7 @@ export default function Compress2MbPage() {
   return (
     <ToolLanding
       title="Compress a PDF to 2 MB"
-      intro="Portals keep asking for under-2-MB files. Pagoblin squeezes until one fits and shows you the measured size before you download."
+      intro="Portals keep asking for under-2-MB files. Bifolium squeezes until one fits and shows you the measured size before you download."
       faq={compressFAQ}
     >
       <CompressTool initialTarget={2 * 1024 * 1024} />

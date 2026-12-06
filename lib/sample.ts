@@ -16,7 +16,7 @@ export async function generateSamplePdf(): Promise<File> {
   // Page 1: cover text
   const p1 = doc.addPage([595.28, 841.89]);
   p1.drawText("Sample document", { x: 56, y: 740, size: 30, font: bold, color: ink });
-  p1.drawText("Generated locally for trying Pagoblin tools. Nothing was uploaded.", {
+  p1.drawText("Generated locally for trying Bifolium tools. Nothing was uploaded.", {
     x: 56,
     y: 712,
     size: 12,

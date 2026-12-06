@@ -7,9 +7,9 @@ import { breadcrumbSchema, webPageSchema } from "@/lib/seo/schema";
 import { REPO_URL } from "@/lib/links";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Launch kit — share Pagoblin honestly",
+  title: "Launch kit — share Bifolium honestly",
   description:
-    "Copy, assets and channel notes for launching Pagoblin: Show HN, Product Hunt, r/privacy, r/pdf, privacy guides and awesome-selfhosted.",
+    "Copy, assets and channel notes for launching Bifolium: Show HN, Product Hunt, r/privacy, r/pdf, privacy guides and awesome-selfhosted.",
   path: "/launch",
   noindex: true,
 });
@@ -48,13 +48,13 @@ const CHANNELS = [
 ] as const;
 
 const ONE_LINER =
-  "Pagoblin: free PDF tools that run entirely in your browser. No uploads, no accounts, no ads.";
+  "Bifolium: free PDF tools that run entirely in your browser. No uploads, no accounts, no ads.";
 
 const SHORT =
-  "Merge, split, compress, convert, sign, redact and OCR PDFs on your device. Pagoblin is open source, works offline, and never sends your files anywhere.";
+  "Merge, split, compress, convert, sign, redact and OCR PDFs on your device. Bifolium is open source, works offline, and never sends your files anywhere.";
 
 const LONG =
-  "Most PDF sites upload your document, process it on a server, and ask you to create an account or pay to finish. Pagoblin does the work in your browser instead: merge, split, organize, compress to a target size, convert, sign, protect, inspect metadata, sanitize, verify, redact, fill forms, OCR and batch. The file never leaves your device. The app is a PWA, so it works offline after the first load. The source is public under AGPL-3.0, and /proof shows the live network monitor, the exact CSP and the build hash. The honest limits: local jobs are bounded by your device, there is no cloud storage or sync, and Office conversion / e-signature audit trails are out of scope.";
+  "Most PDF sites upload your document, process it on a server, and ask you to create an account or pay to finish. Bifolium does the work in your browser instead: merge, split, organize, compress to a target size, convert, sign, protect, inspect metadata, sanitize, verify, redact, fill forms, OCR and batch. The file never leaves your device. The app is a PWA, so it works offline after the first load. The source is public under AGPL-3.0, and /proof shows the live network monitor, the exact CSP and the build hash. The honest limits: local jobs are bounded by your device, there is no cloud storage or sync, and Office conversion / e-signature audit trails are out of scope.";
 
 export default function LaunchPage() {
   return (
@@ -66,9 +66,9 @@ export default function LaunchPage() {
             { name: "Launch kit", path: "/launch" },
           ]),
           webPageSchema({
-            name: "Pagoblin launch kit",
+            name: "Bifolium launch kit",
             description:
-              "Copy, assets and channel notes for launching Pagoblin honestly.",
+              "Copy, assets and channel notes for launching Bifolium honestly.",
             path: "/launch",
             type: "WebPage",
           }),
@@ -78,7 +78,7 @@ export default function LaunchPage() {
       <div className="mt-10 md:mt-14">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Launch kit</p>
         <h1 className="mt-3 font-display text-[clamp(38px,6vw,56px)] font-semibold leading-[1.03] tracking-[-0.03em] text-cream">
-          Share Pagoblin without the theatre
+          Share Bifolium without the theatre
         </h1>
         <p className="mt-4 text-body-l leading-7 text-muted">
           This page is for the launch: copy, assets and channel notes. The rule is simple — describe what

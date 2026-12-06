@@ -1,4 +1,4 @@
-# Pagoblin
+# Bifolium
 
 Free, private, offline-first PDF toolkit. No ads, no accounts, no watermarks, no
 server upload — every job runs in your browser, often in a Web Worker, with a

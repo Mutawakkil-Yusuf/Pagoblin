@@ -16,7 +16,7 @@ export default function OrganizePdfPage() {
       title="Organize PDF pages"
       intro="Drag pages into the order you want, rotate or remove them, and add pages from another PDF. The new file is built on this device."
       faq={organizeFAQ}
-      about="A page organizer is the workhorse of any PDF toolkit: fix a scan that came out sideways, pull the blank pages, or put a signed page at the end. Pagoblin shows real thumbnails so you always know which page you are moving."
+      about="A page organizer is the workhorse of any PDF toolkit: fix a scan that came out sideways, pull the blank pages, or put a signed page at the end. Bifolium shows real thumbnails so you always know which page you are moving."
     >
       <OrganizeTool />
     </ToolLanding>

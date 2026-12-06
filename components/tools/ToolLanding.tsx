@@ -42,7 +42,7 @@ export function ToolLanding(props: {
           breadcrumbSchema(crumbs),
           faqPageSchema(faq),
           webApplicationSchema({
-            name: tool ? `${tool.name} — Pagoblin` : `${title} — Pagoblin`,
+            name: tool ? `${tool.name} — Bifolium` : `${title} — Bifolium`,
             description,
             path: pathname,
           }),
@@ -95,7 +95,7 @@ export function OwnerNote() {
   return (
     <div className="mt-8 rounded-card-l bg-surface p-5 text-body leading-6 text-muted">
       <p>
-        <strong className="text-cream">Your file never leaves your device.</strong> Pagoblin has no
+        <strong className="text-cream">Your file never leaves your device.</strong> Bifolium has no
         upload step. Everything is processed right here in your browser, and even works
         offline once the page has loaded once.
       </p>

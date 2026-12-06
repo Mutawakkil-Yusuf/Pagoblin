@@ -6,7 +6,7 @@ declare global {
 }
 
 /**
- * Pagoblin service worker.
+ * Bifolium service worker.
  * - Precaches the app shell (Serwist manifest from the build).
  * - Runtime-caches self-hosted engine assets (/pdfjs/*, /gs/*, /qpdf/*,
  *   /ocr/*) so heavy engines are already on the device the second time.

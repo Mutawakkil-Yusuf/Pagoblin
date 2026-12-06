@@ -16,16 +16,16 @@ export const metadata: Metadata = pageMetadata({
 
 const FAQ = [
   {
-    q: "Which Pagoblin tools work offline?",
+    q: "Which Bifolium tools work offline?",
     a: "All 15 tools run on your device. After the page has loaded once, the app shell is cached. Settings → Work offline also downloads the heavier engines (Ghostscript, pdf.js, qpdf and OCR) so they are ready before the connection drops.",
   },
   {
     q: "Do I need to install anything?",
-    a: "No. You can use Pagoblin in a browser tab. Installing it as a PWA gives you an app icon and a more reliable offline start, but it is optional.",
+    a: "No. You can use Bifolium in a browser tab. Installing it as a PWA gives you an app icon and a more reliable offline start, but it is optional.",
   },
   {
     q: "Are OCR language packs included offline?",
-    a: "English, Spanish, French and German packs are served by Pagoblin itself. The pack you choose is cached on the device after first use, so later OCR runs work offline.",
+    a: "English, Spanish, French and German packs are served by Bifolium itself. The pack you choose is cached on the device after first use, so later OCR runs work offline.",
   },
   {
     q: "What is the catch?",
@@ -65,7 +65,7 @@ export default function OfflinePdfToolsPage() {
           PDF tools that work with the Wi-Fi off
         </h1>
         <p className="mt-5 text-body-l leading-7 text-muted">
-          Every Pagoblin tool runs in your browser, on your device. There is no upload step, no account
+          Every Bifolium tool runs in your browser, on your device. There is no upload step, no account
           and no server in the file path. Load a tool once, install the app if you like, and keep working
           on a plane, in a basement, or on a machine that is not allowed to send documents anywhere.
         </p>
@@ -110,7 +110,7 @@ export default function OfflinePdfToolsPage() {
         <ol className="mt-5 space-y-4 text-body leading-6 text-muted">
           <li>
             <strong className="text-cream">1. Load the page once.</strong> The service worker caches the
-            app shell, fonts and tool pages from Pagoblin&rsquo;s own origin.
+            app shell, fonts and tool pages from Bifolium&rsquo;s own origin.
           </li>
           <li>
             <strong className="text-cream">2. Warm the engines.</strong> Settings → Work offline downloads
@@ -123,7 +123,7 @@ export default function OfflinePdfToolsPage() {
         </ol>
         <p className="mt-5 text-body leading-6 text-muted">
           The honest limit: local work is bounded by your device. A 300 MB PDF on an old phone may be
-          slow, and OCR is CPU-heavy. Pagoblin warns you before a big job rather than pretending the
+          slow, and OCR is CPU-heavy. Bifolium warns you before a big job rather than pretending the
           device has unlimited memory.
         </p>
       </section>
@@ -145,7 +145,7 @@ export default function OfflinePdfToolsPage() {
           href="/compare"
           className="mt-5 inline-flex min-h-[48px] items-center rounded-pill bg-amber px-6 font-bold text-ink"
         >
-          Compare Pagoblin
+          Compare Bifolium
         </Link>
       </section>
     </AppPage>

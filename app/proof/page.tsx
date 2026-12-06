@@ -6,7 +6,7 @@ import { buildCsp } from "@/lib/csp";
 export const metadata: Metadata = {
   title: "Proof of privacy — watch the network",
   description:
-    "Watch Pagoblin's network live, read the exact Content-Security-Policy, compare the source hash with GitHub, and download a privacy receipt. No third-party requests.",
+    "Watch Bifolium's network live, read the exact Content-Security-Policy, compare the source hash with GitHub, and download a privacy receipt. No third-party requests.",
   alternates: { canonical: "/proof" },
 };
 

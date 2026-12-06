@@ -7,9 +7,9 @@ import { breadcrumbSchema, webPageSchema } from "@/lib/seo/schema";
 import { COMPETITORS, LAST_CHECKED } from "@/lib/compare/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Compare Pagoblin with Smallpdf, iLovePDF and Adobe",
+  title: "Compare Bifolium with Smallpdf, iLovePDF and Adobe",
   description:
-    "An honest comparison of Pagoblin with Smallpdf, iLovePDF and Adobe Acrobat online. Compare where files are processed, offline support, accounts, limits and pricing models.",
+    "An honest comparison of Bifolium with Smallpdf, iLovePDF and Adobe Acrobat online. Compare where files are processed, offline support, accounts, limits and pricing models.",
   path: "/compare",
 });
 
@@ -23,9 +23,9 @@ export default function CompareHubPage() {
             { name: "Compare", path: "/compare" },
           ]),
           webPageSchema({
-            name: "Compare Pagoblin with Smallpdf, iLovePDF and Adobe",
+            name: "Compare Bifolium with Smallpdf, iLovePDF and Adobe",
             description:
-              "An honest comparison of Pagoblin with Smallpdf, iLovePDF and Adobe Acrobat online.",
+              "An honest comparison of Bifolium with Smallpdf, iLovePDF and Adobe Acrobat online.",
             path: "/compare",
             type: "CollectionPage",
           }),
@@ -38,7 +38,7 @@ export default function CompareHubPage() {
           The PDF sites you know, compared fairly
         </h1>
         <p className="mt-5 text-body-l leading-7 text-muted">
-          Smallpdf, iLovePDF and Adobe are mature cloud suites. Pagoblin is a local-first toolkit. The
+          Smallpdf, iLovePDF and Adobe are mature cloud suites. Bifolium is a local-first toolkit. The
           difference is not just a feature list: it is where your file goes, what happens when the
           connection drops, and who can read the code.
         </p>
@@ -80,7 +80,7 @@ export default function CompareHubPage() {
             </ul>
           </div>
           <div className="rounded-card-l bg-amber p-6 text-ink">
-            <h3 className="font-display text-h3">Choose Pagoblin if…</h3>
+            <h3 className="font-display text-h3">Choose Bifolium if…</h3>
             <ul className="mt-4 space-y-3 text-body leading-6">
               <li>The file is sensitive and should not leave your device.</li>
               <li>You need to work offline or on a locked-down network.</li>
@@ -97,13 +97,13 @@ export default function CompareHubPage() {
         <p className="mt-4 text-body leading-6 text-muted">
           We compare the service model, not volatile price tables or feature counts. We describe what
           each provider says about where files are processed, whether an account is needed, and whether
-          the tools work offline. When a provider does something better, we say so. When Pagoblin cannot
+          the tools work offline. When a provider does something better, we say so. When Bifolium cannot
           do a job, we say that too.
         </p>
         <p className="mt-4 text-body leading-6 text-muted">
-          Pagoblin is open source under AGPL-3.0. You can read the code, run the app yourself, and check
+          Bifolium is open source under AGPL-3.0. You can read the code, run the app yourself, and check
           the privacy claim on <Link href="/proof" className="text-amber underline">/proof</Link>. The
-          comparison pages are written by the Pagoblin maintainer; they are not independent reviews.
+          comparison pages are written by the Bifolium maintainer; they are not independent reviews.
         </p>
       </section>
 
@@ -123,7 +123,7 @@ export default function CompareHubPage() {
             href="/app"
             className="inline-flex min-h-[48px] items-center rounded-pill border-2 border-line px-6 font-bold text-cream hover:border-amber"
           >
-            Open Pagoblin
+            Open Bifolium
           </Link>
         </div>
       </section>

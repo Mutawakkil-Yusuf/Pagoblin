@@ -26,7 +26,7 @@ export function PwaBoot() {
         return;
       }
       toast.action(
-        "Pagoblin updated. Reload to keep your tools working.",
+        "Bifolium updated. Reload to keep your tools working.",
         { label: "Reload", onClick: () => window.location.reload() },
         60_000,
       );

@@ -12,7 +12,7 @@ async function makePdf(): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   const page = doc.addPage([595, 842]);
   const font = await doc.embedFont(StandardFonts.Helvetica);
-  page.drawText("Hello from Pagoblin", { x: 60, y: 760, size: 18, font });
+  page.drawText("Hello from Bifolium", { x: 60, y: 760, size: 18, font });
   doc.setTitle("A private document");
   doc.setAuthor("Someone");
   return await doc.save();
@@ -96,7 +96,7 @@ describe("sanitizer", () => {
     const clean = await PDFDocument.load(await out.blob.arrayBuffer());
     expect(clean.getTitle()).toBe("");
     expect(clean.getAuthor()).toBe("");
-    expect(clean.getCreator()).toBe("Pagoblin");
+    expect(clean.getCreator()).toBe("Bifolium");
     expect(clean.getPageCount()).toBe(1);
     expect(out.afterRisks.openAction).toBe(0);
     expect(out.afterRisks.javascript).toBe(0);

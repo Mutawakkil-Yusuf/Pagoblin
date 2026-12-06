@@ -175,7 +175,7 @@ export function VerifyTool() {
   const downloadReport = () => {
     if (!summary) return;
     const lines: string[] = [
-      "Pagoblin Verify report",
+      "Bifolium Verify report",
       `Generated: ${new Date().toISOString()}`,
       "",
       `File: ${summary.name}`,
@@ -408,7 +408,7 @@ export function VerifyTool() {
                   </p>
                 ) : null}
                 <ToolNote className="mt-3">
-                  Structural check only: Pagoblin checks the byte range and whether the file changed after signing. It
+                  Structural check only: Bifolium checks the byte range and whether the file changed after signing. It
                   does not validate the certificate chain or the PKCS#7 message digest.
                 </ToolNote>
               </ToolCard>

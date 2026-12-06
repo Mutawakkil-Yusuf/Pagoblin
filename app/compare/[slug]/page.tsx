@@ -29,8 +29,8 @@ export async function generateMetadata({
   const competitor = competitorFor(slug);
   if (!competitor) return {};
   return pageMetadata({
-    title: `Pagoblin vs ${competitor.name} — honest comparison`,
-    description: `${competitor.summary} Compare where files are processed, offline support, accounts, limits and pricing models with Pagoblin.`,
+    title: `Bifolium vs ${competitor.name} — honest comparison`,
+    description: `${competitor.summary} Compare where files are processed, offline support, accounts, limits and pricing models with Bifolium.`,
     path: `/compare/${competitor.slug}`,
   });
 }
@@ -56,7 +56,7 @@ export default async function ComparePage({
         data={[
           breadcrumbSchema(crumbs),
           webPageSchema({
-            name: `Pagoblin vs ${competitor.name}`,
+            name: `Bifolium vs ${competitor.name}`,
             description: competitor.summary,
             path: `/compare/${competitor.slug}`,
             type: "WebPage",
@@ -80,7 +80,7 @@ export default async function ComparePage({
       <div className="mt-6 max-w-[820px]">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Honest comparison</p>
         <h1 className="mt-3 font-display text-[clamp(36px,6vw,60px)] font-semibold leading-[1.03] tracking-[-0.03em] text-cream">
-          Pagoblin vs {competitor.name}
+          Bifolium vs {competitor.name}
         </h1>
         <p className="mt-5 text-body-l leading-7 text-muted">{competitor.summary}</p>
         <p className="mt-4 text-body leading-6 text-muted">{competitor.model}</p>
@@ -99,7 +99,7 @@ export default async function ComparePage({
           </ul>
         </div>
         <div className="rounded-card-l bg-amber p-6 text-ink">
-          <h2 className="font-display text-h3">Choose Pagoblin if…</h2>
+          <h2 className="font-display text-h3">Choose Bifolium if…</h2>
           <ul className="mt-4 space-y-3 text-body leading-6">
             {competitor.pagoblinFor.map((item) => (
               <li key={item} className="flex items-start gap-3">
@@ -140,10 +140,10 @@ export default async function ComparePage({
             A cloud suite keeps the heavy work off your device. That can be the right call for a huge
             file on an old phone, or for a workflow that needs Office conversion, cloud storage, team
             administration or an e-signature audit trail. {competitor.name} is built for that kind of
-            work, and it does things Pagoblin does not.
+            work, and it does things Bifolium does not.
           </p>
           <p>
-            Pagoblin keeps the file on your device. That is the whole point. It also means there is no
+            Bifolium keeps the file on your device. That is the whole point. It also means there is no
             upload to wait for, no server copy to retain, no account to create and no daily task meter.
             The cost is that your device does the work, and advanced cloud workflows are out of scope.
           </p>
@@ -158,7 +158,7 @@ export default async function ComparePage({
             </ul>
           </div>
           <div className="rounded-card-l border border-line bg-surface p-5">
-            <h3 className="font-display text-h3 text-cream">Where Pagoblin is different</h3>
+            <h3 className="font-display text-h3 text-cream">Where Bifolium is different</h3>
             <ul className="mt-3 space-y-2 text-body text-muted">
               <li>• Files stay on your device; there is no upload path.</li>
               <li>• The app works offline after the first load.</li>
@@ -177,8 +177,8 @@ export default async function ComparePage({
           {competitor.notes.map((note) => (
             <li key={note}>• {note}</li>
           ))}
-          <li>• Pagoblin is not faster on every file, and it is not a full Acrobat replacement.</li>
-          <li>• This page is written by the Pagoblin maintainer, not an independent reviewer.</li>
+          <li>• Bifolium is not faster on every file, and it is not a full Acrobat replacement.</li>
+          <li>• This page is written by the Bifolium maintainer, not an independent reviewer.</li>
         </ul>
       </section>
 
@@ -199,7 +199,7 @@ export default async function ComparePage({
             href="/app"
             className="inline-flex min-h-[48px] items-center rounded-pill bg-amber px-6 font-bold text-ink"
           >
-            Open Pagoblin
+            Open Bifolium
           </Link>
           <Link
             href="/proof"

@@ -16,7 +16,7 @@ export default function PdfToTextPage() {
       title="PDF to text or Markdown"
       intro="Turn the text layer of a PDF into a .txt or .md file. Choose all pages or a range; the words are read on this device."
       faq={textFAQ}
-      about="Text extraction is useful for searching, quoting and moving content into notes. Pagoblin groups positioned text runs into visual lines, so columns and headings stay in reading order instead of arriving as a stream of fragments."
+      about="Text extraction is useful for searching, quoting and moving content into notes. Bifolium groups positioned text runs into visual lines, so columns and headings stay in reading order instead of arriving as a stream of fragments."
     >
       <PdfTextTool />
     </ToolLanding>

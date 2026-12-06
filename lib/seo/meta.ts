@@ -5,7 +5,7 @@ const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Pagoblin — private PDF tools that never ask for your files",
+  alt: "Bifolium — private PDF tools that never ask for your files",
 } as const;
 
 /** Shared metadata for content pages, so canonical and social tags agree. */

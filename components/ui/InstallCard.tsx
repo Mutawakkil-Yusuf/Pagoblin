@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useSettings } from "@/lib/store/settings";
 import { sound } from "@/lib/sound";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { isIos, promptInstall, usePwa } from "@/lib/pwa";
 
 export function InstallCard() {
@@ -48,16 +48,16 @@ export function InstallCard() {
           transition={{ type: "spring", stiffness: 180, damping: 22 }}
           className="mt-8 rounded-card-l bg-surface p-5"
           role="dialog"
-          aria-label="Install Pagoblin"
+          aria-label="Install Bifolium"
         >
           <div className="flex items-start gap-4">
             <div className="h-14 w-14 flex-none overflow-hidden rounded-phone-chip bg-ink">
-              <PagoblinMark size={56} />
+              <BifoliumMark size={56} />
             </div>
             <div className="flex-1">
-              <div className="font-display text-h4 text-cream">Keep Pagoblin close</div>
+              <div className="font-display text-h4 text-cream">Keep Bifolium close</div>
               <p className="mt-1 text-small text-muted">
-                Install Pagoblin as an app. Everything works offline, and PDFs open straight from your files.
+                Install Bifolium as an app. Everything works offline, and PDFs open straight from your files.
               </p>
             </div>
           </div>

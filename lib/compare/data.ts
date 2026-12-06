@@ -49,19 +49,19 @@ export const COMPETITORS: readonly Competitor[] = [
     ],
     faq: [
       {
-        q: "Is Pagoblin a drop-in replacement for Smallpdf?",
-        a: "Not for every job. Pagoblin covers 15 everyday tools on your device. If you need Office conversion, cloud storage, team administration or e-signature audit trails, a cloud suite is the better fit. We would rather say that than pretend.",
+        q: "Is Bifolium a drop-in replacement for Smallpdf?",
+        a: "Not for every job. Bifolium covers 15 everyday tools on your device. If you need Office conversion, cloud storage, team administration or e-signature audit trails, a cloud suite is the better fit. We would rather say that than pretend.",
       },
       {
         q: "Does Smallpdf upload files?",
         a: "Yes. Smallpdf is a cloud service: the file is sent to its servers for processing. The exact retention period and account rules are set by Smallpdf and can change; check its privacy policy.",
       },
       {
-        q: "Why does Pagoblin not list Smallpdf prices?",
+        q: "Why does Bifolium not list Smallpdf prices?",
         a: "Prices vary by region, plan and promotion. A stale table would mislead you, so the link goes to Smallpdf's current pricing instead.",
       },
       {
-        q: "Can I check Pagoblin's privacy claim?",
+        q: "Can I check Bifolium's privacy claim?",
         a: "Yes. The source is public under AGPL-3.0, and /proof shows the live network monitor, the exact Content-Security-Policy and the build's source hash.",
       },
     ],
@@ -89,8 +89,8 @@ export const COMPETITORS: readonly Competitor[] = [
     ],
     faq: [
       {
-        q: "What is the main difference between Pagoblin and iLovePDF?",
-        a: "Where the file goes. iLovePDF processes on its servers; Pagoblin processes in your browser on your device. That changes privacy, offline behaviour and what happens when the service is unavailable.",
+        q: "What is the main difference between Bifolium and iLovePDF?",
+        a: "Where the file goes. iLovePDF processes on its servers; Bifolium processes in your browser on your device. That changes privacy, offline behaviour and what happens when the service is unavailable.",
       },
       {
         q: "Does iLovePDF upload files?",
@@ -98,10 +98,10 @@ export const COMPETITORS: readonly Competitor[] = [
       },
       {
         q: "Which one is faster?",
-        a: "It depends on the file and the device. A server can be faster for a heavy job on a weak phone; a local tool avoids the upload and download entirely. We do not claim Pagoblin wins every speed test.",
+        a: "It depends on the file and the device. A server can be faster for a heavy job on a weak phone; a local tool avoids the upload and download entirely. We do not claim Bifolium wins every speed test.",
       },
       {
-        q: "Can I use Pagoblin offline?",
+        q: "Can I use Bifolium offline?",
         a: "Yes, after the first load or install. The app shell is cached, and Settings → Work offline downloads the heavier engines. OCR language packs are cached the first time you use them.",
       },
     ],
@@ -129,19 +129,19 @@ export const COMPETITORS: readonly Competitor[] = [
     ],
     faq: [
       {
-        q: "Is Pagoblin an Acrobat replacement?",
-        a: "No. Acrobat is a deep document platform with editing, e-signature workflows, enterprise administration and desktop software. Pagoblin is a focused, local toolkit for everyday jobs. If you need Acrobat's advanced workflows, use Acrobat.",
+        q: "Is Bifolium an Acrobat replacement?",
+        a: "No. Acrobat is a deep document platform with editing, e-signature workflows, enterprise administration and desktop software. Bifolium is a focused, local toolkit for everyday jobs. If you need Acrobat's advanced workflows, use Acrobat.",
       },
       {
         q: "Does Adobe Acrobat online upload files?",
         a: "Yes. The online tools send the file to Adobe's servers. Account requirements and retention terms are set by Adobe and can change; check its current privacy policy.",
       },
       {
-        q: "Why is Pagoblin free?",
+        q: "Why is Bifolium free?",
         a: "The browser tools run on your device, so there is no server bill for each job. The project is open source. A one-time Pro licence is planned for future extras such as a native desktop app and Teams self-hosting, but it is not for sale yet.",
       },
       {
-        q: "Can I use Pagoblin for work documents?",
+        q: "Can I use Bifolium for work documents?",
         a: "Yes, if the tool fits the job and your organisation allows browser-based software. The files stay on the device. For regulated workflows that require an audit trail or certified signatures, use a product designed for that.",
       },
     ],

@@ -1,40 +1,38 @@
 /**
- * Pagoblin mark (mature): a document page on a dark tile, gold folded
- * corner, geometric P drawn on the sheet, one offset page behind.
- * No mascot features — built to sit next to serious tool brands at 16–64px.
- * Used by the landing shell and footer in place of the older head mark.
+ * Bifolium mark: a single folded sheet (two leaves, centre crease) on a
+ * dark tile, gold corner fold, offset page behind. No letterform needed —
+ * the folded sheet is the gesture. Mature and legible from 16px to app icon.
  */
-export function PagoblinMark({ size = 34, className = "" }: { size?: number; className?: string }) {
+export function BifoliumMark({ size = 34, className = "" }: { size?: number; className?: string }) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 64 64"
       role="img"
-      aria-label="Pagoblin logo"
+      aria-label="Bifolium logo"
       className={className}
     >
       <rect x="3" y="3" width="58" height="58" rx="14" fill="#242424" stroke="#383838" />
       {/* offset page behind */}
       <path
-        d="M24 13h19l9 9v29a4 4 0 01-4 4H24a4 4 0 01-4-4V17a4 4 0 014-4z"
+        d="M17 15 L32 20 L47 15 V45 L32 50 L17 45 Z"
+        transform="translate(5 5)"
         fill="none"
         stroke="#DFA01A"
         strokeOpacity="0.45"
         strokeWidth="2"
       />
-      {/* front page */}
-      <path d="M18 11h19l9 9v29a4 4 0 01-4 4H18a4 4 0 01-4-4V15a4 4 0 014-4z" fill="#EFE9DC" />
-      {/* gold folded corner */}
-      <path d="M37 11l9 9h-6a3 3 0 01-3-3z" fill="#DFA01A" />
-      {/* geometric P */}
-      <path
-        d="M23 42V24h6.5a6 6 0 010 12H23"
-        fill="none"
-        stroke="#1B1712"
-        strokeWidth="4.2"
-        strokeLinejoin="round"
-      />
+      {/* folded sheet */}
+      <path d="M17 15 L32 20 L47 15 V45 L32 50 L17 45 Z" fill="#EFE9DC" />
+      {/* gold corner fold */}
+      <path d="M40 17 L47 15 V22 Z" fill="#DFA01A" />
+      {/* centre crease */}
+      <path d="M32 20 V50" stroke="#B97E0A" strokeOpacity="0.55" strokeWidth="2" />
+      {/* text lines, one per leaf */}
+      <path d="M21 30 H28 M36 30 H43" stroke="#1B1712" strokeOpacity="0.35" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M21 38 H26 M36 38 H41" stroke="#1B1712" strokeOpacity="0.22" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }
+

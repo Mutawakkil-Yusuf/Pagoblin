@@ -1,11 +1,11 @@
-# Pagoblin launch kit
+# Bifolium launch kit
 
-Everything needed to share Pagoblin without overclaiming. The live version of this
+Everything needed to share Bifolium without overclaiming. The live version of this
 page is `/launch`; this file holds the longer copy and the channel notes.
 
 ## The position
 
-**Pagoblin is the private, offline PDF toolkit that finishes the job — no uploads,
+**Bifolium is the private, offline PDF toolkit that finishes the job — no uploads,
 no limits, no accounts.**
 
 It is a browser toolkit for everyday PDF work: merge, split, organize, compress to a
@@ -17,18 +17,18 @@ build's source hash.
 
 ## One-liner
 
-Pagoblin: free PDF tools that run entirely in your browser. No uploads, no accounts,
+Bifolium: free PDF tools that run entirely in your browser. No uploads, no accounts,
 no ads.
 
 ## Short description
 
-Merge, split, compress, convert, sign, redact and OCR PDFs on your device. Pagoblin
+Merge, split, compress, convert, sign, redact and OCR PDFs on your device. Bifolium
 is open source, works offline, and never sends your files anywhere.
 
 ## Long description
 
 Most PDF sites upload your document, process it on a server, and ask you to create an
-account or pay to finish. Pagoblin does the work in your browser instead: merge,
+account or pay to finish. Bifolium does the work in your browser instead: merge,
 split, organize, compress to a target size, convert, sign, protect, inspect metadata,
 sanitize, verify, redact, fill forms, OCR and batch. The file never leaves your
 device. The app is a PWA, so it works offline after the first load. The source is
@@ -40,11 +40,11 @@ or sync, and Office conversion / e-signature audit trails are out of scope.
 
 ## Show HN
 
-**Title:** Show HN: Pagoblin – PDF tools that run entirely in your browser
+**Title:** Show HN: Bifolium – PDF tools that run entirely in your browser
 
 **Body:**
 
-I built Pagoblin because I wanted a PDF toolkit that does not ask me to upload a
+I built Bifolium because I wanted a PDF toolkit that does not ask me to upload a
 document to a stranger's server just to merge two files.
 
 It runs in the browser. Merge, split, organize, compress to a target size, convert,
@@ -79,7 +79,7 @@ every current tool.
 
 **First comment:**
 
-Hi Product Hunt — I'm Mutawakkil, the maker. Pagoblin is a browser PDF toolkit that
+Hi Product Hunt — I'm Mutawakkil, the maker. Bifolium is a browser PDF toolkit that
 does the work locally. The file never leaves your device, there is no account, and
 the app works offline after the first load.
 
@@ -103,7 +103,7 @@ require a minimum account age or a specific flair.
 Most online PDF tools upload the document to a server. I wanted a local alternative
 for the ordinary jobs: merge, split, compress, convert, sign, redact, OCR.
 
-Pagoblin runs in the browser. There is no upload code path, and the
+Bifolium runs in the browser. There is no upload code path, and the
 Content-Security-Policy forbids outbound connections. The app has no accounts, no
 cookies and no ads. This build ships no analytics; the optional Plausible integration
 is off unless the operator enables it, and it only sees page URLs.
@@ -128,7 +128,7 @@ the appropriate flair and disclose that you are the maker.
 
 **Body:**
 
-I built Pagoblin because the ordinary PDF jobs should not require an upload. It runs
+I built Bifolium because the ordinary PDF jobs should not require an upload. It runs
 in the browser and does merge, split, organize, compress to a target size, convert,
 sign, protect, metadata, sanitize, verify, redact, forms, OCR and batch.
 
@@ -150,7 +150,7 @@ conversion, no e-signature audit trail. Feedback on real-world files is welcome.
 Do not spam the forum or submit a low-effort link. If the community has a suggestions
 thread, use it. Lead with the proof, not the marketing:
 
-> Pagoblin is a local-first PDF toolkit. The source is AGPL-3.0, and `/proof` shows a
+> Bifolium is a local-first PDF toolkit. The source is AGPL-3.0, and `/proof` shows a
 > live network monitor, the exact CSP and the build hash. It has no accounts, no ads
 > and no analytics by default. The trade-off is that heavy jobs use the device's CPU
 > and memory, and there is no cloud storage, sync or Office conversion. I am the
@@ -158,7 +158,7 @@ thread, use it. Lead with the proof, not the marketing:
 
 ## awesome-selfhosted
 
-**Hold.** The list is for software you can host yourself. Pagoblin is currently a
+**Hold.** The list is for software you can host yourself. Bifolium is currently a
 static Next.js deployment, not a supported Docker/Teams package. Submitting before
 that exists would waste maintainer time and mislead readers.
 
@@ -187,8 +187,8 @@ Submit only after all of these are true:
 
 **“Why not just use Smallpdf/iLovePDF?”**
 
-They are mature cloud suites and they do things Pagoblin does not, especially Office
-conversion, team administration and e-signature workflows. Pagoblin is for the case
+They are mature cloud suites and they do things Bifolium does not, especially Office
+conversion, team administration and e-signature workflows. Bifolium is for the case
 where the file should not leave the device, or where you need to work offline. If
 uploading is fine and you need the broader suite, use them.
 

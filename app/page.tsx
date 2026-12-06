@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { Credit, IconGitHub, SourceLink } from "@/components/ui/Social";
 import { InstallButton } from "@/components/pwa/InstallButton";
 import { LandingShell } from "@/components/site/LandingShell";
@@ -9,7 +9,7 @@ import { ALL_TOOLS } from "@/lib/tools";
 import { AUTHOR_NAME, INSTAGRAM_URL, REPO_URL, X_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Pagoblin — free, private PDF tools. Nothing uploaded.",
+  title: "Bifolium — free, private PDF tools. Nothing uploaded.",
   alternates: { canonical: "/" },
 };
 
@@ -58,7 +58,7 @@ export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Pagoblin",
+    name: "Bifolium",
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any (runs in the browser)",
     description:
@@ -112,7 +112,7 @@ export default function Home() {
         {/* Why */}
         <section id="why" className={`${wrap} pt-14`}>
           <Reveal>
-            <h2 className={`${head} text-[26px]`}>Why Pagoblin is different</h2>
+            <h2 className={`${head} text-[26px]`}>Why Bifolium is different</h2>
           </Reveal>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {WHY.map((c, i) => (
@@ -129,7 +129,7 @@ export default function Home() {
         {/* Compare */}
         <section className={`${wrap} pt-14`}>
           <Reveal>
-            <h2 className={`${head} text-[26px]`}>Other PDF sites versus Pagoblin</h2>
+            <h2 className={`${head} text-[26px]`}>Other PDF sites versus Bifolium</h2>
           </Reveal>
           <Reveal delay={0.06}>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -142,7 +142,7 @@ export default function Home() {
                 </ul>
               </div>
               <div className="rounded-[18px] bg-cream p-7 text-ink">
-                <h3 className={`${head} text-[18px]`}>Pagoblin</h3>
+                <h3 className={`${head} text-[18px]`}>Bifolium</h3>
                 <ul className="mt-4 space-y-3 text-[15px]">
                   {["Files never leave your device", "No daily limits", "Zero ads", "No account, ever"].map((t) => (
                     <li key={t} className="flex items-center gap-3"><Tick ok />{t}</li>
@@ -208,7 +208,7 @@ export default function Home() {
                 </p>
                 <h2 className={`${head} mt-3 text-[26px]`}>Do not trust us. Read the code.</h2>
                 <p className="mt-2 max-w-[540px] text-[14px] leading-[1.65] text-shell-mute">
-                  Every line of Pagoblin is public on GitHub. Check that your files never leave the page, send a fix, or run your own copy.
+                  Every line of Bifolium is public on GitHub. Check that your files never leave the page, send a fix, or run your own copy.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -230,13 +230,13 @@ export default function Home() {
         <section className={`${wrap} pt-14`}>
           <Reveal>
             <div className="flex flex-wrap items-center gap-8 rounded-[20px] bg-amber p-8 text-ink md:p-11">
-              <PagoblinMark size={118} className="-rotate-3" />
+              <BifoliumMark size={118} className="-rotate-3" />
               <div className="min-w-0 flex-1 basis-[320px]">
                 <div className={`${head} text-[clamp(28px,4vw,42px)] leading-[1.05]`}>Start with a PDF.</div>
                 <p className="mb-6 mt-3 max-w-[460px] text-[15px] leading-[1.6]">Free to use, on your phone or your laptop. Install it and it works offline.</p>
                 <div className="flex flex-wrap gap-3">
                   <Link href="/app" className="inline-flex h-[50px] items-center rounded-[10px] bg-ink px-6 text-[14px] font-semibold text-cream">
-                    Open Pagoblin
+                    Open Bifolium
                   </Link>
                   <InstallButton
                     className="inline-flex h-[50px] items-center rounded-[10px] border-2 border-ink px-5 text-[14px] font-semibold text-ink"
@@ -252,8 +252,8 @@ export default function Home() {
           <div className={`${wrap} grid gap-10 py-11 md:grid-cols-[1fr_auto]`}>
             <div>
               <div className="flex items-center gap-2.5">
-                <PagoblinMark size={32} />
-                <span className="font-body text-[19px] font-semibold tracking-[-0.02em]">Pagoblin</span>
+                <BifoliumMark size={32} />
+                <span className="font-body text-[19px] font-semibold tracking-[-0.02em]">Bifolium</span>
               </div>
               <p className="mt-3 max-w-[340px] text-[13px] leading-[1.6] text-dim-2">Built so your files stay yours.</p>
               <Credit className="mt-6" />
@@ -274,7 +274,7 @@ export default function Home() {
               <SourceLink className="hover:text-[#E8E8E8]">Source on GitHub</SourceLink>
             </nav>
           </div>
-          <div className={`${wrap} pb-8 text-[13px] text-dim-2`}>© {new Date().getFullYear()} Pagoblin. Your files stay yours.</div>
+          <div className={`${wrap} pb-8 text-[13px] text-dim-2`}>© {new Date().getFullYear()} Bifolium. Your files stay yours.</div>
         </footer>
       </LandingShell>
     </>

@@ -14,7 +14,7 @@ export default function CompressPdfPage() {
   return (
     <ToolLanding
       title="Compress a PDF"
-      intro="Pick a target size, and Pagoblin tries a few recipes and keeps the best that fits. Nothing is uploaded to any server."
+      intro="Pick a target size, and Bifolium tries a few recipes and keeps the best that fits. Nothing is uploaded to any server."
       faq={compressFAQ}
     >
       <CompressTool />

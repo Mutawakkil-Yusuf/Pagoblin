@@ -9,7 +9,7 @@ import { breadcrumbSchema, faqPageSchema, webPageSchema } from "@/lib/seo/schema
 export const metadata: Metadata = pageMetadata({
   title: "FAQ — privacy, offline use, limits and Pro",
   description:
-    "Answers to the questions people ask most about Pagoblin: are files uploaded, does it work offline, is it free, what are the limits, and what happens with Pro.",
+    "Answers to the questions people ask most about Bifolium: are files uploaded, does it work offline, is it free, what are the limits, and what happens with Pro.",
   path: "/faq",
 });
 
@@ -34,12 +34,12 @@ const PRIVACY_FAQ = [
 
 const OFFLINE_FAQ = [
   {
-    q: "Does Pagoblin work offline?",
+    q: "Does Bifolium work offline?",
     a: "Yes, after the page has loaded once. The app shell is cached. Settings → Work offline downloads the heavier engines so they are ready before the connection drops. OCR language packs are cached the first time you use them.",
   },
   {
     q: "Do I have to install it?",
-    a: "No. You can use Pagoblin in a browser tab. Installing it as a PWA gives you an app icon and a more reliable offline start.",
+    a: "No. You can use Bifolium in a browser tab. Installing it as a PWA gives you an app icon and a more reliable offline start.",
   },
   {
     q: "Where are my saved flows stored?",
@@ -53,12 +53,12 @@ const OFFLINE_FAQ = [
 
 const TOOL_FAQ = [
   {
-    q: "Is Pagoblin really free?",
+    q: "Is Bifolium really free?",
     a: "Yes. Every current tool, including batch processing and OCR, is free with no watermark, no daily task cap and no account. A one-time Pro licence is planned for future extras, but nothing is for sale today.",
   },
   {
     q: "Is there a file size limit?",
-    a: "There is no hard limit. Very large PDFs are bounded by device memory. Pagoblin warns before a job that may be too heavy.",
+    a: "There is no hard limit. Very large PDFs are bounded by device memory. Bifolium warns before a job that may be too heavy.",
   },
   {
     q: "Can I use it on my phone?",
@@ -74,13 +74,13 @@ const TOOL_FAQ = [
   },
   {
     q: "Can I edit the text of a PDF?",
-    a: "No. Pagoblin is a toolkit for merging, splitting, compressing, converting, signing, redacting, forms and OCR. It is not a full PDF text editor.",
+    a: "No. Bifolium is a toolkit for merging, splitting, compressing, converting, signing, redacting, forms and OCR. It is not a full PDF text editor.",
   },
 ];
 
 const PRO_FAQ = [
   {
-    q: "What is Pagoblin Pro?",
+    q: "What is Bifolium Pro?",
     a: "A planned one-time licence for future extras such as a native desktop app and Teams self-hosting. It is not a subscription and it is not for sale yet. The free browser tools stay free.",
   },
   {
@@ -109,7 +109,7 @@ export default function FaqPage() {
             { name: "FAQ", path: "/faq" },
           ]),
           webPageSchema({
-            name: "Pagoblin FAQ",
+            name: "Bifolium FAQ",
             description:
               "Answers about privacy, offline use, limits and the planned Pro licence.",
             path: "/faq",

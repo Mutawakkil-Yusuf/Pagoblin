@@ -1,13 +1,13 @@
-# Pagoblin brand guide
+# Bifolium brand guide
 
 ## One line
-Pagoblin is a free, private PDF toolkit. Files never leave the device.
+Bifolium is a free, private PDF toolkit. Files never leave the device.
 
 ## Personality
 Warm, playful, quietly confident. Cute, never childish. Premium by being clean, not by being serious.
 
 ## Mascot (retired)
-- Pip, the goblin mascot, was removed from the product on 2026-12-06 for a mature tool feel. Do not use a character in product UI, copy, sounds or marketing. The brand mark is the page-P logo (`components/ui/Logo.tsx`, `PagoblinMark`).
+- Pip, the goblin mascot, was removed from the product on 2026-12-06 for a mature tool feel. Do not use a character in product UI, copy, sounds or marketing. The brand mark is the page-P logo (`components/ui/Logo.tsx`, `BifoliumMark`).
 - `assets/pip-happy.svg` and `assets/pip-wow.svg` remain in the kit as historical reference only.
 
 ## Logo

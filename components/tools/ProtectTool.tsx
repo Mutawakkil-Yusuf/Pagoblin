@@ -308,7 +308,7 @@ export function ProtectTool() {
             <ToolNote className="mt-4">
               {mode === "protect"
                 ? "AES-256 encryption, handled by qpdf on this device. No password or file is sent anywhere. If you leave the owner password blank, the open password also controls permissions."
-                : "Removing a password only works if you know it. Pagoblin cannot crack or guess passwords."}
+                : "Removing a password only works if you know it. Bifolium cannot crack or guess passwords."}
             </ToolNote>
           </ToolCard>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 /** Floating pill nav (phone) + round add button, action sheet, desktop top nav.
  * The active pill slides between items with a shared layoutId. */
 import Link from "next/link";
@@ -219,5 +219,5 @@ export function HeaderActions({ className = "" }: { className?: string }) {
 
 /** App navigation mark: the mature page-P logo (see components/ui/Logo). */
 export function MiniMark() {
-  return <PagoblinMark size={38} />;
+  return <BifoliumMark size={38} />;
 }

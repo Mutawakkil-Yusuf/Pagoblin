@@ -129,8 +129,8 @@ export async function sanitizeMain(
   out.setAuthor("");
   out.setSubject("");
   out.setKeywords([]);
-  out.setCreator("Pagoblin");
-  out.setProducer("Pagoblin sanitizer");
+  out.setCreator("Bifolium");
+  out.setProducer("Bifolium sanitizer");
   out.setCreationDate(new Date());
   out.setModificationDate(new Date());
 

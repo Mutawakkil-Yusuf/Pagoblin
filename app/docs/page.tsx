@@ -10,7 +10,7 @@ import { REPO_URL } from "@/lib/links";
 export const metadata: Metadata = pageMetadata({
   title: "Docs — install, offline, privacy and tools",
   description:
-    "How to use Pagoblin: open the toolkit, install it as an app, work offline, understand the privacy model, run batch and OCR jobs, and troubleshoot common PDF problems.",
+    "How to use Bifolium: open the toolkit, install it as an app, work offline, understand the privacy model, run batch and OCR jobs, and troubleshoot common PDF problems.",
   path: "/docs",
 });
 
@@ -36,9 +36,9 @@ export default function DocsPage() {
             { name: "Docs", path: "/docs" },
           ]),
           webPageSchema({
-            name: "Pagoblin docs",
+            name: "Bifolium docs",
             description:
-              "How to use Pagoblin: install, offline mode, privacy, tools, batch, OCR and troubleshooting.",
+              "How to use Bifolium: install, offline mode, privacy, tools, batch, OCR and troubleshooting.",
             path: "/docs",
             type: "TechArticle",
           }),
@@ -48,10 +48,10 @@ export default function DocsPage() {
       <div className="mt-10 md:mt-14">
         <p className="text-small font-bold uppercase tracking-[0.14em] text-amber">Documentation</p>
         <h1 className="mt-3 font-display text-[clamp(38px,6vw,56px)] font-semibold leading-[1.03] tracking-[-0.03em] text-cream">
-          Pagoblin docs
+          Bifolium docs
         </h1>
         <p className="mt-4 text-body-l leading-7 text-muted">
-          Pagoblin is a set of local PDF tools. There is no server to configure, no account to create and
+          Bifolium is a set of local PDF tools. There is no server to configure, no account to create and
           no upload step. These notes cover the things people ask about most.
         </p>
       </div>
@@ -93,7 +93,7 @@ export default function DocsPage() {
           </li>
         </ol>
         <p className="mt-4 text-body leading-6 text-muted">
-          Keep the original file somewhere safe. Pagoblin builds a new file and never edits the original
+          Keep the original file somewhere safe. Bifolium builds a new file and never edits the original
           in place.
         </p>
       </section>
@@ -101,13 +101,13 @@ export default function DocsPage() {
       <section id="install" className="mt-12 scroll-mt-24">
         <h2 className="font-display text-h2 text-cream">Install and offline</h2>
         <p className="mt-4 text-body leading-6 text-muted">
-          Pagoblin is a PWA. You can use it in a browser tab without installing anything. Installing gives
+          Bifolium is a PWA. You can use it in a browser tab without installing anything. Installing gives
           you an app icon and a more reliable offline start.
         </p>
         <ul className="mt-4 space-y-3 text-body leading-6 text-muted">
           <li>
             <strong className="text-cream">Chrome or Edge on desktop:</strong> use the install icon in the
-            address bar, or the Install button in Pagoblin.
+            address bar, or the Install button in Bifolium.
           </li>
           <li>
             <strong className="text-cream">Android:</strong> Chrome menu → Install app or Add to Home
@@ -223,11 +223,11 @@ export default function DocsPage() {
           <p>
             <strong className="text-cream">A password-protected PDF will not open.</strong> Use Protect /
             Unlock to remove the password locally, then run the other tool. You need the current password;
-            Pagoblin does not crack it.
+            Bifolium does not crack it.
           </p>
           <p>
             <strong className="text-cream">A form has no fields.</strong> It may be a flat form or an
-            XFA-only form. Pagoblin can fill AcroForm fields; XFA is an older Adobe format it cannot fill.
+            XFA-only form. Bifolium can fill AcroForm fields; XFA is an older Adobe format it cannot fill.
             The page tells you when it detects XFA.
           </p>
           <p>
@@ -255,7 +255,7 @@ export default function DocsPage() {
         </p>
         <pre className="mt-3 overflow-x-auto rounded-[12px] border border-line bg-ink p-4 font-mono text-[12px] leading-6 text-text-2">
 {`git clone https://github.com/Mutawakkil-Yusuf/Pagoblin.git
-cd Pagoblin
+cd Bifolium
 docker compose up --build`}
         </pre>
         <p className="mt-4 text-body leading-6 text-muted">
@@ -272,7 +272,7 @@ docker compose up --build`}
       <section id="licence" className="mt-12 scroll-mt-24">
         <h2 className="font-display text-h2 text-cream">Licence</h2>
         <p className="mt-4 text-body leading-6 text-muted">
-          Pagoblin is free software under the GNU Affero General Public License v3.0. The source is at{" "}
+          Bifolium is free software under the GNU Affero General Public License v3.0. The source is at{" "}
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-amber underline">
             github.com/Mutawakkil-Yusuf/Pagoblin
           </a>
@@ -315,7 +315,7 @@ docker compose up --build`}
           Go to Support
         </Link>
         <p className="mt-4 text-small text-muted">
-          Sharing Pagoblin? The{" "}
+          Sharing Bifolium? The{" "}
           <Link href="/launch" className="text-amber underline">
             launch kit
           </Link>{" "}

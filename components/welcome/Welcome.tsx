@@ -7,7 +7,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { useSettings } from "@/lib/store/settings";
 import { sound } from "@/lib/sound";
 import { haptic } from "@/lib/haptics";
@@ -43,7 +43,7 @@ export function Welcome() {
       >
         {/* Slide 1: the promise */}
         <div className="flex h-full w-full flex-none snap-center flex-col items-center justify-center px-page-x text-center">
-          <PagoblinMark size={104} />
+          <BifoliumMark size={104} />
           <h1 className="mt-8 max-w-[340px] font-display text-h1 font-semibold leading-[1.1] text-cream">
             Your PDFs stay on your device.
           </h1>
@@ -72,7 +72,7 @@ export function Welcome() {
 
         {/* Slide 2: why it is different */}
         <div className="flex h-full w-full flex-none snap-center flex-col items-center justify-center px-page-x text-center">
-          <PagoblinMark size={72} />
+          <BifoliumMark size={72} />
           <h1 className="mt-8 max-w-[320px] font-display text-h1 font-semibold leading-[1.1] text-cream">Built for private work</h1>
           <ul className="mt-6 space-y-3 text-left">
             <li className="flex items-start gap-3 text-body text-cream">

@@ -95,7 +95,7 @@ export class EngineError extends Error {
 /** The open tab is running chunks from an older build. Offer the only fix. */
 function promptReload() {
   toast.action(
-    "Pagoblin updated. Reload to keep your tools working.",
+    "Bifolium updated. Reload to keep your tools working.",
     { label: "Reload", onClick: () => window.location.reload() },
     60_000,
   );
@@ -143,7 +143,7 @@ function makeJobRunner<I, O>(makeWorker: () => Worker, kind: string): JobRunner<
     });
     earlyFailure.catch(() => {});
     const staleError = () =>
-      new EngineError("stale", "Pagoblin updated in the background. Reload the page to keep going.");
+      new EngineError("stale", "Bifolium updated in the background. Reload the page to keep going.");
     const onWorkerError = (event: ErrorEvent) => {
       const detail = event.message || "";
       if (/load|fetch|import|404|mime/i.test(detail)) rejectEarly?.(staleError());

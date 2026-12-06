@@ -18,9 +18,9 @@ const background = `
   <circle cx="232" cy="315" r="195" fill="#1E1E1E"/>
   <circle cx="1080" cy="90" r="210" fill="#1E1E1E"/>
   <circle cx="1120" cy="580" r="150" fill="#1E1E1E"/>
-  <text x="420" y="190" font-family="DejaVu Sans" font-weight="bold" font-size="82" fill="#EFE9DC" letter-spacing="-2">Pagoblin</text>
-  <text x="420" y="280" font-family="DejaVu Sans" font-size="38" fill="#EFE9DC">PDF tools that never ask</text>
-  <text x="420" y="330" font-family="DejaVu Sans" font-size="38" fill="#EFE9DC">for your files.</text>
+  <text x="420" y="190" font-family="DejaVu Sans" font-weight="bold" font-size="82" fill="#EFE9DC" letter-spacing="-2">Bifolium</text>
+  <text x="420" y="280" font-family="DejaVu Sans" font-size="38" fill="#EFE9DC">Gather your pages.</text>
+  <text x="420" y="330" font-family="DejaVu Sans" font-size="38" fill="#EFE9DC">Keep them yours.</text>
   <text x="420" y="410" font-family="DejaVu Sans" font-weight="bold" font-size="25" fill="#DFA01A">No uploads  ·  No accounts  ·  Works offline</text>
   <text x="420" y="505" font-family="DejaVu Sans" font-size="24" fill="#A6A6A6">pagoblin.vercel.app</text>
   <text x="420" y="545" font-family="DejaVu Sans" font-size="20" fill="#A6A6A6">Free core  ·  AGPL-3.0  ·  Open source</text>

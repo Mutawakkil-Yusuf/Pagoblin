@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PagoblinMark } from "@/components/ui/Logo";
+import { BifoliumMark } from "@/components/ui/Logo";
 import { Credit, IconGitHub, SourceLink } from "@/components/ui/Social";
 import { REPO_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "About — why Pagoblin exists",
-  description: "Pagoblin exists because everyday PDF jobs deserve tools that are free, private and fast. Here is why it exists.",
+  title: "About — why Bifolium exists",
+  description: "Bifolium exists because everyday PDF jobs deserve tools that are free, private and fast. Here is why it exists.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <main className="mx-auto min-h-dvh max-w-[760px] px-page-x py-12">
-      <PagoblinMark size={72} />
+      <BifoliumMark size={72} />
       <h1 className="mt-4 font-display text-h1 font-semibold">About</h1>
       <p className="mt-3 text-body">
         Most PDF sites work the same way: upload the file, wait, hope, decline the upsell. The funny thing
         is that merging two PDFs never needed a server in the first place — your browser can do it.
       </p>
       <p className="mt-4 text-body">
-        So Pagoblin does everything on your device. There are no accounts because accounts buy nothing
+        So Bifolium does everything on your device. There are no accounts because accounts buy nothing
         here. There are no ads because nothing costs anything. The one rule in the code that matters most
         is a Content-Security-Policy that stops the page from talking to any server at all.
       </p>
@@ -62,7 +62,7 @@ export default function AboutPage() {
       </section>
 
       <p className="mt-8 text-small text-muted">
-        Pagoblin is free software under the{" "}
+        Bifolium is free software under the{" "}
         <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" className="text-amber underline">
           GNU AGPL-3.0
         </a>
