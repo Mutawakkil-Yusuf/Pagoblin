@@ -105,14 +105,18 @@ export function OcrTool() {
       haptic("success");
       const stem = item.name.replace(/\.pdf$/i, "");
       const langLabel = OCR_LANGS.find((l) => l.key === lang)?.label ?? lang;
+      const shaky = out.words > 0 && out.avgConfidence < 62;
       setResult({
         id: `ocr-${Date.now()}`,
         tool: "ocr",
         headline: "Read!",
         sentence:
-          mode === "pdf"
+          (mode === "pdf"
             ? `${item.name}: ${out.pages} ${out.pages === 1 ? "page" : "pages"} read in ${langLabel}, ${out.words.toLocaleString()} words placed as invisible text over the page images. You can search and select the result.`
-            : `${item.name}: ${out.pages} ${out.pages === 1 ? "page" : "pages"} read in ${langLabel}, ${out.chars.toLocaleString()} characters.`,
+            : `${item.name}: ${out.pages} ${out.pages === 1 ? "page" : "pages"} read in ${langLabel}, ${out.chars.toLocaleString()} characters.`) +
+          (shaky
+            ? " Some words were hard to read and may be wrong — check the result, or try a sharper scan or a different language."
+            : ""),
         beforeAfter: { before: item.size, after: out.blob.size, pages: out.pages },
         outputs: [
           {

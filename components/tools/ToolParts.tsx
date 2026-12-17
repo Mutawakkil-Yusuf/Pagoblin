@@ -54,7 +54,7 @@ export function FileHead(props: {
 }
 
 export function BusySpinner({ className = "mx-auto" }: { className?: string }) {
-  return <div className={`h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin ${className}`} aria-hidden="true" />;
+  return <div className={`h-11 w-11 rounded-full border-2 border-line border-t-amber pg-spinner ${className}`} aria-hidden="true" />;
 }
 
 /** Single-PDF tool plumbing: add with page-count probe and calm errors. */
@@ -108,12 +108,17 @@ export function BusyCard(props: {
     <div className="rounded-card-l bg-surface p-5 text-center" role="status" aria-live="polite">
       <BusySpinner />
       <p className="mt-2 min-h-[22px] text-body text-muted">{props.label || "Working…"}</p>
-      <div className="mx-auto mt-3 h-[10px] max-w-[320px] overflow-hidden rounded-pill bg-ink">
-        <motion.div
-          className="h-full rounded-pill bg-amber"
-          animate={{ width: `${pct}%` }}
-          transition={{ type: "spring", stiffness: 160, damping: 24 }}
-        />
+      <div className="relative mx-auto mt-3 h-[10px] max-w-[320px] overflow-hidden rounded-pill bg-ink">
+        {pct === 0 ? (
+          <div className="pg-indeterminate absolute inset-y-0 w-1/3 rounded-pill bg-amber" aria-hidden="true" />
+        ) : (
+          <motion.div
+            className="h-full rounded-pill bg-amber"
+            initial={{ width: "0%" }}
+            animate={{ width: `${pct}%` }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          />
+        )}
       </div>
       <p className="tnum mt-2 text-small text-muted">{pct}%</p>
       {props.onCancel ? (

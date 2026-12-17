@@ -242,7 +242,7 @@ export function FinishTool() {
           ) : null}
 
           <StickyAction>
-            <Button disabled={!item || busy} className="w-full" size="lg" onClick={() => void run()} aria-busy={busy}>
+            <Button disabled={!item || busy || !hasAnything} className="w-full" size="lg" onClick={() => void run()} aria-busy={busy}>
               {busy ? `Finishing… ${Math.round(progress * 100)}%` : "Add finishing touches"}
             </Button>
           </StickyAction>

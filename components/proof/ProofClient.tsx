@@ -365,8 +365,13 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
           </Button>
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-card border border-line">
-          <table className="w-full border-collapse text-left text-[12px]">
+        <div className="mt-4 overflow-x-auto rounded-card border border-line">
+          <table className="w-full table-fixed border-collapse text-left text-[12px]">
+            <colgroup>
+              <col className="w-[64px]" />
+              <col />
+              <col className="w-[96px]" />
+            </colgroup>
             <caption className="sr-only">Requests observed by this page</caption>
             <thead className="bg-ink/60 text-[10px] uppercase tracking-wide text-muted">
               <tr>
@@ -380,7 +385,7 @@ export function ProofClient(props: { csp: string; analyticsHost: string }) {
                 visible.map((entry) => (
                   <tr key={entry.id} className="border-t border-line/60">
                     <td className="whitespace-nowrap px-3 py-2 font-mono text-[11px] text-muted">{entry.method}</td>
-                    <td className="min-w-0 px-3 py-2">
+                    <td className="max-w-0 px-3 py-2">
                       <span className="block truncate font-mono text-[11px] text-cream" title={entry.url}>
                         {shortUrl(entry.url, entry.scope)}
                       </span>

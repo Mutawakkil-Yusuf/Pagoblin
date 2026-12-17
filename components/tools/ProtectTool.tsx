@@ -182,7 +182,7 @@ export function ProtectTool() {
 
   return (
     <section aria-label="Protect or unlock a PDF" className="mt-8 flex flex-col gap-4">
-      <div className="flex gap-2" role="tablist" aria-label="Security action">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Security action">
         {(["protect", "unlock"] as const).map((m) => (
           <Chip
             key={m}

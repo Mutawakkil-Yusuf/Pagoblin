@@ -128,7 +128,7 @@ describe("Phase 3 distribution surface", () => {
   });
 
   it("uses the Vercel deployment URL until a custom domain exists", () => {
-    expect(SITE_URL).toBe("https://pagoblin.vercel.app");
-    expect(absoluteUrl("/docs")).toBe("https://pagoblin.vercel.app/docs");
+    expect(SITE_URL).toBe("https://bifolium.vercel.app");
+    expect(absoluteUrl("/docs")).toBe("https://bifolium.vercel.app/docs");
   });
 });

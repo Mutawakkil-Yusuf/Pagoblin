@@ -105,6 +105,14 @@ export type JobOptions = {
   onProgress?: (p: number, label?: string) => void;
   /** Aborting asks the worker to stop at its next checkpoint, then terminates it. */
   signal?: AbortSignal;
+  /**
+   * No-progress watchdog: if the worker emits nothing for this long it is
+   * terminated and the job fails. A damaged PDF can spin pdf.js forever in
+   * xref recovery; without this the tool (and its Cancel button, whose
+   * message the stuck worker never reads) hangs on "0%" indefinitely.
+   * Defaults to 180s; quick probe jobs pass a shorter value.
+   */
+  idleTimeoutMs?: number;
 };
 
 export type JobRunner<I, O> = (input: I, opts?: JobOptions) => Promise<O>;
@@ -120,7 +128,7 @@ type AnyApi = {
  * webpack needs that literal expression to statically extract the chunk.
  */
 function makeJobRunner<I, O>(makeWorker: () => Worker, kind: string): JobRunner<I, O> {
-  return async (input, { onProgress, signal } = {}) => {
+  return async (input, { onProgress, signal, idleTimeoutMs } = {}) => {
     const worker = makeWorker();
     if (signal?.aborted) {
       try {
@@ -152,7 +160,26 @@ function makeJobRunner<I, O>(makeWorker: () => Worker, kind: string): JobRunner<
     const onMessageError = () => rejectEarly?.(staleError());
     worker.addEventListener("error", onWorkerError);
     worker.addEventListener("messageerror", onMessageError);
+    // No-progress watchdog (see JobOptions.idleTimeoutMs). Terminating the
+    // worker is the only way out of a synchronous infinite loop in there.
+    const idleMs = idleTimeoutMs ?? 180_000;
+    let watchdog: ReturnType<typeof setTimeout> | null = null;
+    const armWatchdog = () => {
+      if (watchdog) clearTimeout(watchdog);
+      watchdog = setTimeout(() => {
+        try {
+          worker.terminate();
+        } catch {
+          /* ignore */
+        }
+        rejectEarly?.(
+          new EngineError("failed", "That took too long. The file may be damaged, or too large for this device."),
+        );
+      }, idleMs);
+    };
+    armWatchdog();
     const progressProxy = Comlink.proxy((p: number, label?: string) => {
+      armWatchdog();
       onProgress?.(p, label);
     });
     const askCancel = () => {
@@ -183,6 +210,7 @@ function makeJobRunner<I, O>(makeWorker: () => Worker, kind: string): JobRunner<
       throw new EngineError("failed", undefined, raw);
     } finally {
       settled = true;
+      if (watchdog) clearTimeout(watchdog);
       signal?.removeEventListener("abort", askCancel);
       worker.removeEventListener("error", onWorkerError);
       worker.removeEventListener("messageerror", onMessageError);
@@ -275,9 +303,19 @@ function runQpdf(request: QpdfRequest, opts: JobOptions = {}): Promise<SecurityO
   return new Promise((resolve, reject) => {
     const worker = new Worker("/qpdf-worker.js");
     let settled = false;
+    let watchdog: ReturnType<typeof setTimeout> | null = null;
+    const armWatchdog = () => {
+      if (watchdog) clearTimeout(watchdog);
+      watchdog = setTimeout(() => {
+        finish(() =>
+          reject(new EngineError("failed", "That took too long. The file may be damaged, or too large for this device.")),
+        );
+      }, opts.idleTimeoutMs ?? 180_000);
+    };
     const finish = (fn: () => void) => {
       if (settled) return;
       settled = true;
+      if (watchdog) clearTimeout(watchdog);
       opts.signal?.removeEventListener("abort", onAbort);
       try {
         worker.terminate();
@@ -292,9 +330,11 @@ function runQpdf(request: QpdfRequest, opts: JobOptions = {}): Promise<SecurityO
       return;
     }
     opts.signal?.addEventListener("abort", onAbort, { once: true });
+    armWatchdog();
     worker.onmessage = (e: MessageEvent<QpdfReply>) => {
       const data = e.data;
       if (data.progress) {
+        armWatchdog();
         opts.onProgress?.(data.label === "Done" ? 1 : 0.5, data.label);
         return;
       }
@@ -346,7 +386,7 @@ export async function readPageCount(file: File): Promise<{ pageCount: number | n
   try {
     // Hand the worker the File itself: it reads the bytes on its own thread,
     // so a 100 MB document is not copied on the main thread first.
-    const info = await runPdfInfo({ file });
+    const info = await runPdfInfo({ file }, { idleTimeoutMs: 30_000 });
     return { pageCount: info.pageCount || null, encrypted: info.encrypted };
   } catch (e) {
     if (e instanceof EngineError && e.code === "password") return { pageCount: 0, encrypted: true };

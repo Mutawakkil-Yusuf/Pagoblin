@@ -6,14 +6,14 @@
  * at several DPIs, then the flatten fallback) and the done screen shows the
  * sizes it actually measured.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { DropZone } from "@/components/ui/DropZone";
 import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { useToolFiles } from "@/lib/store/docs";
-import { FileHead } from "@/components/tools/ToolParts";
+import { BusyCard, FileHead } from "@/components/tools/ToolParts";
 import { useDoneStore, defaultHeadline } from "@/lib/store/done";
 import { EngineError, CancelledError, readPageCount, runCompress } from "@/lib/engine/client";
 import { fileErrors, type FileItem } from "@/lib/files";
@@ -46,6 +46,7 @@ export function CompressTool(props: { initialTarget?: number | null }) {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [progressLabel, setProgressLabel] = useState("");
+  const controllerRef = useRef<AbortController | null>(null);
 
   const item: FileItem | undefined = files[0];
   const pageCount = item ? (pageCountMap[item.id] ?? null) : null;
@@ -74,6 +75,8 @@ export function CompressTool(props: { initialTarget?: number | null }) {
 
   const run = async () => {
     if (!item) return;
+    const controller = new AbortController();
+    controllerRef.current = controller;
     setBusy(true);
     setProgress(0);
     sound.startLoop("tick");
@@ -84,6 +87,7 @@ export function CompressTool(props: { initialTarget?: number | null }) {
       const out = await runCompress(
         { file: buffer, fileName: item.name, target, engine: "auto" },
         {
+          signal: controller.signal,
           onProgress: (p, label) => {
             setProgress(p);
             if (label) setProgressLabel(label);
@@ -112,6 +116,7 @@ export function CompressTool(props: { initialTarget?: number | null }) {
       sound.play("error");
       haptic("error");
       setBusy(false);
+      controllerRef.current = null;
       if (e instanceof CancelledError) return;
       if (e instanceof EngineError && e.code === "password") {
         toast.error(fileErrors.password);
@@ -157,12 +162,7 @@ export function CompressTool(props: { initialTarget?: number | null }) {
           </div>
 
           {busy ? (
-            <div className="rounded-card-l bg-surface p-6 text-center" role="status" aria-live="polite">
-              <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
-              <p className="mt-3 text-body text-muted">
-                {progressLabel || "Working…"} {Math.round(progress * 100)}%
-              </p>
-            </div>
+            <BusyCard progress={progress} label={progressLabel || "Squeezing…"} onCancel={() => controllerRef.current?.abort()} />
           ) : (
             <motion.div
               initial={{ opacity: 0, y: 8 }}

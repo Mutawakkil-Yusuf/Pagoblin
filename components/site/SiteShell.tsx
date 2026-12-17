@@ -282,10 +282,10 @@ export function SiteShell(props: {
           <div className="sticky top-0 z-40 flex h-14 items-center gap-2.5 border-b border-line bg-shell-bg px-4 md:hidden">
             <BifoliumMark size={32} />
             <span className="flex-1 text-[15px] font-semibold">Bifolium</span>
-            <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Search tools" className="flex h-10 w-10 items-center justify-center rounded-[9px] border border-line text-shell-mute">
+            <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Search tools" className="flex h-[42px] w-[42px] items-center justify-center rounded-[9px] border border-line text-shell-mute">
               <IconSearch />
             </button>
-            <Link href="/app" className="inline-flex h-10 items-center rounded-[9px] bg-gold px-4 text-[13px] font-semibold text-[#211503]">
+            <Link href="/app" className="inline-flex h-[42px] items-center rounded-[9px] bg-gold px-4 text-[13px] font-semibold text-[#211503]">
               {translate(language, "openApp")}
             </Link>
           </div>

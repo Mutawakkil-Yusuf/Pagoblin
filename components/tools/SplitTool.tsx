@@ -15,7 +15,7 @@ import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { ThumbGrid } from "@/components/tools/ThumbGrid";
 import { useToolFiles } from "@/lib/store/docs";
-import { FileHead } from "@/components/tools/ToolParts";
+import { BusyCard, FileHead } from "@/components/tools/ToolParts";
 import { useDoneStore } from "@/lib/store/done";
 import {
   EngineError,
@@ -272,19 +272,14 @@ export function SplitTool() {
           <FileHead name={item.name} meta={`${pageCount != null ? pluralPages(pageCount) : "counting…"} · ${formatBytes(item.size)}`} onRemove={() => clear("split")} />
 
           {/* Mode switch, flex-1 as designed */}
-          <div className="flex gap-2" role="tablist" aria-label="Split mode">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Split mode">
             {MODES.map((m) => (
               <Chip key={m.key} label={m.label} selected={mode === m.key} onClick={() => setMode(m.key)} className="flex-1" />
             ))}
           </div>
 
           {busy ? (
-            <div className="rounded-card-l bg-surface p-5 text-center" role="status" aria-live="polite">
-              <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
-              <p className="mt-3 text-body text-muted">
-                {progressLabel || "Working…"} {Math.round(progress * 100)}%
-              </p>
-            </div>
+            <BusyCard progress={progress} label={progressLabel || "Splitting…"} />
           ) : (
             <>
               {mode === "pick" && pageCount != null && (

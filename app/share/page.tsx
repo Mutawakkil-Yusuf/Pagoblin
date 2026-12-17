@@ -57,7 +57,7 @@ export default function ShareIngest() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4">
-      <div className="mx-auto h-12 w-12 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
+      <div className="mx-auto h-12 w-12 rounded-full border-2 border-line border-t-amber pg-spinner" aria-hidden="true" />
       <p className="text-body text-muted" role="status">
         Picking up the shared files…
       </p>

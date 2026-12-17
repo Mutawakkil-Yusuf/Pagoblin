@@ -40,7 +40,68 @@ type OcrResult = {
   chars: number;
   text: string;
   mode: OcrOutputMode;
+  /** Mean Tesseract confidence (0-100) over words kept. Low means the scan
+   * was hard to read; the UI warns instead of presenting junk as fact. */
+  avgConfidence: number;
 };
+
+/**
+ * Prepare a rendered page for Tesseract: upscale small pages, convert to
+ * grayscale and binarize with an Otsu threshold. Real phone scans have
+ * shadows, grey backgrounds and low contrast, which the LSTM reads badly
+ * raw; a clean black-on-white image reads markedly better. Clean digital
+ * renders pass through the threshold nearly unchanged. Returns the
+ * preprocessed blob plus the width factor vs the rendered image so word
+ * boxes can be mapped back. Falls back to the original blob on any error.
+ */
+async function preprocessForOcr(blob: Blob): Promise<{ blob: Blob; factor: number }> {
+  try {
+    const bmp = await createImageBitmap(blob);
+    const up = bmp.width < 1600 ? Math.min(3, Math.ceil(1600 / bmp.width)) : 1;
+    const w = bmp.width * up;
+    const h = bmp.height * up;
+    const canvas = new OffscreenCanvas(w, h);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) { bmp.close(); return { blob, factor: 1 }; }
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(bmp, 0, 0, w, h);
+    bmp.close();
+    const img = ctx.getImageData(0, 0, w, h);
+    const d = img.data;
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < d.length; i += 4) {
+      const g = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+      d[i] = d[i + 1] = d[i + 2] = g;
+      hist[g]++;
+    }
+    // Otsu threshold over the grayscale histogram.
+    const total = w * h;
+    let sum = 0;
+    for (let t = 0; t < 256; t++) sum += t * hist[t];
+    let sumB = 0, wB = 0, maxVar = 0, thresh = 160;
+    for (let t = 0; t < 256; t++) {
+      wB += hist[t];
+      if (!wB) continue;
+      const wF = total - wB;
+      if (!wF) break;
+      sumB += t * hist[t];
+      const mB = sumB / wB;
+      const mF = (sum - sumB) / wF;
+      const between = wB * wF * (mB - mF) * (mB - mF);
+      if (between > maxVar) { maxVar = between; thresh = t; }
+    }
+    for (let i = 0; i < d.length; i += 4) {
+      const v = d[i] < thresh ? 0 : 255;
+      d[i] = d[i + 1] = d[i + 2] = v;
+    }
+    ctx.putImageData(img, 0, 0);
+    const out = await canvas.convertToBlob({ type: "image/png" });
+    return { blob: out, factor: up };
+  } catch {
+    return { blob, factor: 1 };
+  }
+}
 
 export async function ocrPdf(input: {
   file: PdfData;
@@ -84,6 +145,7 @@ export async function ocrPdf(input: {
     const pageTexts: string[] = [];
     let words = 0;
     let chars = 0;
+    let confSum = 0;
 
     for (let start = 0; start < pages.length; start += CHUNK_PAGES) {
       if (aborted || signal?.aborted) throw new CancelledError();
@@ -105,7 +167,9 @@ export async function ocrPdf(input: {
         const image = images.blobs[i];
         const pageNo = chunk[i] ?? start + i + 1;
         onProgress?.((start + i) / pages.length, `Reading page ${pageNo}`);
-        const result = await worker.recognize(image.blob, {}, { blocks: true });
+        const prepped = await preprocessForOcr(image.blob);
+        const divisor = RENDER_SCALE * prepped.factor;
+        const result = await worker.recognize(prepped.blob, {}, { blocks: true });
         const data = result.data;
         const recognised: Word[] =
           data.blocks?.flatMap((block) =>
@@ -118,6 +182,23 @@ export async function ocrPdf(input: {
             ),
           ) ?? [];
         const usableWords = recognised.filter((word) => word.text && word.confidence >= 30);
+        for (const w of usableWords) confSum += w.confidence;
+        // Text output is rebuilt from the same confident words, line by
+        // line. Raw data.text also carries the sub-30 guesses, which on a
+        // poor scan are exactly the gibberish syllables users reported.
+        const confidentLines: string[] = [];
+        for (const block of data.blocks ?? []) {
+          for (const paragraph of block.paragraphs) {
+            for (const line of paragraph.lines) {
+              const text = line.words
+                .filter((word) => word.text && word.confidence >= 30)
+                .map((word) => word.text)
+                .join(" ")
+                .trim();
+              if (text) confidentLines.push(text);
+            }
+          }
+        }
         if (!doc) words += usableWords.length;
 
         if (doc && font) {
@@ -136,8 +217,8 @@ export async function ocrPdf(input: {
             const text = toWinAnsi(rawWord.text);
             if (!text) continue;
             const box = rawWord.bbox;
-            const boxH = Math.max(1, box.y1 - box.y0) / RENDER_SCALE;
-            const boxW = Math.max(1, box.x1 - box.x0) / RENDER_SCALE;
+            const boxH = Math.max(1, box.y1 - box.y0) / divisor;
+            const boxW = Math.max(1, box.x1 - box.x0) / divisor;
             let size = boxH * 0.85;
             try {
               const widthAtOne = font.widthOfTextAtSize(text, 1);
@@ -146,8 +227,8 @@ export async function ocrPdf(input: {
               /* keep the height-based size */
             }
             if (size < 0.8) continue;
-            const x = Math.max(0, Math.min(pageW, box.x0 / RENDER_SCALE));
-            const y = Math.max(0, Math.min(pageH, (imgH - box.y1) / RENDER_SCALE + boxH * 0.18));
+            const x = Math.max(0, Math.min(pageW, box.x0 / divisor));
+            const y = Math.max(0, Math.min(pageH, (imgH - box.y1 / prepped.factor) / RENDER_SCALE + boxH * 0.18));
             try {
               page.drawText(text, { x, y, size, font, opacity: 0 });
             } catch {
@@ -158,13 +239,14 @@ export async function ocrPdf(input: {
           }
         }
 
-        pageTexts.push(data.text.trim());
+        pageTexts.push(confidentLines.length ? confidentLines.join("\n") : data.text.trim());
         onProgress?.(((start + i + 1) / pages.length) * 0.95, `Page ${pageNo} read`);
       }
     }
 
     if (aborted || signal?.aborted) throw new CancelledError();
     const text = pageTexts.filter(Boolean).join("\n\n");
+    const avgConfidence = words > 0 ? confSum / words : 0;
     if (mode === "text") {
       onProgress?.(1, "Done");
       return {
@@ -174,6 +256,7 @@ export async function ocrPdf(input: {
         chars: text.length,
         text,
         mode,
+        avgConfidence,
       };
     }
 
@@ -190,6 +273,7 @@ export async function ocrPdf(input: {
       chars: text.length,
       text,
       mode,
+      avgConfidence,
     };
   } finally {
     signal?.removeEventListener("abort", onAbort);

@@ -189,7 +189,7 @@ export function HeaderActions({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const soundOn = useSettings((s) => s.soundOn);
   const setSoundOn = useSettings((s) => s.setSoundOn);
-  const btn = "flex h-[38px] w-[38px] items-center justify-center rounded-[9px] border border-line bg-shell-panel text-text-2 hover:bg-shell-hover hover:text-cream";
+  const btn = "flex h-[42px] w-[42px] items-center justify-center rounded-[9px] border border-line bg-shell-panel text-text-2 hover:bg-shell-hover hover:text-cream";
   return (
     <div className={`flex items-center gap-1.5 ${className}`}>
       <button

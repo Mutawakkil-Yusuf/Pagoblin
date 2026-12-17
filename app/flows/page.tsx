@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { AppPage } from "@/components/nav/AppPage";
 import { DropZone } from "@/components/ui/DropZone";
+import { BusyCard } from "@/components/tools/ToolParts";
 import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import {
@@ -260,11 +261,8 @@ export default function FlowsPage() {
 
       {/* Files for the run */}
       {busy ? (
-        <div className="mt-6 rounded-card-l bg-surface p-6 text-center" role="status" aria-live="polite">
-          <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
-          <p className="mt-3 text-body text-muted">
-            {progressLabel || "Working…"} {Math.round(progress * 100)}%
-          </p>
+        <div className="mt-6">
+          <BusyCard progress={progress} label={progressLabel || "Running flow…"} />
         </div>
       ) : steps.length > 0 ? (
         <div className="mt-4">

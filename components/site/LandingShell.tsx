@@ -165,7 +165,7 @@ export function LandingShell({ children }: { children: ReactNode }) {
         </section>
 
         <p className="mb-2 mt-[18px] text-center text-[12px] text-dim-2">Built for private document work</p>
-        <section aria-label="Proof of privacy" className="grid overflow-hidden rounded-[14px] border border-line bg-shell-panel2 md:grid-cols-[1fr_1fr_1fr_auto]">
+        <section aria-label="Proof of privacy" className="grid overflow-hidden rounded-[14px] border border-line bg-shell-panel2 md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto]">
           <Link href="/proof" className="flex items-center gap-3 px-5 py-[18px] transition-colors hover:bg-shell-hover">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9D9D9D" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true" className="flex-none">
               <path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z" />
@@ -193,7 +193,7 @@ export function LandingShell({ children }: { children: ReactNode }) {
               <span className="block text-[12px] text-shell-mute">Install once, use anywhere</span>
             </span>
           </Link>
-          <Link href="/privacy" className="flex items-center whitespace-nowrap border-t border-line-soft px-5 py-[18px] text-[13px] font-medium text-shell-mute transition-colors hover:bg-shell-hover hover:text-cream md:border-l md:border-t-0">
+          <Link href="/privacy" className="flex items-center border-t border-line-soft px-5 py-[18px] text-[13px] font-medium text-shell-mute transition-colors hover:bg-shell-hover hover:text-cream md:col-span-3 lg:col-span-1 lg:border-l lg:border-t-0">
             How privacy works
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="ml-1.5" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />

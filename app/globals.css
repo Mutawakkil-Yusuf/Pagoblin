@@ -159,6 +159,61 @@
 .pg-reduced .animate-error-shake {
   animation: none;
 }
+
+/* Processing spinner. Rotates normally; under reduced motion (OS setting or
+ * the in-app motion toggle, which sets .pg-reduced) it pulses opacity
+ * instead of freezing solid — a static arc reads as either broken or done.
+ * Tailwind's motion-safe:animate-spin gave the frozen version. */
+@keyframes pg-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pg-pulse-o {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pg-spinner {
+  animation: pg-spin 0.9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-spinner {
+    animation: pg-pulse-o 1.6s ease-in-out infinite;
+  }
+}
+.pg-reduced .pg-spinner {
+  animation: pg-pulse-o 1.6s ease-in-out infinite;
+}
+
+/* Indeterminate segment for the BusyCard bar while a job is still at 0%
+ * (engine loading, first page rendering): slides back and forth so the
+ * loader never looks stalled. Reduced motion stops the slide; the
+ * determinate % text still advances. */
+@keyframes pg-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+.pg-indeterminate {
+  animation: pg-indeterminate 1.4s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-indeterminate {
+    animation: none;
+    transform: translateX(100%);
+  }
+}
+.pg-reduced .pg-indeterminate {
+  animation: none;
+  transform: translateX(100%);
+}
+
+/* iOS Safari auto-zooms on focus when an input's font-size is under 16px,
+ * which wrecks tool forms at phone width. Every tool input is 14px, so the
+ * fix lives here instead of in each field. Scoped to touch-size viewports
+ * so desktop density is unchanged. */
+@media (max-width: 767px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
 @keyframes pg-pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.06); opacity: 0.92; }

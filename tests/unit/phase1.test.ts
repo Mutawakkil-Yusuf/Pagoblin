@@ -7,7 +7,7 @@ import { itemsToLines, linesToMarkdown, linesToPlainText } from "@/lib/engine/im
 import { boxToPixels, normalizeBox } from "@/lib/engine/impl/redact";
 import { protectArgs, unlockArgs } from "@/lib/engine/impl/qpdf";
 import { toWinAnsi } from "@/lib/engine/impl/winansi";
-import { pdfOpenOptions } from "@/lib/engine/worker-shared";
+import { ensureWorkerFontSupport, pdfOpenOptions } from "@/lib/engine/worker-shared";
 
 function ab(bytes: Uint8Array): ArrayBuffer {
   return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
@@ -228,6 +228,46 @@ describe("toWinAnsi", () => {
 
   it("drops characters a standard font cannot encode", () => {
     expect(toWinAnsi("café ą Ж ا")).toBe("café");
+  });
+});
+
+describe("ensureWorkerFontSupport", () => {
+  it("exposes the worker FontFaceSet as document.fonts for pdf.js", () => {
+    // pdf.js' FontLoader only uses the Font Loading API when
+    // `globalThis.document?.fonts` exists. Inside an engine worker there
+    // is no document, so standard-font glyphs painted as .notdef boxes
+    // (broken previews, tofu Convert output, jargon OCR of digital PDFs).
+    // Chrome workers expose a real FontFaceSet as `self.fonts`.
+    const g = globalThis as unknown as Record<string, unknown>;
+    const savedDocument = g.document;
+    const savedFonts = g.fonts;
+    const fonts = { add() {}, delete() {} };
+    delete g.document;
+    g.fonts = fonts;
+    try {
+      ensureWorkerFontSupport();
+      const doc = g.document as { fonts: unknown; baseURI: string } | undefined;
+      expect(doc?.fonts).toBe(fonts);
+      expect(typeof doc?.baseURI).toBe("string");
+    } finally {
+      if (savedDocument === undefined) delete g.document; else g.document = savedDocument;
+      if (savedFonts === undefined) delete g.fonts; else g.fonts = savedFonts;
+    }
+  });
+
+  it("leaves globals untouched where no FontFaceSet exists", () => {
+    const g = globalThis as unknown as Record<string, unknown>;
+    const savedDocument = g.document;
+    const savedFonts = g.fonts;
+    delete g.document;
+    delete g.fonts;
+    try {
+      ensureWorkerFontSupport();
+      expect(g.document).toBeUndefined();
+    } finally {
+      if (savedDocument === undefined) delete g.document; else g.document = savedDocument;
+      if (savedFonts === undefined) delete g.fonts; else g.fonts = savedFonts;
+    }
   });
 });
 

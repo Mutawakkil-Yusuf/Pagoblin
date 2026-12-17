@@ -55,10 +55,30 @@ export async function readPdfData(data: PdfData): Promise<ArrayBuffer> {
 
 let pdfjsLoading: Promise<typeof import("pdfjs-dist")> | null = null;
 
+/**
+ * Give pdf.js' FontLoader something it can register fonts with inside this
+ * worker. pdf.js checks `globalThis.document?.fonts` to decide whether the
+ * CSS Font Loading API is available; a worker has no `document`, so without
+ * this shim it falls back to inserting `@font-face` rules into a document
+ * that does not exist, silently fails, and every non-embedded (standard 14)
+ * glyph paints as a .notdef box. Chrome exposes a real FontFaceSet as
+ * `self.fonts` in workers, and OffscreenCanvas paints fonts registered
+ * there. The shim carries only what FontLoader touches (`fonts.add/delete`)
+ * plus a `baseURI` so relative asset URLs still resolve. Engines that lack
+ * `self.fonts` keep the old behaviour (no shim, no crash).
+ */
+export function ensureWorkerFontSupport(): void {
+  const g = globalThis as unknown as { document?: unknown; fonts?: unknown; location?: { href: string } };
+  if (typeof g.document === "undefined" && g.fonts) {
+    g.document = { fonts: g.fonts, baseURI: g.location?.href ?? "" };
+  }
+}
+
 /** Load pdf.js inside this worker. Prints to OffscreenCanvas; pdf.js spawns its
  * own nested worker from /pdfjs/* (self-hosted, not the bundled copy). */
 export function getPdfjs(): Promise<typeof import("pdfjs-dist")> {
   if (!pdfjsLoading) {
+    ensureWorkerFontSupport();
     pdfjsLoading = import("pdfjs-dist").then((ns) => {
       ns.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
       return ns;

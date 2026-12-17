@@ -15,7 +15,7 @@ import { DropZone } from "@/components/ui/DropZone";
 import { Button, Chip } from "@/components/ui/core";
 import { IconClose } from "@/components/ui/Icons";
 import { useToolFiles } from "@/lib/store/docs";
-import { FileHead } from "@/components/tools/ToolParts";
+import { BusyCard, FileHead } from "@/components/tools/ToolParts";
 import { useDoneStore } from "@/lib/store/done";
 import {
   EngineError,
@@ -225,12 +225,7 @@ export function ConvertTool(props: { initialTab?: Tab; initialFormat?: "png" | "
       </div>
 
       {busy ? (
-        <div className="rounded-card-l bg-surface p-6 text-center" role="status" aria-live="polite">
-          <div className="mx-auto h-11 w-11 rounded-full border-2 border-line border-t-amber motion-safe:animate-spin" aria-hidden="true" />
-          <p className="mt-3 text-body text-muted">
-            {progressLabel || "Working…"} {Math.round(progress * 100)}%
-          </p>
-        </div>
+        <BusyCard progress={progress} label={progressLabel || "Converting…"} />
       ) : tab === "pdf-to-image" ? (
         <>
           {pdfItem ? (

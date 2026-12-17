@@ -15,13 +15,13 @@ const origin = (page: Page) => new URL(page.url()).origin;
 
 async function makeMarkedPdf(maker: string): Promise<Buffer> {
   const pdf = await PDFDocument.create();
-  pdf.addPage([595, 842]);
+  const page = pdf.addPage([595, 842]);
   const font = await pdf.embedFont("Helvetica");
-  pdf.drawText(`PGOBLINTEST ${maker}`, { x: 72, y: 770, size: 24, font });
-  pdf.drawText("Scan me #{maker}", { x: 72, y: 700, size: 12, font });
-  const bytes = await pdf.save();
-  const patched = Buffer.from(bytes).toString("latin1").replace("Scan me #", `PGOBLINTEST ${maker} #`);
-  return Buffer.from(patched, "latin1");
+  page.drawText(`PGOBLINTEST ${maker}`, { x: 72, y: 770, size: 24, font });
+  page.drawText("Scan me", { x: 72, y: 700, size: 12, font });
+  // Keep the file valid: patching bytes after save() shifts xref offsets,
+  // and pdf.js then spins in xref recovery instead of opening the file.
+  return Buffer.from(await pdf.save());
 }
 
 test("compress run keeps file bytes local", async ({ page, browser }) => {
@@ -39,6 +39,15 @@ test("compress run keeps file bytes local", async ({ page, browser }) => {
     }
   });
 
+  // The app prefers the File System Access picker, which Playwright cannot
+  // drive; force the classic input so the filechooser event fires.
+  await page.addInitScript(() => {
+    try {
+      Object.defineProperty(window, "showOpenFilePicker", { value: undefined, configurable: true });
+    } catch {
+      /* already undefined */
+    }
+  });
   await page.goto("/compress-pdf");
 
   const marked = await makeMarkedPdf(`tour-${Date.now()}`);
@@ -49,7 +58,7 @@ test("compress run keeps file bytes local", async ({ page, browser }) => {
 
   await expect(page.getByText("tour.pdf")).toBeVisible({ timeout: 15000 });
   await page.getByRole("button", { name: /Squeeze and download/i }).click();
-  await expect(page.getByText(/measured|All squeezed|Squeezed/)).toBeVisible({ timeout: 120000 });
+  await expect(page.getByText(/All squeezed!/)).toBeVisible({ timeout: 120000 });
 
   // Every request after navigation is same-origin and internal.
   for (const r of requests) {
